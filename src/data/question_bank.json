@@ -25630,34 +25630,6 @@
   "question": "{q_html}",
   "answer": "{a_html}"
 },
-      {
-        "id": "GEO 3-2a2 Disjunction",
-        "type": "template",
-        "objective": "Deduce the truth value of a disjunction.",
-        "difficulty": "basic",
-        "variables": {
-          "point_pools": {
-            "formula": "[ ['A', 'B', 'D', 'C'], ['P', 'Q', 'R'], ['X', 'Y', 'Z', 'W'], ['K', 'L', 'N', 'M'] ]"
-          },
-          "v": {
-            "formula": "point_pools[Math.floor(Math.random() * point_pools.length)]"
-          },
-          "ptA": {
-            "formula": "v[0]"
-          },
-          "ptB": {
-            "formula": "v[1]"
-          },
-          "ptD": {
-            "formula": "v[2]"
-          },
-          "ptC": {
-            "formula": "v[3]"
-          }
-        },
-        "question": "Sketch a geometric diagram according to the following: Points <b>{ptA}</b>, <b>{ptB}</b>, and <b>{ptD}</b> form a straight angle line with <b>\\( \\overrightarrow{{ptB}{ptC}} \\)</b> extending upward:<br><br><ChartPlaceholder chartDescription=\"A high-contrast geometric blueprint diagram showing a straight horizontal line baseline labeled with points {ptA}, {ptB}, and {ptD} consecutively from left to right. From the center vertex point {ptB}, a single ray labeled {ptC} slants upward and outward to the right, creating a linear pair consisting of an obtuse angle {ptA}{ptB}{ptC} and an acute angle {ptC}{ptB}{ptD}. There are no congruence tick marks on segments {ptA}{ptB} or {ptB}{ptD}.\" /><br><br><b>Statements:</b><br>\\( p \\): \\( \\angle {ptA}{ptB}{ptC} \\) and \\( \\angle {ptC}{ptB}{ptD} \\) are complementary.<br>\\( q \\): \\( \\angle {ptA}{ptB}{ptC} \\) and \\( \\angle {ptC}{ptB}{ptD} \\) are vertical angles.<br>\\( r \\): \\( \\overline{{ptA}{ptB}} \\cong \\overline{{ptB}{ptD}} \\)<br><br>Write out the compound statement for the disjunction <b>\\( p \\vee \\sim r \\)</b> in words, determine its final truth value, and explain your reasoning fully.<br><br><i>(Illustrations not to scale)</i>",
-        "answer": "Here is the complete logical breakdown and step-by-step evaluation for the compound logic statement:<br><br><b>Step 1: Write the compound statement in words.</b><br>The symbol <b>\\( \\sim \\)</b> represents a negation (\"not\"), and the symbol <b>\\( \\vee \\)</b> represents a disjunction (\"or\"). Translating \\( p \\vee \\sim r \\) gives:<br><i>\"\\( \\angle {ptA}{ptB}{ptC} \\) and \\( \\angle {ptC}{ptB}{ptD} \\) are complementary, OR segment \\( \\overline{{ptA}{ptB}} \\) is not congruent to segment \\( \\overline{{ptB}{ptD}} \\).\"</i><br><br><b>Step 2: Evaluate the truth value of individual statement \\( p \\).</b><br>Complementary angles must add up to exactly \\( 90^\\circ \\). Because points \\( {ptA} \\), \\( {ptB} \\), and \\( {ptD} \\) lie along a straight horizontal baseline frame, they form a straight angle. By the <i>Linear Pair Postulate</i>, \\( \\angle {ptA}{ptB}{ptC} \\) and \\( \\angle {ptC}{ptB}{ptD} \\) are supplementary and must add up to exactly \\( 180^\\circ \\). Therefore, statement \\( p \\) is <b>FALSE</b>.<br><br><b>Step 3: Evaluate the truth value of individual statement \\( r \\) and its negation \\( \\sim r \\).</b><br>Looking at the diagram blueprint, there are no geometry indicators or tick marks stating that vertex point \\( {ptB} \\) is the exact numerical midpoint of the horizontal line segment. Therefore, we cannot assume segment lengths match, meaning statement \\( r \\) is fundamentally false. Negating a false statement makes it true, so <b>\\( \\sim r \\) is TRUE</b> (it is true that they are not confirmed congruent).<br><br><b>Step 4: Evaluate the complete disjunction \\( p \\vee \\sim r \\).</b><br>A disjunction (\"or\" statement) is true if at least one of its components evaluates to true:<br>\\[ \\text{False} \\vee \\text{True} = \\text{TRUE} \\]<br>This balances out to a final value of <b>TRUE</b>.<br><br><b>Conclusion Summary:</b><br>&bull; <b>Compound Statement:</b> \\( \\angle {ptA}{ptB}{ptC} \\) and \\( \\angle {ptC}{ptB}{ptD} \\) are complementary, or segment \\( \\overline{{ptA}{ptB}} \\) is not congruent to segment \\( \\overline{{ptB}{ptD}} \\).<br>&bull; <b>Truth Value:</b> <b>TRUE</b>"
-      },
 {
   "id": "GEO 3-2a2 Disjunction",
   "title": "GEO 3-2a2 Disjunction",
@@ -25678,149 +25650,47 @@
   "question": "{q_html}",
   "answer": "{a_html}"
 },
+{
+  "id": "GEO 3-2b1 Conditional",
+  "title": "GEO 3-2b1 Conditional",
+  "type": "template",
+  "objective": "Deduce the truth value of a conditional statement from a geometric diagram and complete a single-row truth table.",
+  "difficulty": "basic",
+  "variables": {
+    "data": {
+      "formula": "(function() {   var point_pools = [     ['A', 'B', 'D', 'C'],     ['P', 'Q', 'S', 'R'],     ['X', 'Y', 'Z', 'W'],     ['K', 'L', 'N', 'M']   ];   var v = point_pools[Math.floor(Math.random() * point_pools.length)];   var ptA = v[0], ptB = v[1], ptD = v[2], ptC = v[3];    var trueHyps = [     {       sym: '~p',       val: true,       phrase: '&#8736;' + ptA + ptB + ptC + ' and &#8736;' + ptC + ptB + ptD + ' are NOT complementary',       baseName: 'p',       isNeg: true,       reason: 'Complementary angles sum to 90&deg;. Because points ' + ptA + ', ' + ptB + ', and ' + ptD + ' lie on a straight line, &#8736;' + ptA + ptB + ptC + ' and &#8736;' + ptC + ptB + ptD + ' form a linear pair and sum to 180&deg; (supplementary). Thus, <i>p</i> is False and <b>~p is True</b>.'     },     {       sym: '~q',       val: true,       phrase: '&#8736;' + ptA + ptB + ptC + ' and &#8736;' + ptC + ptB + ptD + ' are NOT vertical angles',       baseName: 'q',       isNeg: true,       reason: 'Vertical angles are nonadjacent angles formed by two intersecting lines. Since &#8736;' + ptA + ptB + ptC + ' and &#8736;' + ptC + ptB + ptD + ' share the common ray ' + ptB + ptC + ', they are adjacent angles, not vertical. Thus, <i>q</i> is False and <b>~q is True</b>.'     },     {       sym: '~r',       val: true,       phrase: 'segment ' + ptA + ptB + ' is NOT congruent to segment ' + ptB + ptD,       baseName: 'r',       isNeg: true,       reason: 'In the diagram, there are no congruence tick marks on segments ' + ptA + ptB + ' and ' + ptB + ptD + ' (and ' + ptA + ptB + ' is visibly shorter than ' + ptB + ptD + '). Thus, <i>r</i> is False and <b>~r is True</b>.'     }   ];    var hyp = trueHyps[Math.floor(Math.random() * trueHyps.length)];   var makeConclTrue = Math.random() < 0.5;   var concl;    if (makeConclTrue) {     var otherTrues = [];     for (var i = 0; i < trueHyps.length; i++) {       if (trueHyps[i].sym !== hyp.sym) {         otherTrues.push(trueHyps[i]);       }     }     concl = otherTrues[Math.floor(Math.random() * otherTrues.length)];   } else {     var falseConcls = [       {         sym: 'p',         val: false,         phrase: '&#8736;' + ptA + ptB + ptC + ' and &#8736;' + ptC + ptB + ptD + ' are complementary',         baseName: 'p',         isNeg: false,         reason: 'Complementary angles sum to 90&deg;, whereas &#8736;' + ptA + ptB + ptC + ' and &#8736;' + ptC + ptB + ptD + ' form a linear pair summing to 180&deg;. Thus, <b>p is False</b>.'       },       {         sym: 'q',         val: false,         phrase: '&#8736;' + ptA + ptB + ptC + ' and &#8736;' + ptC + ptB + ptD + ' are vertical angles',         baseName: 'q',         isNeg: false,         reason: 'Vertical angles are nonadjacent angles formed by two intersecting lines, whereas &#8736;' + ptA + ptB + ptC + ' and &#8736;' + ptC + ptB + ptD + ' share ray ' + ptB + ptC + ' and are adjacent. Thus, <b>q is False</b>.'       },       {         sym: 'r',         val: false,         phrase: 'segment ' + ptA + ptB + ' is congruent to segment ' + ptB + ptD,         baseName: 'r',         isNeg: false,         reason: 'There are no congruence tick marks indicating equal length on segments ' + ptA + ptB + ' and ' + ptB + ptD + '. Thus, <b>r is False</b>.'       }     ];     concl = falseConcls[Math.floor(Math.random() * falseConcls.length)];   }    var headerSym = hyp.sym + ' &rarr; ' + concl.sym;   var condVal = (!hyp.val) || concl.val;   var condStr = condVal ? 'T' : 'F';   var conclStr = concl.val ? 'T' : 'F';   var conclWord = concl.val ? 'TRUE' : 'FALSE';   var condWord = condVal ? 'TRUE' : 'FALSE';    var svg = '<svg width=\"320\" height=\"155\" viewBox=\"0 0 320 155\" xmlns=\"http://www.w3.org/2000/svg\" style=\"display:block;margin:8px 0;font-family:Arial,sans-serif;\">' +     '<line x1=\"25\" y1=\"125\" x2=\"295\" y2=\"125\" stroke=\"#111\" stroke-width=\"2\" />' +     '<polygon points=\"25,125 35,120 35,130\" fill=\"#111\" />' +     '<polygon points=\"295,125 285,120 285,130\" fill=\"#111\" />' +     '<line x1=\"125\" y1=\"125\" x2=\"215\" y2=\"28\" stroke=\"#111\" stroke-width=\"2\" />' +     '<polygon points=\"215,28 204,33 211,40\" fill=\"#111\" />' +     '<circle cx=\"65\" cy=\"125\" r=\"3.5\" fill=\"#111\" />' +     '<circle cx=\"125\" cy=\"125\" r=\"3.5\" fill=\"#111\" />' +     '<circle cx=\"245\" cy=\"125\" r=\"3.5\" fill=\"#111\" />' +     '<circle cx=\"195\" cy=\"50\" r=\"3.5\" fill=\"#111\" />' +     '<text x=\"65\" y=\"144\" font-size=\"14\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#111\">' + ptA + '</text>' +     '<text x=\"125\" y=\"144\" font-size=\"14\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#111\">' + ptB + '</text>' +     '<text x=\"245\" y=\"144\" font-size=\"14\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#111\">' + ptD + '</text>' +     '<text x=\"182\" y=\"44\" font-size=\"14\" font-weight=\"bold\" text-anchor=\"end\" fill=\"#111\">' + ptC + '</text>' +   '</svg>';    var emptyTable = '<table style=\"border-collapse:collapse;margin-top:10px;font-family:Arial,sans-serif;font-size:14px;text-align:center;\">' +     '<thead><tr style=\"background:#f1f5f9;\">' +     '<th style=\"border:1px solid #334155;padding:6px 14px;\">p</th>' +     '<th style=\"border:1px solid #334155;padding:6px 14px;\">q</th>' +     '<th style=\"border:1px solid #334155;padding:6px 14px;\">r</th>' +     '<th style=\"border:1px solid #334155;padding:6px 14px;\">~p</th>' +     '<th style=\"border:1px solid #334155;padding:6px 14px;\">~q</th>' +     '<th style=\"border:1px solid #334155;padding:6px 14px;\">~r</th>' +     '<th style=\"border:1px solid #334155;padding:6px 16px;\">' + headerSym + '</th>' +     '</tr></thead><tbody><tr>' +     '<td style=\"border:1px solid #334155;height:30px;\"></td>' +     '<td style=\"border:1px solid #334155;height:30px;\"></td>' +     '<td style=\"border:1px solid #334155;height:30px;\"></td>' +     '<td style=\"border:1px solid #334155;height:30px;\"></td>' +     '<td style=\"border:1px solid #334155;height:30px;\"></td>' +     '<td style=\"border:1px solid #334155;height:30px;\"></td>' +     '<td style=\"border:1px solid #334155;height:30px;\"></td>' +     '</tr></tbody></table>';    var filledTable = '<table style=\"border-collapse:collapse;margin:8px 0 12px 0;font-family:Arial,sans-serif;font-size:14px;text-align:center;\">' +     '<thead><tr style=\"background:#f1f5f9;\">' +     '<th style=\"border:1px solid #334155;padding:6px 14px;\">p</th>' +     '<th style=\"border:1px solid #334155;padding:6px 14px;\">q</th>' +     '<th style=\"border:1px solid #334155;padding:6px 14px;\">r</th>' +     '<th style=\"border:1px solid #334155;padding:6px 14px;\">~p</th>' +     '<th style=\"border:1px solid #334155;padding:6px 14px;\">~q</th>' +     '<th style=\"border:1px solid #334155;padding:6px 14px;\">~r</th>' +     '<th style=\"border:1px solid #334155;padding:6px 16px;background:#e0e7ff;\">' + headerSym + '</th>' +     '</tr></thead><tbody><tr>' +     '<td style=\"border:1px solid #334155;padding:6px 14px;\">F</td>' +     '<td style=\"border:1px solid #334155;padding:6px 14px;\">F</td>' +     '<td style=\"border:1px solid #334155;padding:6px 14px;\">F</td>' +     '<td style=\"border:1px solid #334155;padding:6px 14px;\">T</td>' +     '<td style=\"border:1px solid #334155;padding:6px 14px;\">T</td>' +     '<td style=\"border:1px solid #334155;padding:6px 14px;\">T</td>' +     '<td style=\"border:1px solid #334155;padding:6px 16px;font-weight:bold;color:#1d4ed8;background:#eff6ff;\">' + condStr + '</td>' +     '</tr></tbody></table>';    var q = '<div style=\"font-size:15px;line-height:1.55;color:#111;\">' +     'Use the geometric diagram below where points <b>' + ptA + '</b>, <b>' + ptB + '</b>, and <b>' + ptD + '</b> form a straight line with ray <b>' + ptB + ptC + '</b> extending upward:' +     svg +     '<b>Statements:</b><br>' +     '<i>p</i>: &#8736;' + ptA + ptB + ptC + ' and &#8736;' + ptC + ptB + ptD + ' are complementary.<br>' +     '<i>q</i>: &#8736;' + ptA + ptB + ptC + ' and &#8736;' + ptC + ptB + ptD + ' are vertical angles.<br>' +     '<i>r</i>: Segment ' + ptA + ptB + ' is congruent to segment ' + ptB + ptD + '.<br><br>' +     'Complete the truth table row for the diagram shown, write out the compound conditional statement <b>' + headerSym + '</b> in words, determine its final truth value, and explain your reasoning.' +     emptyTable +     '<div style=\"height:90px;\"></div>' +   '</div>';    var ruleExplanation = condVal     ? 'A conditional statement (<i>if hypothesis, then conclusion</i>) is TRUE whenever both the hypothesis and conclusion are true: <b>T &rarr; T = TRUE</b>.'     : 'A conditional statement (<i>if hypothesis, then conclusion</i>) is FALSE when a true hypothesis leads to a false conclusion: <b>T &rarr; F = FALSE</b>.';    var a = '<div style=\"font-size:15px;line-height:1.6;color:#111;\">' +     '<b>Completed Truth Table:</b>' +     filledTable +     '<b>Step 1 \u2014 Write the conditional statement (' + headerSym + ') in words:</b><br>' +     '<div style=\"margin-left:14px;\"><i>\"If ' + hyp.phrase + ', then ' + concl.phrase + '.\"</i></div><br>' +     '<b>Step 2 \u2014 Evaluate the hypothesis (' + hyp.sym + '):</b><br>' +     '<div style=\"margin-left:14px;\">' + hyp.reason + '</div><br>' +     '<b>Step 3 \u2014 Evaluate the conclusion (' + concl.sym + '):</b><br>' +     '<div style=\"margin-left:14px;\">' + concl.reason + '</div><br>' +     '<b>Step 4 \u2014 Evaluate the conditional (' + headerSym + '):</b><br>' +     '<div style=\"margin-left:14px;\">' + ruleExplanation + ' Final Truth Value: <span style=\"color:#1d4ed8;font-weight:bold;\">' + condWord + ' (' + condStr + ')</span></div>' +   '</div>';    return { q_html: q, a_html: a }; })()"
+    },
+    "q_html": {
+      "formula": "data.q_html"
+    },
+    "a_html": {
+      "formula": "data.a_html"
+    }
+  },
+  "question": "{q_html}",
+  "answer": "{a_html}"
+},
+{
+  "id": "GEO 3-2b2 Biconditional",
+  "title": "GEO 3-2b2 Biconditional",
+  "type": "template",
+  "objective": "Deduce the truth value of a biconditional statement using a geometric diagram and single-row truth table.",
+  "difficulty": "basic",
+  "variables": {
+    "data": {
+      "formula": "(function() {var pick = function(arr) { return arr[Math.floor(Math.random() * arr.length)]; };var pools = [['A','B','D','C'], ['P','Q','S','R'], ['X','Y','Z','W'], ['K','L','N','M']];var v = pick(pools);var ptA = v[0], ptB = v[1], ptD = v[2], ptC = v[3];var stmts = {  'p': { sym: 'p', latex: 'p', words: '&ang;' + ptA + ptB + ptC + ' and &ang;' + ptC + ptB + ptD + ' are complementary', val: false, reason: 'Complementary angles sum to 90&deg;. Because ' + ptA + ', ' + ptB + ', and ' + ptD + ' form a straight line, &ang;' + ptA + ptB + ptC + ' and &ang;' + ptC + ptB + ptD + ' form a linear pair and sum to 180&deg; (supplementary). Therefore, p is FALSE.' },  'q': { sym: 'q', latex: 'q', words: '&ang;' + ptA + ptB + ptC + ' and &ang;' + ptC + ptB + ptD + ' are vertical angles', val: false, reason: 'Vertical angles are nonadjacent angles formed by two intersecting lines. Because &ang;' + ptA + ptB + ptC + ' and &ang;' + ptC + ptB + ptD + ' share ray ' + ptB + ptC + ', they are adjacent angles and cannot be vertical. Therefore, q is FALSE.' },  'r': { sym: 'r', latex: 'r', words: 'segment ' + ptA + ptB + ' is congruent to segment ' + ptB + ptD, val: false, reason: 'There are no congruence tick marks on segments ' + ptA + ptB + ' and ' + ptB + ptD + ', and ' + ptB + ' is not given as the midpoint. Therefore, r is FALSE.' },  '~p': { sym: '~p', latex: '\\\\sim p', words: '&ang;' + ptA + ptB + ptC + ' and &ang;' + ptC + ptB + ptD + ' are NOT complementary', val: true, reason: 'Since p is FALSE (the angles form a supplementary linear pair), its negation ~p is TRUE.' },  '~q': { sym: '~q', latex: '\\\\sim q', words: '&ang;' + ptA + ptB + ptC + ' and &ang;' + ptC + ptB + ptD + ' are NOT vertical angles', val: true, reason: 'Since q is FALSE (the angles are adjacent), its negation ~q is TRUE.' },  '~r': { sym: '~r', latex: '\\\\sim r', words: 'segment ' + ptA + ptB + ' is NOT congruent to segment ' + ptB + ptD, val: true, reason: 'Since r is FALSE (no congruence marks are shown), its negation ~r is TRUE.' }};var baseKeys = ['p', 'q', 'r'];var negKeys = ['~p', '~q', '~r'];var allKeys = ['p', 'q', 'r', '~p', '~q', '~r'];var makeTrue = Math.random() < 0.5;var leftKey, rightKey;if (makeTrue) {  if (Math.random() < 0.5) {    leftKey = pick(baseKeys);    var otherBase = baseKeys.filter(function(k) { return k !== leftKey; });    rightKey = pick(otherBase);  } else {    leftKey = pick(negKeys);    var otherNeg = negKeys.filter(function(k) { return k !== leftKey; });    rightKey = pick(otherNeg);  }} else {  var k1 = pick(baseKeys);  var k2 = pick(negKeys);  if (Math.random() < 0.5) { leftKey = k1; rightKey = k2; } else { leftKey = k2; rightKey = k1; }}var s1 = stmts[leftKey];var s2 = stmts[rightKey];var bicondSym = s1.sym + ' &harr; ' + s2.sym;var bicondLatex = s1.latex + ' \\\\leftrightarrow ' + s2.latex;var finalTrue = (s1.val === s2.val);var finalTF = finalTrue ? 'T' : 'F';var finalWord = finalTrue ? 'TRUE' : 'FALSE';var capFirst = function(str) {  if (str.indexOf('&ang;') === 0) return str;  return str.charAt(0).toUpperCase() + str.slice(1);};var sentence = capFirst(s1.words) + ' <b>if and only if</b> ' + s2.words + '.';var svg = '<svg width=\"320\" height=\"150\" viewBox=\"0 0 320 150\" xmlns=\"http://www.w3.org/2000/svg\" style=\"display:block;margin:10px 0;font-family:Arial,sans-serif;\">' +  '<defs><marker id=\"arrB\" markerWidth=\"8\" markerHeight=\"8\" refX=\"6\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L0,6 L7,3 z\" fill=\"#111\"/></marker>' +  '<marker id=\"arrL\" markerWidth=\"8\" markerHeight=\"8\" refX=\"1\" refY=\"3\" orient=\"auto\"><path d=\"M7,0 L7,6 L0,3 z\" fill=\"#111\"/></marker></defs>' +  '<line x1=\"24\" y1=\"116\" x2=\"296\" y2=\"116\" stroke=\"#111\" stroke-width=\"2\" marker-start=\"url(#arrL)\" marker-end=\"url(#arrB)\"/>' +  '<line x1=\"182\" y1=\"116\" x2=\"254\" y2=\"30\" stroke=\"#111\" stroke-width=\"2\" marker-end=\"url(#arrB)\"/>' +  '<circle cx=\"70\" cy=\"116\" r=\"3.5\" fill=\"#111\"/>' +  '<circle cx=\"182\" cy=\"116\" r=\"3.5\" fill=\"#111\"/>' +  '<circle cx=\"252\" cy=\"116\" r=\"3.5\" fill=\"#111\"/>' +  '<circle cx=\"234\" cy=\"54\" r=\"3.5\" fill=\"#111\"/>' +  '<text x=\"70\" y=\"136\" font-size=\"14\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#111\">' + ptA + '</text>' +  '<text x=\"182\" y=\"136\" font-size=\"14\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#111\">' + ptB + '</text>' +  '<text x=\"252\" y=\"136\" font-size=\"14\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#111\">' + ptD + '</text>' +  '<text x=\"222\" y=\"48\" font-size=\"14\" font-weight=\"bold\" text-anchor=\"end\" fill=\"#111\">' + ptC + '</text>' +  '</svg>';var thStyle = 'border:1px solid #334155;padding:7px 12px;background:#f1f5f9;font-weight:bold;text-align:center;min-width:44px;';var tdEmpty = 'border:1px solid #334155;padding:12px 12px;height:28px;text-align:center;';var tdFill = 'border:1px solid #334155;padding:7px 12px;text-align:center;font-weight:bold;';var emptyTable = '<table style=\"border-collapse:collapse;margin:10px 0;font-family:Arial,sans-serif;font-size:14px;\">' +  '<tr>' +  '<th style=\"' + thStyle + '\">p</th>' +  '<th style=\"' + thStyle + '\">q</th>' +  '<th style=\"' + thStyle + '\">r</th>' +  '<th style=\"' + thStyle + '\">~p</th>' +  '<th style=\"' + thStyle + '\">~q</th>' +  '<th style=\"' + thStyle + '\">~r</th>' +  '<th style=\"' + thStyle + 'min-width:85px;\">' + bicondSym + '</th>' +  '</tr>' +  '<tr>' +  '<td style=\"' + tdEmpty + '\"></td>' +  '<td style=\"' + tdEmpty + '\"></td>' +  '<td style=\"' + tdEmpty + '\"></td>' +  '<td style=\"' + tdEmpty + '\"></td>' +  '<td style=\"' + tdEmpty + '\"></td>' +  '<td style=\"' + tdEmpty + '\"></td>' +  '<td style=\"' + tdEmpty + '\"></td>' +  '</tr></table>';var filledTable = '<table style=\"border-collapse:collapse;margin:8px 0 12px 0;font-family:Arial,sans-serif;font-size:14px;\">' +  '<tr>' +  '<th style=\"' + thStyle + '\">p</th>' +  '<th style=\"' + thStyle + '\">q</th>' +  '<th style=\"' + thStyle + '\">r</th>' +  '<th style=\"' + thStyle + '\">~p</th>' +  '<th style=\"' + thStyle + '\">~q</th>' +  '<th style=\"' + thStyle + '\">~r</th>' +  '<th style=\"' + thStyle + 'min-width:85px;\">' + bicondSym + '</th>' +  '</tr>' +  '<tr>' +  '<td style=\"' + tdFill + '\">F</td>' +  '<td style=\"' + tdFill + '\">F</td>' +  '<td style=\"' + tdFill + '\">F</td>' +  '<td style=\"' + tdFill + '\">T</td>' +  '<td style=\"' + tdFill + '\">T</td>' +  '<td style=\"' + tdFill + '\">T</td>' +  '<td style=\"' + tdFill + 'color:#1d4ed8;background:#eff6ff;\">' + finalTF + '</td>' +  '</tr></table>';var q = '<div style=\"font-size:15px;line-height:1.55;color:#111;\">' +  'Use the geometric diagram below, where points <b>' + ptA + '</b>, <b>' + ptB + '</b>, and <b>' + ptD + '</b> form a straight line with ray <b>' + ptB + ptC + '</b> extending upward:' +  svg +  '<div><b>Statements:</b></div>' +  '<div style=\"margin-left:12px;\"><b>p:</b> &ang;' + ptA + ptB + ptC + ' and &ang;' + ptC + ptB + ptD + ' are complementary.</div>' +  '<div style=\"margin-left:12px;\"><b>q:</b> &ang;' + ptA + ptB + ptC + ' and &ang;' + ptC + ptB + ptD + ' are vertical angles.</div>' +  '<div style=\"margin-left:12px;\"><b>r:</b> Segment ' + ptA + ptB + ' is congruent to segment ' + ptB + ptD + '.</div>' +  '<div style=\"margin-top:8px;\">Complete the single-row truth table for the given diagram, write the compound biconditional statement <b>' + bicondSym + '</b> in words, determine its truth value, and explain your reasoning. <i>(Illustration not to scale)</i></div>' +  emptyTable +  '<div style=\"height:90px;\"></div>' +  '</div>';var a = '<div style=\"font-size:15px;line-height:1.6;color:#111;\">' +  '<div><b>Completed Truth Table:</b></div>' +  filledTable +  '<div><b>Step 1 &mdash; Write the biconditional statement in words:</b></div>' +  '<div style=\"margin-left:12px;\">The symbol <b>&harr;</b> represents a biconditional (\"if and only if\"), and <b>~</b> represents negation (\"not\"). Translating <b>' + bicondSym + '</b> gives:</div>' +  '<div style=\"margin-left:12px;font-style:italic;\">\"' + sentence + '\"</div>' +  '<div style=\"margin-top:6px;\"><b>Step 2 &mdash; Evaluate ' + s1.sym + ':</b></div>' +  '<div style=\"margin-left:12px;\">' + s1.reason + '</div>' +  '<div style=\"margin-top:6px;\"><b>Step 3 &mdash; Evaluate ' + s2.sym + ':</b></div>' +  '<div style=\"margin-left:12px;\">' + s2.reason + '</div>' +  '<div style=\"margin-top:6px;\"><b>Step 4 &mdash; Evaluate the biconditional (' + bicondSym + '):</b></div>' +  '<div style=\"margin-left:12px;\">A biconditional statement is TRUE if and only if both component statements share the exact same truth value (both TRUE or both FALSE):</div>' +  '<div style=\"margin-left:12px;\"><b>' + (s1.val ? 'TRUE' : 'FALSE') + ' &harr; ' + (s2.val ? 'TRUE' : 'FALSE') + ' = <span style=\"color:#1d4ed8;\">' + finalWord + '</span></b></div>' +  '</div>';return { q_html: q, a_html: a };})()"
+    },
+    "q_html": {
+      "formula": "data.q_html"
+    },
+    "a_html": {
+      "formula": "data.a_html"
+    }
+  },
+  "question": "{q_html}",
+  "answer": "{a_html}"
+},
 
-
-
-      {
-        "id": "GEO-3-2b1 Conditional - Law of Detachment",
-        "type": "template",
-        "objective": "Deduce the truth value of a conditional if-then statement based on a geometric diagram.",
-        "difficulty": "basic",
-        "variables": {
-          "point_pools": {
-            "formula": "[ ['A', 'B', 'D', 'C'], ['P', 'Q', 'R'], ['X', 'Y', 'Z', 'W'], ['K', 'L', 'N', 'M'] ]"
-          },
-          "v": {
-            "formula": "point_pools[Math.floor(Math.random() * point_pools.length)]"
-          },
-          "ptA": {
-            "formula": "v[0]"
-          },
-          "ptB": {
-            "formula": "v[1]"
-          },
-          "ptD": {
-            "formula": "v[2]"
-          },
-          "ptC": {
-            "formula": "v[3]"
-          },
-          "conditional_pool": {
-            "formula": "[ { symbol: 'p \\\\rightarrow q', hypothesis: 'p', conclusion: 'q', hyp_val: true, conc_val: false, text_words: 'IF \\\\( \\\\angle ' + v[0] + v[1] + v[3] + ' \\\\) and \\\\( \\\\angle ' + v[3] + v[1] + v[2] + ' \\\\) are supplementary, THEN \\\\( \\\\angle ' + v[0] + v[1] + v[3] + ' \\\\) and \\\\( \\\\angle ' + v[3] + v[1] + v[2] + ' \\\\) are vertical angles.', explanation: 'The hypothesis p is TRUE because points ' + v[0] + ', ' + v[1] + ', and ' + v[2] + ' form a straight line, making the adjacent linear pair angles supplementary. The conclusion q is FALSE because adjacent linear pair angles share a common ray and cannot be vertical.' }, { symbol: '\\\\sim q \\\\rightarrow \\\\sim r', hypothesis: '\\\\sim q', conclusion: '\\\\sim r', hyp_val: true, conc_val: true, text_words: 'IF \\\\( \\\\angle ' + v[0] + v[1] + v[3] + ' \\\\) and \\\\( \\\\angle ' + v[3] + v[1] + v[2] + ' \\\\) are NOT vertical angles, THEN segment \\\\( \\\\overline{' + v[0] + v[1] + '} \\\\) is NOT congruent to \\\\( \\\\overline{' + v[1] + v[2] + '} \\\\).', explanation: 'The hypothesis ~q is TRUE because adjacent linear pair angles are not vertical. The conclusion ~r is TRUE because no matching geometric measurements, midpoints, or congruence tick marks are provided to assume segment equality.' }, { symbol: '\\\\sim r \\\\rightarrow p', hypothesis: '\\\\sim r', conclusion: 'p', hyp_val: true, conc_val: true, text_words: 'IF segment \\\\( \\\\overline{' + v[0] + v[1] + '} \\\\) is NOT congruent to \\\\( \\\\overline{' + v[1] + v[2] + '} \\\\), THEN \\\\( \\\\angle ' + v[0] + v[1] + v[3] + ' \\\\) and \\\\( \\\\angle ' + v[3] + v[1] + v[2] + ' \\\\) are supplementary.', explanation: 'The hypothesis ~r is TRUE because there are no segment markings indicating congruence. The conclusion p is TRUE because the baseline forms a straight horizontal line line, meaning the linear pair must sum to 180 degrees.' } ]"
-          },
-          "selected": {
-            "formula": "conditional_pool[Math.floor(Math.random() * conditional_pool.length)]"
-          },
-          "target_sym": {
-            "formula": "selected.symbol"
-          },
-          "words_desc": {
-            "formula": "selected.text_words"
-          },
-          "h_val": {
-            "formula": "selected.hyp_val"
-          },
-          "c_val": {
-            "formula": "selected.conc_val"
-          },
-          "step_reasoning": {
-            "formula": "selected.explanation"
-          },
-          "hypothesis_text": {
-            "formula": "h_val ? 'TRUE' : 'FALSE'"
-          },
-          "conclusion_text": {
-            "formula": "c_val ? 'TRUE' : 'FALSE'"
-          },
-          "hypothesis_math_text": {
-            "formula": "h_val ? 'True' : 'False'"
-          },
-          "conclusion_math_text": {
-            "formula": "c_val ? 'True' : 'False'"
-          },
-          "final_truth_value": {
-            "formula": "(!h_val || c_val) ? 'TRUE' : 'FALSE'"
-          }
-        },
-        "question": "Sketch a geometric diagram according to the following: Points <b>{ptA}</b>, <b>{ptB}</b>, and <b>{ptD}</b> form a straight angle line with <b>\\( \\overrightarrow{{ptB}{ptC}} \\)</b> extending upward:<br><br><ChartPlaceholder chartDescription=\"A high-contrast geometric blueprint diagram showing a straight horizontal line baseline labeled with points {ptA}, {ptB}, and {ptD} consecutively from left to right. From the center vertex point {ptB}, a single ray labeled {ptC} slants upward and outward to the right, creating a linear pair consisting of an obtuse angle {ptA}{ptB}{ptC} and an adjacent acute angle {ptC}{ptB}{ptD}. There are no congruence tick marks on segments {ptA}{ptB} or {ptB}{ptD}.\" /><br><br><b>Statements:</b><br>\\( p \\): \\( \\angle {ptA}{ptB}{ptC} \\) and \\( \\angle {ptC}{ptB}{ptD} \\) are supplementary.<br>\\( q \\): \\( \\angle {ptA}{ptB}{ptC} \\) and \\( \\angle {ptC}{ptB}{ptD} \\) are vertical angles.<br>\\( r \\): \\( \\overline{{ptA}{ptB}} \\cong \\overline{{ptB}{ptD}} \\)<br><br>Write out the compound conditional statement <b>\\( {target_sym} \\)</b> in words, determine its final truth value, and explain your reasoning fully.<br><br><i>(Illustrations not to scale)</i>",
-        "answer": "Here is the complete logical breakdown and step-by-step evaluation for the conditional statement:<br><br><b>Step 1: Write the compound conditional statement in words.</b><br>The arrow symbol <b>\\( \\rightarrow \\)</b> represents a conditional \"if-then\" statement. Translating \\( {target_sym} \\) yields:<br><i>\"{words_desc}\"</i><br><br><b>Step 2: Evaluate the component components.</b><br><ul><li>The hypothesis condition is evaluated as <b>{hypothesis_text}</b> based on the geometric properties shown in the structural blueprint.</li><li>The conclusion condition is evaluated as <b>{conclusion_text}</b>.</li></ul><br><b>Step 3: Apply conditional truth table logic rules.</b><br>{step_reasoning}<br><br>This translates to the formal logic validation:<br>\\[ \\text{{hypothesis_math_text}} \\rightarrow \\text{{conclusion_math_text}} = \\text{{final_truth_value}} \\]<br>This balances out to a final value of <span style='color: #2b579a; font-weight: bold;'>{final_truth_value}</span>.<br><br><b>Final Answer Summary:</b><br>&bull; Target Statement: \\( {target_sym} \\)<br>&bull; Final Evaluation Value: <span style='color: #2b579a; font-weight: bold;'>{final_truth_value}</span>"
-      },
-      {
-        "id": "GEO-3-2b2 Biconditional",
-        "type": "template",
-        "objective": "Deduce the truth value of a biconditional if-and-only-if statement based on a geometric diagram.",
-        "difficulty": "basic",
-        "variables": {
-          "point_pools": {
-            "formula": "[ ['A', 'B', 'D', 'C'], ['P', 'Q', 'R'], ['X', 'Y', 'Z', 'W'], ['K', 'L', 'N', 'M'] ]"
-          },
-          "v": {
-            "formula": "point_pools[Math.floor(Math.random() * point_pools.length)]"
-          },
-          "ptA": {
-            "formula": "v[0]"
-          },
-          "ptB": {
-            "formula": "v[1]"
-          },
-          "ptD": {
-            "formula": "v[2]"
-          },
-          "ptC": {
-            "formula": "v[3]"
-          },
-          "base_options": {
-            "formula": "[ { label: 'p', latex: 'p', val: true, text: '\\\\( \\\\angle ' + v[0] + v[1] + v[3] + ' \\\\) and \\\\( \\\\angle ' + v[3] + v[1] + v[2] + ' \\\\) are supplementary', exp: 'Statement p is TRUE because the points form a straight line, making the adjacent linear pair supplementary.' }, { label: '~p', latex: '\\\\sim p', val: false, text: '\\\\( \\\\angle ' + v[0] + v[1] + v[3] + ' \\\\) and \\\\( \\\\angle ' + v[3] + v[1] + v[2] + ' \\\\) are NOT supplementary', exp: 'Statement ~p is FALSE because the adjacent angles form a linear pair on a straight line and must be supplementary.' }, { label: 'q', latex: 'q', val: false, text: '\\\\( \\\\angle ' + v[0] + v[1] + v[3] + ' \\\\) and \\\\( \\\\angle ' + v[3] + v[1] + v[2] + ' \\\\) are vertical angles', exp: 'Statement q is FALSE because adjacent linear pair angles share a common ray and cannot be vertical.' }, { label: '~q', latex: '\\\\sim q', val: true, text: '\\\\( \\\\angle ' + v[0] + v[1] + v[3] + ' \\\\) and \\\\( \\\\angle ' + v[3] + v[1] + v[2] + ' \\\\) are NOT vertical angles', exp: 'Statement ~q is TRUE because adjacent linear pair angles are not vertical.' }, { label: 'r', latex: 'r', val: false, text: 'segment \\\\( \\\\overline{' + v[0] + v[1] + '} \\\\cong \\\\overline{' + v[1] + v[2] + '} \\\\)', exp: 'Statement r is FALSE because no matching geometric measurements, midpoints, or congruence tick marks are provided on the baseline segments.' }, { label: '~r', latex: '\\\\sim r', val: true, text: 'segment \\\\( \\\\overline{' + v[0] + v[1] + '} \\\\) is NOT congruent to \\\\( \\\\overline{' + v[1] + v[2] + '} \\\\)', exp: 'Statement ~r is TRUE because there are no segment markings or constraints indicating congruence.' } ]"
-          },
-          "left_idx": {
-            "formula": "[0, 3, 5][Math.floor(Math.random() * 3)]"
-          },
-          "right_idx": {
-            "formula": "Math.floor(Math.random() * (base_options.length - 1))"
-          },
-          "adjusted_right_idx": {
-            "formula": "right_idx >= left_idx ? right_idx + 1 : right_idx"
-          },
-          "left_comp": {
-            "formula": "base_options[left_idx]"
-          },
-          "right_comp": {
-            "formula": "base_options[adjusted_right_idx]"
-          },
-          "target_sym": {
-            "formula": "left_comp.latex + ' \\\\leftrightarrow ' + right_comp.latex"
-          },
-          "words_desc": {
-            "formula": "left_comp.text + ' IF AND ONLY IF ' + right_comp.text"
-          },
-          "h_val": {
-            "formula": "left_comp.val"
-          },
-          "c_val": {
-            "formula": "right_comp.val"
-          },
-          "step_reasoning": {
-            "formula": "'&bull; ' + left_comp.exp + '<br>&bull; ' + right_comp.exp + '<br><br>Under biconditional logic, a statement evaluates to TRUE if and only if both sides have the exact same truth value.'"
-          },
-          "hypothesis_text": {
-            "formula": "h_val ? 'TRUE' : 'FALSE'"
-          },
-          "conclusion_text": {
-            "formula": "c_val ? 'TRUE' : 'FALSE'"
-          },
-          "hypothesis_math_text": {
-            "formula": "h_val ? 'True' : 'False'"
-          },
-          "conclusion_math_text": {
-            "formula": "c_val ? 'True' : 'False'"
-          },
-          "final_truth_value": {
-            "formula": "(h_val === c_val) ? 'TRUE' : 'FALSE'"
-          }
-        },
-        "question": "Sketch a geometric diagram according to the following: Points <b>{ptA}</b>, <b>{ptB}</b>, and <b>{ptD}</b> form a straight angle line with <b>\\( \\overrightarrow{{ptB}{ptC}} \\)</b> extending upward:<br><br><ChartPlaceholder chartDescription=\"A high-contrast geometric blueprint diagram showing a straight horizontal line baseline labeled with points {ptA}, {ptB}, and {ptD} consecutively from left to right. From the center vertex point {ptB}, a single ray labeled {ptC} slants upward and outward to the right, creating a linear pair consisting of an obtuse angle {ptA}{ptB}{ptC} and an adjacent acute angle {ptC}{ptB}{ptD}. There are no congruence tick marks on segments {ptA}{ptB} or {ptB}{ptD}.\" /><br><br><b>Statements:</b><br>\\( p \\): \\( \\angle {ptA}{ptB}{ptC} \\) and \\( \\angle {ptC}{ptB}{ptD} \\) are supplementary.<br>\\( q \\): \\( \\angle {ptA}{ptB}{ptC} \\) and \\( \\angle {ptC}{ptB}{ptD} \\) are vertical angles.<br>\\( r \\): \\( \\overline{{ptA}{ptB}} \\cong \\overline{{ptB}{ptD}} \\)<br><br>Write out the compound statement <b>\\( {target_sym} \\)</b> in words, determine its final truth value, and explain your reasoning fully.<br><br><i>(Illustrations not to scale)</i>",
-        "answer": "Here is the complete logical breakdown and step-by-step evaluation for the biconditional statement:<br><br><b>Step 1: Write the compound statement in words.</b><br>The double arrow symbol <b>\\( \\leftrightarrow \\)</b> represents a biconditional \"if and only if\" statement. Translating \\( {target_sym} \\) yields:<br><i>\"{words_desc}\"</i><br><br><b>Step 2: Evaluate the individual components.</b><br><ul><li>The left-hand component condition is evaluated as <b>{hypothesis_text}</b> based on the geometric properties shown in the structural blueprint.</li><li>The right-hand component condition is evaluated as <b>{conclusion_text}</b>.</li></ul><br><b>Step 3: Apply biconditional truth table logic rules.</b><br>{step_reasoning}<br><br>This translates to the formal logic validation:<br>\\[ \\text{{hypothesis_math_text}} \\leftrightarrow \\text{{conclusion_math_text}} = \\text{{final_truth_value}} \\]\n<br>This balances out to a final value of <span style='color: #2b579a; font-weight: bold;'>{final_truth_value}</span>.<br><br><b>Final Answer Summary:</b><br>&bull; Target Statement: \\( {target_sym} \\)<br>&bull; Final Evaluation Value: <span style='color: #2b579a; font-weight: bold;'>{final_truth_value}</span>"
-      },
       {
         "id": "GEO 3-2c Converse, Inverse, Contrapositive",
         "type": "template",
