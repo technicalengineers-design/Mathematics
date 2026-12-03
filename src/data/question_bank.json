@@ -1831,119 +1831,125 @@
         "question": "Solve for x: <br> \\( {b}({a} + {c}x) = {d} \\).",
         "answer": "{ans_answer}"
       },
-      {
-        "id": "ALG1-2.4-B1",
-        "type": "template",
-        "objective": "Solving Equations with the Variable on Each Side",
-        "difficulty": "basic",
-        "variables": {
-          "case_selector": {
-            "formula": "Math.floor(Math.random() * 10)"
-          },
-          "a": {
-            "min": -10,
-            "max": 10,
-            "exclude": [
-              0,
-              1,
-              -1
-            ]
-          },
-          "b": {
-            "formula": "case_selector < 2 ? 2 : [-10,-9,-8,-7,-6,-5,-4,-3,-2,2,3,4,5,6,7,8,9,10][Math.floor(Math.random() * 18)]"
-          },
-          "c": {
-            "formula": "case_selector < 2 ? a : (function(values) { var choices = values.filter(function(value) { return value !== a; }); return choices[Math.floor(Math.random() * choices.length)]; })([-10,-9,-8,-7,-6,-5,-4,-3,-2,2,3,4,5,6,7,8,9,10])"
-          },
-          "d": {
-            "formula": "case_selector === 0 ? -b : case_selector === 1 ? b : [-10,-9,-8,-7,-6,-5,-4,-3,-2,-1,1,2,3,4,5,6,7,8,9,10][Math.floor(Math.random() * 20)]"
-          },
-          "x": {
-            "formula": "(b + d) / (c - a).toFixed(2)"
-          },
-          "xnum": {
-            "formula": "b + d"
-          },
-          "xden": {
-            "formula": "c - a"
-          },
-          "gcd": {
-            "formula": "(function gcd(x, y) { return y === 0 ? Math.abs(x) : gcd(y, x % y); })(xnum, xden)"
-          },
-          "final_num": {
-            "formula": "(xnum / gcd) * (xden < 0 ? -1 : 1)"
-          },
-          "final_den": {
-            "formula": "Math.abs(xden / gcd)"
-          },
-          "fraction": {
-            "formula": "final_den === 1 ? '' + final_num : '\\\\frac{' + final_num + '}{' + final_den + '}'"
-          },
-          "repeating_decimal": {
-            "formula": "(function(num, den) { var sign = num < 0 ? '-' : ''; num = Math.abs(num); var integerPart = Math.floor(num / den); var remainder = num % den; var seen = {}; var digits = ''; while (remainder !== 0 && seen[remainder] === undefined) { seen[remainder] = digits.length; remainder *= 10; digits += Math.floor(remainder / den); remainder %= den; } if (remainder === 0) return sign + integerPart + (digits.length ? '.' + digits : ''); var repeatStart = seen[remainder]; return sign + integerPart + '.' + digits.slice(0, repeatStart) + '\\\\overline{' + digits.slice(repeatStart) + '}'; })(final_num, final_den)"
-          },
-          "answer_text": {
-            "formula": "c === a ? (b + d === 0 ? 'All real numbers' : 'No solution') : (final_den === 1 ? '\\\\( x = ' + fraction + ' \\\\)' : '\\\\( x = ' + fraction + ' \\\\) or \\\\( x = ' + repeating_decimal + ' \\\\)')"
-          }
-        },
-        "question": "Solve for x: <br> \\( {a}x + {b} = {c}x - {d} \\).",
-        "answer": "{answer_text}"
-      },
-      {
-        "id": "ALG1-2.4-B2",
-        "type": "template",
-        "objective": "Solving Equations with the Variable on Each Side",
-        "difficulty": "basic",
-        "variables": {
-          "case_selector": {
-            "formula": "Math.floor(Math.random() * 10)"
-          },
-          "a": {
-            "formula": "case_selector < 2 ? 2 : [-10,-9,-8,-7,-6,-5,-4,-3,-2,2,3,4,5,6,7,8,9,10][Math.floor(Math.random() * 18)]"
-          },
-          "b": {
-            "formula": "case_selector < 2 ? 2 : [-10,-9,-8,-7,-6,-5,-4,-3,-2,2,3,4,5,6,7,8,9,10][Math.floor(Math.random() * 18)]"
-          },
-          "e": {
-            "formula": "case_selector < 2 ? 2 : 2 + Math.floor(Math.random() * 9)"
-          },
-          "c": {
-            "formula": "case_selector < 2 ? 4 : (function(values) { var choices = values.filter(function(value) { return value !== a + e; }); return choices[Math.floor(Math.random() * choices.length)]; })([-10,-9,-8,-7,-6,-5,-4,-3,-2,2,3,4,5,6,7,8,9,10])"
-          },
-          "d": {
-            "formula": "case_selector === 0 ? -2 : case_selector === 1 ? 2 : [-10,-9,-8,-7,-6,-5,-4,-3,-2,-1,1,2,3,4,5,6,7,8,9,10][Math.floor(Math.random() * 20)]"
-          },
-          "x": {
-            "formula": "(-b-d) / (c -a-e).toFixed(2)"
-          },
-          "xnum": {
-            "formula": "-1 * (b + d)"
-          },
-          "xden": {
-            "formula": "c - a - e"
-          },
-          "gcd": {
-            "formula": "(function gcd(x, y) { return y === 0 ? Math.abs(x) : gcd(y, x % y); })(xnum, xden)"
-          },
-          "final_num": {
-            "formula": "(xnum / gcd) * (xden < 0 ? -1 : 1)"
-          },
-          "final_den": {
-            "formula": "Math.abs(xden / gcd)"
-          },
-          "fraction": {
-            "formula": "final_den === 1 ? '' + final_num : '\\\\frac{' + final_num + '}{' + final_den + '}'"
-          },
-          "repeating_decimal": {
-            "formula": "(function(num, den) { var sign = num < 0 ? '-' : ''; num = Math.abs(num); var integerPart = Math.floor(num / den); var remainder = num % den; var seen = {}; var digits = ''; while (remainder !== 0 && seen[remainder] === undefined) { seen[remainder] = digits.length; remainder *= 10; digits += Math.floor(remainder / den); remainder %= den; } if (remainder === 0) return sign + integerPart + (digits.length ? '.' + digits : ''); var repeatStart = seen[remainder]; return sign + integerPart + '.' + digits.slice(0, repeatStart) + '\\\\overline{' + digits.slice(repeatStart) + '}'; })(final_num, final_den)"
-          },
-          "answer_text": {
-            "formula": "c - a - e === 0 ? (b + d === 0 ? 'All real numbers' : 'No solution') : (final_den === 1 ? '\\\\( x = ' + fraction + ' \\\\)' : '\\\\( x = ' + fraction + ' \\\\) or \\\\( x = ' + repeating_decimal + ' \\\\)')"
-          }
-        },
-        "question": "Solve for x: <br> \\( {a}x - {b} = {c}x + {d} - {e}x \\).",
-        "answer": "{answer_text}"
-      },
+{
+  "id": "ALG1-2.4-B1",
+  "type": "template",
+  "objective": "Solving Equations with the Variable on Each Side",
+  "difficulty": "basic",
+  "variables": {
+    "case_selector": {
+      "formula": "Math.floor(Math.random() * 10)"
+    },
+    "a": {
+      "min": -10,
+      "max": 10,
+      "exclude": [
+        0,
+        1,
+        -1
+      ]
+    },
+    "b": {
+      "formula": "case_selector < 2 ? 2 : [-10,-9,-8,-7,-6,-5,-4,-3,-2,2,3,4,5,6,7,8,9,10][Math.floor(Math.random() * 18)]"
+    },
+    "c": {
+      "formula": "case_selector < 2 ? a : (function(values) { var choices = values.filter(function(value) { return value !== a; }); return choices[Math.floor(Math.random() * choices.length)]; })([-10,-9,-8,-7,-6,-5,-4,-3,-2,2,3,4,5,6,7,8,9,10])"
+    },
+    "d": {
+      "formula": "case_selector === 0 ? -b : case_selector === 1 ? b : [-10,-9,-8,-7,-6,-5,-4,-3,-2,-1,1,2,3,4,5,6,7,8,9,10][Math.floor(Math.random() * 20)]"
+    },
+    "x": {
+      "formula": "c === a ? 0 : (b + d) / (c - a)"
+    },
+    "xnum": {
+      "formula": "b + d"
+    },
+    "xden": {
+      "formula": "c - a"
+    },
+    "gcd": {
+      "formula": "(function gcd(x, y) { return y === 0 ? Math.abs(x) : gcd(y, x % y); })(xnum, xden)"
+    },
+    "final_num": {
+      "formula": "c === a ? 0 : (xnum / gcd) * (xden < 0 ? -1 : 1)"
+    },
+    "final_den": {
+      "formula": "c === a ? 1 : Math.abs(xden / gcd)"
+    },
+    "fraction": {
+      "formula": "final_den === 1 ? '' + final_num : '\\\\frac{' + final_num + '}{' + final_den + '}'"
+    },
+    "repeating_decimal": {
+      "formula": "(function(num, den) { var sign = num < 0 ? '-' : ''; num = Math.abs(num); var integerPart = Math.floor(num / den); var remainder = num % den; var seen = {}; var digits = ''; while (remainder !== 0 && seen[remainder] === undefined) { seen[remainder] = digits.length; remainder *= 10; digits += Math.floor(remainder / den); remainder %= den; } if (remainder === 0) return sign + integerPart + (digits.length ? '.' + digits : ''); var repeatStart = seen[remainder]; return sign + integerPart + '.' + digits.slice(0, repeatStart) + '\\\\overline{' + digits.slice(repeatStart) + '}'; })(final_num, final_den)"
+    },
+    "answer_text": {
+      "formula": "c === a ? (b + d === 0 ? 'All real numbers' : 'No solution') : (final_den === 1 ? '\\\\( x = ' + fraction + ' \\\\)' : '\\\\( x = ' + fraction + ' \\\\) or \\\\( x = ' + repeating_decimal + ' \\\\)')"
+    },
+    "solution_steps": {
+      "formula": "(function(a, b, c, d, fraction, repeating_decimal, final_den, answer_text) { var bTerm = b >= 0 ? ' + ' + b : ' - ' + Math.abs(b); var dTerm = d >= 0 ? ' - ' + d : ' + ' + Math.abs(d); var origEq = a + 'x' + bTerm + ' = ' + c + 'x' + dTerm; var step1Op = c >= 0 ? 'Subtract ' + c + 'x from both sides:' : 'Add ' + Math.abs(c) + 'x to both sides:'; var coeffDiff = a - c; var step1Eq = (coeffDiff === 0 ? '' : (coeffDiff === 1 ? 'x' : coeffDiff === -1 ? '-x' : coeffDiff + 'x')) + (coeffDiff === 0 ? b : bTerm) + ' = ' + (-d); if (c === a) {   var conclusion = (b + d === 0)     ? 'Since ' + b + ' = ' + (-d) + ' is always true, the solution is <b>All real numbers</b>.'     : 'Since ' + b + ' = ' + (-d) + ' is false, there is <b>No solution</b>.';   return '<b>Original Equation:</b> \\\\( ' + origEq + ' \\\\)<br><br>'     + '<b>Step 1 &mdash; Collect variable terms on the left side (' + step1Op.slice(0, -1).toLowerCase() + '):</b><br>'     + '\\\\( ' + step1Eq + ' \\\\)<br><br>'     + '<b>Conclusion:</b> ' + conclusion; } var step2Op = b >= 0 ? 'Subtract ' + b + ' from both sides:' : 'Add ' + Math.abs(b) + ' to both sides:'; var rhs = -d - b; var lhsVar = coeffDiff === 1 ? 'x' : coeffDiff === -1 ? '-x' : coeffDiff + 'x'; var step2Eq = lhsVar + ' = ' + rhs; if (coeffDiff === 1) {   return '<b>Original Equation:</b> \\\\( ' + origEq + ' \\\\)<br><br>'     + '<b>Step 1 &mdash; ' + step1Op + '</b><br>\\\\( ' + step1Eq + ' \\\\)<br><br>'     + '<b>Step 2 &mdash; ' + step2Op + '</b><br>\\\\( ' + step2Eq + ' \\\\)<br><br>'     + '<b>Final Answer:</b> ' + answer_text; } return '<b>Original Equation:</b> \\\\( ' + origEq + ' \\\\)<br><br>'   + '<b>Step 1 &mdash; ' + step1Op + '</b><br>\\\\( ' + step1Eq + ' \\\\)<br><br>'   + '<b>Step 2 &mdash; ' + step2Op + '</b><br>\\\\( ' + step2Eq + ' \\\\)<br><br>'   + '<b>Step 3 &mdash; Divide both sides by ' + coeffDiff + ':</b><br>'   + '\\\\( x = \\\\frac{' + rhs + '}{' + coeffDiff + '} \\\\)<br><br>'   + '<b>Final Answer:</b> ' + answer_text;})(a, b, c, d, fraction, repeating_decimal, final_den, answer_text)"
+    }
+  },
+  "question": "Solve for x: <br> \\( {a}x + {b} = {c}x - {d} \\).",
+  "answer": "{solution_steps}"
+},
+{
+  "id": "ALG1-2.4-B2",
+  "type": "template",
+  "objective": "Solving Equations with the Variable on Each Side",
+  "difficulty": "basic",
+  "variables": {
+    "case_selector": {
+      "formula": "Math.floor(Math.random() * 10)"
+    },
+    "a": {
+      "formula": "case_selector < 2 ? 2 : [-10,-9,-8,-7,-6,-5,-4,-3,-2,2,3,4,5,6,7,8,9,10][Math.floor(Math.random() * 18)]"
+    },
+    "b": {
+      "formula": "case_selector < 2 ? 2 : [-10,-9,-8,-7,-6,-5,-4,-3,-2,2,3,4,5,6,7,8,9,10][Math.floor(Math.random() * 18)]"
+    },
+    "e": {
+      "formula": "case_selector < 2 ? 2 : 2 + Math.floor(Math.random() * 9)"
+    },
+    "c": {
+      "formula": "case_selector < 2 ? 4 : (function(values) { var choices = values.filter(function(value) { return value !== a + e; }); return choices[Math.floor(Math.random() * choices.length)]; })([-10,-9,-8,-7,-6,-5,-4,-3,-2,2,3,4,5,6,7,8,9,10])"
+    },
+    "d": {
+      "formula": "case_selector === 0 ? -2 : case_selector === 1 ? 2 : [-10,-9,-8,-7,-6,-5,-4,-3,-2,-1,1,2,3,4,5,6,7,8,9,10][Math.floor(Math.random() * 20)]"
+    },
+    "x": {
+      "formula": "(-b-d) / (c -a-e).toFixed(2)"
+    },
+    "xnum": {
+      "formula": "-1 * (b + d)"
+    },
+    "xden": {
+      "formula": "c - a - e"
+    },
+    "gcd": {
+      "formula": "(function gcd(x, y) { return y === 0 ? Math.abs(x) : gcd(y, x % y); })(xnum, xden)"
+    },
+    "final_num": {
+      "formula": "(xnum / gcd) * (xden < 0 ? -1 : 1)"
+    },
+    "final_den": {
+      "formula": "Math.abs(xden / gcd)"
+    },
+    "fraction": {
+      "formula": "final_den === 1 ? '' + final_num : '\\\\frac{' + final_num + '}{' + final_den + '}'"
+    },
+    "repeating_decimal": {
+      "formula": "(function(num, den) { var sign = num < 0 ? '-' : ''; num = Math.abs(num); var integerPart = Math.floor(num / den); var remainder = num % den; var seen = {}; var digits = ''; while (remainder !== 0 && seen[remainder] === undefined) { seen[remainder] = digits.length; remainder *= 10; digits += Math.floor(remainder / den); remainder %= den; } if (remainder === 0) return sign + integerPart + (digits.length ? '.' + digits : ''); var repeatStart = seen[remainder]; return sign + integerPart + '.' + digits.slice(0, repeatStart) + '\\\\overline{' + digits.slice(repeatStart) + '}'; })(final_num, final_den)"
+    },
+    "answer_text": {
+      "formula": "c - a - e === 0 ? (b + d === 0 ? 'All real numbers' : 'No solution') : (final_den === 1 ? '\\\\( x = ' + fraction + ' \\\\)' : '\\\\( x = ' + fraction + ' \\\\) or \\\\( x = ' + repeating_decimal + ' \\\\)')"
+    },
+    "solution_steps": {
+      "formula": "(function() { var rhsCoeff = c - e; var lhsCoeff = a - rhsCoeff; var rhsConst = d + b; var termStr = function(k) { return k === 1 ? 'x' : (k === -1 ? '-x' : k + 'x'); }; var rhsCombined = termStr(rhsCoeff) + (d >= 0 ? ' + ' + d : ' - ' + Math.abs(d)); var lhsInitial = termStr(a) + ' - ' + (b < 0 ? '(' + b + ')' : b); var step1 = '<b>Step 1 &mdash; Combine like terms on the right side:</b><br>Combine \\\\( ' + termStr(c) + ' \\\\) and \\\\( -' + e + 'x \\\\):<br>\\\\( ' + lhsInitial + ' = ' + rhsCombined + ' \\\\)'; var moveOp = rhsCoeff >= 0 ? 'Subtract \\\\( ' + termStr(rhsCoeff) + ' \\\\) from' : 'Add \\\\( ' + termStr(Math.abs(rhsCoeff)) + ' \\\\) to'; if (lhsCoeff === 0) { var leftConst = -b; var step2 = '<br><br><b>Step 2 &mdash; Collect variable terms on the left side:</b><br>' + moveOp + ' both sides:<br>\\\\( ' + leftConst + ' = ' + d + ' \\\\)'; var step3 = '<br><br><b>Step 3 &mdash; Interpret the resulting statement:</b><br>' + (leftConst === d ? 'Since \\\\( ' + leftConst + ' = ' + d + ' \\\\) is always true, the solution is <b>' + answer_text + '</b>.' : 'Since \\\\( ' + leftConst + ' = ' + d + ' \\\\) is false, there is <b>' + answer_text + '</b>.'); return step1 + step2 + step3; } var lhsStep2 = termStr(lhsCoeff) + ' - ' + (b < 0 ? '(' + b + ')' : b); var step2 = '<br><br><b>Step 2 &mdash; Collect variable terms on the left side:</b><br>' + moveOp + ' both sides:<br>\\\\( ' + lhsStep2 + ' = ' + d + ' \\\\)'; var constOp = b >= 0 ? 'Add \\\\( ' + b + ' \\\\) to' : 'Subtract \\\\( ' + Math.abs(b) + ' \\\\) from'; var step3 = '<br><br><b>Step 3 &mdash; Isolate the variable term:</b><br>' + constOp + ' both sides:<br>\\\\( ' + termStr(lhsCoeff) + ' = ' + rhsConst + ' \\\\)'; var step4 = '<br><br><b>Step 4 &mdash; Solve for \\\\( x \\\\):</b><br>' + (lhsCoeff === 1 ? 'The variable is isolated: <b>' + answer_text + '</b>' : 'Divide both sides by \\\\( ' + lhsCoeff + ' \\\\):<br>\\\\( x = \\\\frac{' + rhsConst + '}{' + lhsCoeff + '} \\\\) &rarr; <b>' + answer_text + '</b>'); return step1 + step2 + step3 + step4; })()"
+    }
+  },
+  "question": "Solve for x: <br> \\( {a}x - {b} = {c}x + {d} - {e}x \\).",
+  "answer": "{solution_steps}"
+},
       {
         "id": "ALG1-2.4-I1",
         "type": "template",
