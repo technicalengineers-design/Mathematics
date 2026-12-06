@@ -19738,7 +19738,7 @@
   "id": "Key 6-4 A Forensics",
   "type": "template",
   "objective": "Write and solve an inequality involving margin of error in a real-world formula",
-  "difficulty": "basic",
+  "difficulty": "advanced",
   "variables": {
     "scenarios": { "formula": "[{ person: 'woman', pronoun: 'her', slope: 2.4, intercept: 46.2 }, { person: 'man', pronoun: 'his', slope: 2.3, intercept: 65.5 }]" },
     "scenario_index": { "formula": "Math.floor(Math.random() * scenarios.length)" },
