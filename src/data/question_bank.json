@@ -5047,7 +5047,7 @@
           }
         },
         "question": "Calculate and show the intercepts in the form (x,y), then sketch the graph of \\( {a|coef}x {b|signedCoef}y = {c} \\).<br>{blank_graph_svg}",
-        "answer": "\\( x \\)-intercept: \\( ({xIntercept}, 0) \\); \\( y \\)-intercept: \\( (0, {yIntercept}) \\)<br>{answer_graph_svg}"
+        "answer": "<b>Solution steps:</b><br><b>Find the x-intercept:</b> Set \\( y = 0 \\).<br>\\( {a|coef}x {b|signedCoef}y = {c} \\) becomes \\( {a|coef}x = {c} \\).<br>Divide both sides by \\( {a} \\): \\( x = \\frac{{c}}{{a}} = {xIntercept} \\).<br>Therefore, the \\( x \\)-intercept is \\( ({xIntercept}, 0) \\).<br><b>Find the y-intercept:</b> Set \\( x = 0 \\).<br>\\( {a|coef}x {b|signedCoef}y = {c} \\) becomes \\( {b|coef}y = {c} \\).<br>Divide both sides by \\( {b} \\): \\( y = \\frac{{c}}{{b}} = {yIntercept} \\).<br>Therefore, the \\( y \\)-intercept is \\( (0, {yIntercept}) \\).<br>{answer_graph_svg}"
       },
       {
         "id": "ALG 4.2 Ia Two Points to Slope",
