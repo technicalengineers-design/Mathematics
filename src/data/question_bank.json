@@ -27154,7 +27154,7 @@
   "id": "GEO 5.5b Triangle Congruence Postulates",
   "type": "template",
   "objective": "Identify triangle congruence postulates and right-triangle congruence theorems",
-  "difficulty": "medium",
+  "difficulty": "basic",
   "variables": {
     "list": {
       "formula": "(function(){var r=['HL','LL','LA','HA'],g=['SSS','SAS','ASA','AAS','Not Enough Information (SSA/AAA)'];r.sort(function(){return Math.random()-0.5;});g.sort(function(){return Math.random()-0.5;});var a=r.concat(g.slice(0,3));a.sort(function(){return Math.random()-0.5;});return a;})()"
