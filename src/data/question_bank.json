@@ -2415,7 +2415,7 @@
           }
         },
         "question": "Solve for \\( x \\): <br> \\(\\frac{ {a} }{ 2x - {b} } = \\frac{{c}}{ x + {d} } \\).",
-        "answer": "{ans_answer}"
+        "answer": "<b>Solution:</b><br>Cross-multiply:<br>\\( ({a})(x+({d})) = ({c})(2x-({b})) \\)<br>Distribute:<br>\\( ({a})x + ({a})({d}) = 2({c})x - ({c})({b}) \\)<br>Collect the x-terms and constants:<br>\\( ({a})({d}) + ({b})({c}) = (2({c})-({a}))x \\)<br>Solve for x:<br>\\( x = \\frac{({a})({d})+({b})({c})}{2({c})-({a})} \\)<br>Therefore, {ans_answer}"
       },
       {
         "id": "ALG1-2.7-B1",
