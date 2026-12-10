@@ -6054,46 +6054,38 @@
   "answer": "{answer_html}"
 },
 {
-        "id": "ALG 6.2a Solve and Graph the Inequality",
-        "type": "template",
-        "objective": "Solving Multi-Step Inequalities",
-        "difficulty": "basic",
-        "variables": {
-          "a": {
-            "min": -10,
-            "max": 10,
-            "exclude": [
-              0,
-              1,
-              -1
-            ]
-          },
-          "b": {
-            "min": -10,
-            "max": 10,
-            "exclude": [
-              "a",
-              0,
-              1,
-              -1
-            ]
-          },
-          "c": {
-            "min": -10,
-            "max": 10,
-            "exclude": [
-              "a",
-              "b",
-              -1,
-              1
-            ]
-          },
-          "x": {
-            "formula": "(c - b) / a"
-          }
-        },
-        "question": "Solve and graph: <br> \\( {a|coef}x {b|sign} \\leq {c} \\).",
-        "answer": "\\( x \\leq {x} \\) (Swap the inequality if \\( {a} < 0 \\)"
+  "id": "ALG 6.2a Solve and Graph the Inequality",
+  "type": "template",
+  "objective": "Solving Multi-Step Inequalities",
+  "difficulty": "basic",
+  "variables": {
+    "a": {
+      "min": -10,
+      "max": 10,
+      "exclude": [0, 1, -1]
+    },
+    "b": {
+      "min": -10,
+      "max": 10,
+      "exclude": ["a", 0, 1, -1]
+    },
+    "c": {
+      "min": -10,
+      "max": 10,
+      "exclude": ["a", "b", -1, 1]
+    },
+    "data": {
+      "formula": "(function(){\n  function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){var t=b;b=a%b;a=t;}return a||1;}\n  function fraction(n,d){\n    if(d<0){n=-n;d=-d;}\n    var g=gcd(n,d);n/=g;d/=g;\n    if(d===1)return String(n);\n    return n+'/'+d;\n  }\n  function makeNumberLine(sol,dir,closed,showSolution){\n    var w=440,h=68,min=-20,max=20,pad=24,usable=w-2*pad,step=usable/(max-min),y=30;\n    var sx=pad+(sol-min)*step;\n    var svg='<svg viewBox=\"0 0 '+w+' '+h+'\" style=\"width:100%;max-width:440px;height:auto;display:block;margin-top:8px\" xmlns=\"http://www.w3.org/2000/svg\">';\n    svg+='<line x1=\"'+(pad-10)+'\" y1=\"'+y+'\" x2=\"'+(w-pad+10)+'\" y2=\"'+y+'\" stroke=\"#202b36\" stroke-width=\"1.8\"/>';\n    svg+='<polygon points=\"'+(pad-15)+','+y+' '+(pad-7)+','+(y-4)+' '+(pad-7)+','+(y+4)+'\" fill=\"#202b36\"/>';\n    svg+='<polygon points=\"'+(w-pad+15)+','+y+' '+(w-pad+7)+','+(y-4)+' '+(w-pad+7)+','+(y+5)+'\" fill=\"#202b36\"/>';\n    for(var i=min;i<=max;i++){\n      var cx=pad+(i-min)*step, isMajor=i%5===0, th=isMajor?6:3;\n      svg+='<line x1=\"'+cx.toFixed(1)+'\" y1=\"'+(y-th)+'\" x2=\"'+cx.toFixed(1)+'\" y2=\"'+(y+th)+'\" stroke=\"#202b36\" stroke-width=\"'+(isMajor?'1.5':'1')+'\"/>';\n      if(isMajor)svg+='<text x=\"'+cx.toFixed(1)+'\" y=\"'+(y+19)+'\" font-family=\"Arial,sans-serif\" font-size=\"10\" fill=\"#202b36\" text-anchor=\"middle\">'+i+'</text>';\n    }\n    if(showSolution){\n      if(dir==='right'){\n        svg+='<line x1=\"'+sx.toFixed(1)+'\" y1=\"'+y+'\" x2=\"'+(w-pad+10)+'\" y2=\"'+y+'\" stroke=\"#0969da\" stroke-width=\"3.5\"/>';\n        svg+='<polygon points=\"'+(w-pad+16)+','+y+' '+(w-pad+6)+','+(y-5)+' '+(w-pad+6)+','+(y+5)+'\" fill=\"#0969da\"/>';\n      }else{\n        svg+='<line x1=\"'+(pad-10)+'\" y1=\"'+y+'\" x2=\"'+sx.toFixed(1)+'\" y2=\"'+y+'\" stroke=\"#0969da\" stroke-width=\"3.5\"/>';\n        svg+='<polygon points=\"'+(pad-16)+','+y+' '+(pad-6)+','+(y-5)+' '+(pad-6)+','+(y+5)+'\" fill=\"#0969da\"/>';\n      }\n      svg+='<circle cx=\"'+sx.toFixed(1)+'\" cy=\"'+y+'\" r=\"5\" fill=\"'+(closed?'#0969da':'#ffffff')+'\" stroke=\"#0969da\" stroke-width=\"2.2\"/>';\n      svg+='<text x=\"'+sx.toFixed(1)+'\" y=\"'+(y-11)+'\" font-family=\"Arial,sans-serif\" font-size=\"11\" font-weight=\"bold\" fill=\"#0969da\" text-anchor=\"middle\">'+fraction(c-b,a)+'</text>';\n    }\n    return svg+'</svg>';\n  }\n  var sol=(c-b)/a;\n  var dir=a>0?'left':'right';\n  var ansOp=a>0?'\\\\leq':'\\\\geq';\n  var solText=fraction(c-b,a);\n  var cardStyle='min-width:290px;border:1px solid #d0d7de;border-radius:6px;padding:12px 14px;background:#ffffff;box-sizing:border-box;';\n  var question='<div style=\"'+cardStyle+'\"><div style=\"font-weight:bold;font-size:14px;margin-bottom:6px;color:#202b36\">\\\\( '+a+'x '+(b<0?'- ':'+ ') + Math.abs(b)+' \\\\leq '+c+' \\\\)</div>'+makeNumberLine(sol,dir,true,false)+'</div>';\n  var answer='<div style=\"'+cardStyle+';background:#f6f8fa\"><div style=\"font-weight:bold;font-size:14px;margin-bottom:6px;color:#202b36\">\\\\( x '+ansOp+' '+solText+' \\\\)</div>'+makeNumberLine(sol,dir,true,true)+'</div>';\n  return {questionHtml:question,answerHtml:answer};\n})()"
+    },
+    "question_html": {
+      "formula": "data.questionHtml"
+    },
+    "answer_html": {
+      "formula": "data.answerHtml"
+    }
+  },
+  "question": "Solve and graph the inequality:{question_html}",
+  "answer": "{answer_html}"
 },
 {
   "id": "ALG 6.2b Write the Inequality",
@@ -6244,7 +6236,7 @@
       "formula": "data.answer_html"
     }
   },
-  "question": "Solve and graph each absolute value inequality:<br>{question_html}",
+  "question": "Solve each absolute value inequality:<br>{question_html}",
   "answer": "{answer_html}"
 },
 {
@@ -6263,7 +6255,7 @@
       "formula": "data.answer_html"
     }
   },
-  "question": "Solve and graph each absolute value inequality:{question_html}",
+  "question": "Solve each absolute value inequality:{question_html}",
   "answer": "{answer_html}"
 },
 {
@@ -6320,7 +6312,7 @@
       "formula": "data.answer_html"
     }
   },
-  "question": "Solve each linear inequality for <i>y</i>, identify and label the <i>x</i>- and <i>y</i>-intercepts, and graph the solution set on the coordinate grid:<br>{question_html}",
+  "question": "Solve each linear inequality for <i>y</i> and graph the solution set on the coordinate grid:<br>{question_html}",
   "answer": "{answer_html}"
 },
 {
@@ -6339,7 +6331,7 @@
       "formula": "data.answer_html"
     }
   },
-  "question": "Solve each linear inequality for <i>y</i>, identify and label the <i>x</i>- and <i>y</i>-intercepts, and graph the solution set on the coordinate grid:<br>{question_html}",
+  "question": "Solve each linear inequality for <i>y</i> and graph the solution set on the coordinate grid:<br>{question_html}",
   "answer": "{answer_html}"
 },
 {
@@ -27493,7 +27485,7 @@
   "difficulty": "basic",
   "variables": {
     "data": {
-      "formula": "(() => {\n  const units = ['mm', 'cm', 'in.', 'ft', 'yd', 'm', 'km', 'mi'];\n  const unit = units[Math.floor(Math.random() * units.length)];\n\n  // Randomize b and h (integers or clean half-integers, keeping product nice)\n  const bVals = [4, 5, 6, 7, 8, 9, 10, 11, 12, 14, 15, 16, 18, 20, 22, 24];\n  const hVals = [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 18];\n  const b = bVals[Math.floor(Math.random() * bVals.length)];\n  const h = hVals[Math.floor(Math.random() * hVals.length)];\n  const area = 0.5 * b * h;\n  const areaStr = Number.isInteger(area) ? String(area) : area.toFixed(1);\n\n  // Triangle shape: acute (apex above interior of base) or obtuse (apex overhangs base)\n  const isObtuse = Math.random() < 0.45;\n  // Randomize orientation angle (0 to 345 deg in 15 deg increments so base isn't always horizontal)\n  const angles = [0, 20, 35, 50, 75, 90, 115, 140, 165, 180, 205, 230, 255, 270, 295, 320, 340];\n  const rotDeg = angles[Math.floor(Math.random() * angles.length)];\n  const rad = (rotDeg * Math.PI) / 180;\n\n  // Build local coordinates centered near (0,0) before rotation\n  // Visual base width and height scaled cleanly for SVG\n  const visB = 150 + Math.floor(Math.random() * 40); // 150..189\n  const visH = 105 + Math.floor(Math.random() * 35); // 105..139\n\n  let apexOffset;\n  if (isObtuse) {\n    // Apex outside [0, visB] either to the left or right\n    const dir = Math.random() < 0.5 ? -1 : 1;\n    const overhang = 35 + Math.floor(Math.random() * 25); // 35..59\n    apexOffset = dir < 0 ? -overhang : visB + overhang;\n  } else {\n    // Acute/scalene: apex above interior [0.2*visB, 0.8*visB]\n    const frac = 0.22 + Math.random() * 0.56;\n    apexOffset = frac * visB;\n  }\n\n  // Local points: P1=(0,0), P2=(visB,0), Apex=(apexOffset, -visH), Foot=(apexOffset, 0)\n  const rawPts = [\n    { x: 0, y: 0 },\n    { x: visB, y: 0 },\n    { x: apexOffset, y: -visH },\n    { x: apexOffset, y: 0 }\n  ];\n\n  // Center bounding box of triangle+foot around (0,0)\n  const minX = Math.min(...rawPts.map(p => p.x));\n  const maxX = Math.max(...rawPts.map(p => p.x));\n  const minY = Math.min(...rawPts.map(p => p.y));\n  const maxY = Math.max(...rawPts.map(p => p.y));\n  const cx0 = (minX + maxX) / 2;\n  const cy0 = (minY + maxY) / 2;\n\n  const rot = (pt) => {\n    const dx = pt.x - cx0;\n    const dy = pt.y - cy0;\n    return {\n      x: 210 + dx * Math.cos(rad) - dy * Math.sin(rad),\n      y: 165 + dx * Math.sin(rad) + dy * Math.cos(rad)\n    };\n  };\n\n  const P1 = rot(rawPts[0]);\n  const P2 = rot(rawPts[1]);\n  const Apex = rot(rawPts[2]);\n  const Foot = rot(rawPts[3]);\n\n  // Unit vectors for base (P1 -> P2) and outward normal away from Apex\n  const bLen = Math.hypot(P2.x - P1.x, P2.y - P1.y);\n  const ux = (P2.x - P1.x) / bLen;\n  const uy = (P2.y - P1.y) / bLen;\n\n  // Height vector from Foot -> Apex\n  const hLen = Math.hypot(Apex.x - Foot.x, Apex.y - Foot.y);\n  const hx = (Apex.x - Foot.x) / hLen;\n  const hy = (Apex.y - Foot.y) / hLen;\n\n  // Outward normal from base (opposite to Foot -> Apex)\n  const nx = -hx;\n  const ny = -hy;\n\n  // Right-angle marker at Foot (size 10px)\n  const ra = 10;\n  // Direction along base toward midpoint of base so right-angle box sits neatly\n  const midBase = { x: (P1.x + P2.x) / 2, y: (P1.y + P2.y) / 2 };\n  const toMidDot = (midBase.x - Foot.x) * ux + (midBase.y - Foot.y) * uy;\n  const sgn = toMidDot >= 0 ? 1 : -1;\n\n  const ra1 = { x: Foot.x + sgn * ux * ra, y: Foot.y + sgn * uy * ra };\n  const ra2 = { x: ra1.x + hx * ra, y: ra1.y + hy * ra };\n  const ra3 = { x: Foot.x + hx * ra, y: Foot.y + hy * ra };\n\n  // Base label position: offset outward from base midpoint by 24px\n  const baseLabelPos = {\n    x: midBase.x + nx * 24,\n    y: midBase.y + ny * 24\n  };\n\n  // Height label position: offset perpendicular to altitude line\n  // Choose side away from the triangle interior if obtuse, or slightly offset to right of altitude vector\n  const midAlt = { x: (Foot.x + Apex.x) / 2, y: (Foot.y + Apex.y) / 2 };\n  let altSide = 1;\n  if (isObtuse) {\n    // Push label away from base midpoint\n    const dotSide = (midAlt.x - midBase.x) * ux + (midAlt.y - midBase.y) * uy;\n    altSide = dotSide >= 0 ? 1 : -1;\n  } else {\n    altSide = (Apex.x - P1.x) * ux + (Apex.y - P1.y) * uy > bLen / 2 ? -1 : 1;\n  }\n  const heightLabelPos = {\n    x: midAlt.x + altSide * ux * 28,\n    y: midAlt.y + altSide * uy * 28\n  };\n\n  // Extension dashed line if obtuse (from nearest base endpoint to Foot)\n  let extLineSvg = '';\n  if (isObtuse) {\n    const d1 = Math.hypot(Foot.x - P1.x, Foot.y - P1.y);\n    const d2 = Math.hypot(Foot.x - P2.x, Foot.y - P2.y);\n    const nearPt = d1 < d2 ? P1 : P2;\n    extLineSvg = `<line x1=\"${nearPt.x.toFixed(1)}\" y1=\"${nearPt.y.toFixed(1)}\" x2=\"${Foot.x.toFixed(1)}\" y2=\"${Foot.y.toFixed(1)}\" stroke=\"#64748b\" stroke-width=\"1.5\" stroke-dasharray=\"4,4\" />`;\n  }\n\n  const labelPill = (x, y, text, color) => {\n    const w = Math.max(44, text.length * 8.2 + 12);\n    const hBox = 22;\n    return `\n      <rect x=\"${(x - w / 2).toFixed(1)}\" y=\"${(y - hBox / 2).toFixed(1)}\" width=\"${w.toFixed(1)}\" height=\"${hBox}\" rx=\"4\" fill=\"#ffffff\" fill-opacity=\"0.92\" />\n      <text x=\"${x.toFixed(1)}\" y=\"${(y + 5).toFixed(1)}\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"${color}\">${text}</text>\n    `;\n  };\n\n  const bText = `${b} ${unit}`;\n  const hText = `${h} ${unit}`;\n\n  const svg = `\n    <svg width=\"420\" height=\"330\" viewBox=\"0 0 420 330\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%; height:auto; display:block; margin: 4px 0;\">\n      <polygon points=\"${P1.x.toFixed(1)},${P1.y.toFixed(1)} ${P2.x.toFixed(1)},${P2.y.toFixed(1)} ${Apex.x.toFixed(1)},${Apex.y.toFixed(1)}\" fill=\"#eff6ff\" stroke=\"#1e293b\" stroke-width=\"2.4\" stroke-linejoin=\"round\" />\n      ${extLineSvg}\n      <line x1=\"${Apex.x.toFixed(1)}\" y1=\"${Apex.y.toFixed(1)}\" x2=\"${Foot.x.toFixed(1)}\" y2=\"${Foot.y.toFixed(1)}\" stroke=\"#dc2626\" stroke-width=\"2\" stroke-dasharray=\"5,4\" />\n      <polyline points=\"${ra1.x.toFixed(1)},${ra1.y.toFixed(1)} ${ra2.x.toFixed(1)},${ra2.y.toFixed(1)} ${ra3.x.toFixed(1)},${ra3.y.toFixed(1)}\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"1.6\" />\n      ${labelPill(baseLabelPos.x, baseLabelPos.y, bText, '#1e3a8a')}\n      ${labelPill(heightLabelPos.x, heightLabelPos.y, hText, '#b91c1c')}\n    </svg>\n  `.trim();\n\n  const fracHalf = `<span style=\"display:inline-flex; flex-direction:column; align-items:center; vertical-align:middle; font-size:0.88em; line-height:1.05; margin:0 3px;\"><span style=\"border-bottom:1.5px solid currentColor; padding:0 3px;\">1</span><span style=\"padding:0 3px;\">2</span></span>`;\n\n  const q_html = `\n    <div style=\"font-size:15px; line-height:1.5; color:#0f172a;\">\n      <div>Find the area of the triangle shown below using the formula <b><i>A</i> = ${fracHalf}<i>bh</i></b>.</div>\n      <div style=\"margin-top:6px;\">${svg}</div>\n      <div style=\"height:110px;\"></div>\n    </div>\n  `.trim();\n\n  const a_html = `\n    <div style=\"font-size:15px; line-height:1.65; color:#0f172a;\">\n      <div><b>Formula:</b> <i>A</i> = ${fracHalf}<i>bh</i></div>\n      <div><b>Identify values from figure:</b> Base <i>b</i> = ${b} ${unit}, Perpendicular height <i>h</i> = ${h} ${unit}</div>\n      <div><b>Substitute &amp; calculate:</b></div>\n      <div style=\"padding-left:14px;\">\n        <i>A</i> = ${fracHalf}(${b} ${unit})(${h} ${unit})<br>\n        <i>A</i> = ${fracHalf}(${b * h} ${unit}<sup>2</sup>)<br>\n        <b><i>A</i> = ${areaStr} ${unit}<sup>2</sup></b>\n      </div>\n    </div>\n  `.trim();\n\n  return { q_html, a_html };\n})()"
+      "formula": "(() => {\n  const units = ['mm', 'cm', 'in.', 'ft', 'yd', 'm', 'km', 'mi'];\n  const unit = units[Math.floor(Math.random() * units.length)];\n\n  // Randomize b and h (integers or clean half-integers, keeping product nice)\n  const bVals = [4, 5, 6, 7, 8, 9, 10, 11, 12, 14, 15, 16, 18, 20, 22, 24];\n  const hVals = [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 18];\n  const b = bVals[Math.floor(Math.random() * bVals.length)];\n  const h = hVals[Math.floor(Math.random() * hVals.length)];\n  const area = 0.5 * b * h;\n  const areaStr = Number.isInteger(area) ? String(area) : area.toFixed(1);\n\n  // Triangle shape: acute (apex above interior of base) or obtuse (apex overhangs base)\n  const isObtuse = Math.random() < 0.45;\n  // Randomize orientation angle (0 to 345 deg in 15 deg increments so base isn't always horizontal)\n  const angles = [0, 20, 35, 50, 75, 90, 115, 140, 165, 180, 205, 230, 255, 270, 295, 320, 340];\n  const rotDeg = angles[Math.floor(Math.random() * angles.length)];\n  const rad = (rotDeg * Math.PI) / 180;\n\n  // Build local coordinates centered near (0,0) before rotation\n  // Visual base width and height scaled cleanly for SVG\n  const visB = 150 + Math.floor(Math.random() * 40); // 150..189\n  const visH = 105 + Math.floor(Math.random() * 35); // 105..139\n\n  let apexOffset;\n  if (isObtuse) {\n    // Apex outside [0, visB] either to the left or right\n    const dir = Math.random() < 0.5 ? -1 : 1;\n    const overhang = 35 + Math.floor(Math.random() * 25); // 35..59\n    apexOffset = dir < 0 ? -overhang : visB + overhang;\n  } else {\n    // Acute/scalene: apex above interior [0.2*visB, 0.8*visB]\n    const frac = 0.22 + Math.random() * 0.56;\n    apexOffset = frac * visB;\n  }\n\n  // Local points: P1=(0,0), P2=(visB,0), Apex=(apexOffset, -visH), Foot=(apexOffset, 0)\n  const rawPts = [\n    { x: 0, y: 0 },\n    { x: visB, y: 0 },\n    { x: apexOffset, y: -visH },\n    { x: apexOffset, y: 0 }\n  ];\n\n  // Center bounding box of triangle+foot around (0,0)\n  const minX = Math.min(...rawPts.map(p => p.x));\n  const maxX = Math.max(...rawPts.map(p => p.x));\n  const minY = Math.min(...rawPts.map(p => p.y));\n  const maxY = Math.max(...rawPts.map(p => p.y));\n  const cx0 = (minX + maxX) / 2;\n  const cy0 = (minY + maxY) / 2;\n\n  const rot = (pt) => {\n    const dx = pt.x - cx0;\n    const dy = pt.y - cy0;\n    return {\n      x: 210 + dx * Math.cos(rad) - dy * Math.sin(rad),\n      y: 165 + dx * Math.sin(rad) + dy * Math.cos(rad)\n    };\n  };\n\n  const P1 = rot(rawPts[0]);\n  const P2 = rot(rawPts[1]);\n  const Apex = rot(rawPts[2]);\n  const Foot = rot(rawPts[3]);\n\n  // Unit vectors for base (P1 -> P2) and outward normal away from Apex\n  const bLen = Math.hypot(P2.x - P1.x, P2.y - P1.y);\n  const ux = (P2.x - P1.x) / bLen;\n  const uy = (P2.y - P1.y) / bLen;\n\n  // Height vector from Foot -> Apex\n  const hLen = Math.hypot(Apex.x - Foot.x, Apex.y - Foot.y);\n  const hx = (Apex.x - Foot.x) / hLen;\n  const hy = (Apex.y - Foot.y) / hLen;\n\n  // Outward normal from base (opposite to Foot -> Apex)\n  const nx = -hx;\n  const ny = -hy;\n\n  // Right-angle marker at Foot (size 10px)\n  const ra = 10;\n  // Direction along base toward midpoint of base so right-angle box sits neatly\n  const midBase = { x: (P1.x + P2.x) / 2, y: (P1.y + P2.y) / 2 };\n  const toMidDot = (midBase.x - Foot.x) * ux + (midBase.y - Foot.y) * uy;\n  const sgn = toMidDot >= 0 ? 1 : -1;\n\n  const ra1 = { x: Foot.x + sgn * ux * ra, y: Foot.y + sgn * uy * ra };\n  const ra2 = { x: ra1.x + hx * ra, y: ra1.y + hy * ra };\n  const ra3 = { x: Foot.x + hx * ra, y: Foot.y + hy * ra };\n\n  // Base label position: offset outward from base midpoint by 24px\n  const baseLabelPos = {\n    x: midBase.x + nx * 24,\n    y: midBase.y + ny * 24\n  };\n\n  // Height label position: offset perpendicular to altitude line\n  // Choose side away from the triangle interior if obtuse, or slightly offset to right of altitude vector\n  const midAlt = { x: (Foot.x + Apex.x) / 2, y: (Foot.y + Apex.y) / 2 };\n  let altSide = 1;\n  if (isObtuse) {\n    // Push label away from base midpoint\n    const dotSide = (midAlt.x - midBase.x) * ux + (midAlt.y - midBase.y) * uy;\n    altSide = dotSide >= 0 ? 1 : -1;\n  } else {\n    altSide = (Apex.x - P1.x) * ux + (Apex.y - P1.y) * uy > bLen / 2 ? -1 : 1;\n  }\n  const heightLabelPos = {\n    x: midAlt.x + altSide * ux * 28,\n    y: midAlt.y + altSide * uy * 28\n  };\n\n  // Extension dashed line if obtuse (from nearest base endpoint to Foot)\n  let extLineSvg = '';\n  if (isObtuse) {\n    const d1 = Math.hypot(Foot.x - P1.x, Foot.y - P1.y);\n    const d2 = Math.hypot(Foot.x - P2.x, Foot.y - P2.y);\n    const nearPt = d1 < d2 ? P1 : P2;\n    extLineSvg = `<line x1=\"${nearPt.x.toFixed(1)}\" y1=\"${nearPt.y.toFixed(1)}\" x2=\"${Foot.x.toFixed(1)}\" y2=\"${Foot.y.toFixed(1)}\" stroke=\"#64748b\" stroke-width=\"1.5\" stroke-dasharray=\"4,4\" />`;\n  }\n\n  const labelPill = (x, y, text, color) => {\n    const w = Math.max(44, text.length * 8.2 + 12);\n    const hBox = 22;\n    return `\n      <rect x=\"${(x - w / 2).toFixed(1)}\" y=\"${(y - hBox / 2).toFixed(1)}\" width=\"${w.toFixed(1)}\" height=\"${hBox}\" rx=\"4\" fill=\"#ffffff\" fill-opacity=\"0.92\" />\n      <text x=\"${x.toFixed(1)}\" y=\"${(y + 5).toFixed(1)}\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"${color}\">${text}</text>\n    `;\n  };\n\n  const bText = `${b} ${unit}`;\n  const hText = `${h} ${unit}`;\n\n  const svg = `\n    <svg width=\"420\" height=\"330\" viewBox=\"0 0 420 330\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%; height:auto; display:block; margin: 4px 0;\">\n      <polygon points=\"${P1.x.toFixed(1)},${P1.y.toFixed(1)} ${P2.x.toFixed(1)},${P2.y.toFixed(1)} ${Apex.x.toFixed(1)},${Apex.y.toFixed(1)}\" fill=\"#eff6ff\" stroke=\"#1e293b\" stroke-width=\"2.4\" stroke-linejoin=\"round\" />\n      ${extLineSvg}\n      <line x1=\"${Apex.x.toFixed(1)}\" y1=\"${Apex.y.toFixed(1)}\" x2=\"${Foot.x.toFixed(1)}\" y2=\"${Foot.y.toFixed(1)}\" stroke=\"#dc2626\" stroke-width=\"2\" stroke-dasharray=\"5,4\" />\n      <polyline points=\"${ra1.x.toFixed(1)},${ra1.y.toFixed(1)} ${ra2.x.toFixed(1)},${ra2.y.toFixed(1)} ${ra3.x.toFixed(1)},${ra3.y.toFixed(1)}\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"1.6\" />\n      ${labelPill(baseLabelPos.x, baseLabelPos.y, bText, '#1e3a8a')}\n      ${labelPill(heightLabelPos.x, heightLabelPos.y, hText, '#b91c1c')}\n    </svg>\n  `.trim();\n\n  const fracHalf = `<span style=\"display:inline-flex; flex-direction:column; align-items:center; vertical-align:middle; font-size:0.88em; line-height:1.05; margin:0 3px;\"><span style=\"border-bottom:1.5px solid currentColor; padding:0 3px;\">1</span><span style=\"padding:0 3px;\">2</span></span>`;\n\n  const q_html = `\n    <div style=\"font-size:15px; line-height:1.5; color:#0f172a;\">\n      <div>Find the area of the triangle shown below.\n      <div style=\"margin-top:6px;\">${svg}</div>\n      <div style=\"height:110px;\"></div>\n    </div>\n  `.trim();\n\n  const a_html = `\n    <div style=\"font-size:15px; line-height:1.65; color:#0f172a;\">\n      <div><b>Formula:</b> <i>A</i> = ${fracHalf}<i>bh</i></div>\n      <div><b>Identify values from figure:</b> Base <i>b</i> = ${b} ${unit}, Perpendicular height <i>h</i> = ${h} ${unit}</div>\n      <div><b>Substitute &amp; calculate:</b></div>\n      <div style=\"padding-left:14px;\">\n        <i>A</i> = ${fracHalf}(${b} ${unit})(${h} ${unit})<br>\n        <i>A</i> = ${fracHalf}(${b * h} ${unit}<sup>2</sup>)<br>\n        <b><i>A</i> = ${areaStr} ${unit}<sup>2</sup></b>\n      </div>\n    </div>\n  `.trim();\n\n  return { q_html, a_html };\n})()"
     },
     "q_html": {
       "formula": "data.q_html"
