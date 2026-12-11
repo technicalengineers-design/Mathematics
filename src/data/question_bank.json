@@ -27944,7 +27944,7 @@
   "id": "Key 6-4 A Forensics",
   "type": "template",
   "objective": "Write and solve an inequality involving margin of error in a real-world formula",
-  "difficulty": "Advanced",
+  "difficulty": "advanced",
   "variables": {
     "scenarios": { "formula": "[{ person: 'woman', pronoun: 'her', slope: 2.4, intercept: 46.2 }, { person: 'man', pronoun: 'his', slope: 2.3, intercept: 65.5 }]" },
     "scenario_index": { "formula": "Math.floor(Math.random() * scenarios.length)" },
@@ -27967,7 +27967,7 @@
   "id": "Key 6-5 A Drinks",
   "type": "template",
   "objective": "Write, solve, and graph a two-variable linear inequality in standard form from a real-world scenario",
-  "difficulty": "Advanced",
+  "difficulty": "advanced",
   "variables": {
     "scenarios": { "formula": "[{ budget: 20, w: 0.80, s: 1.25 }, { budget: 24, w: 0.80, s: 1.50 }, { budget: 30, w: 1.00, s: 1.50 }, { budget: 18, w: 0.75, s: 1.50 }, { budget: 30, w: 1.25, s: 1.50 }, { budget: 20, w: 0.80, s: 1.00 }, { budget: 24, w: 1.20, s: 1.60 }, { budget: 15, w: 0.75, s: 1.25 }, { budget: 30, w: 1.20, s: 1.50 }]" },
     "idx": { "formula": "Math.floor(Math.random() * scenarios.length)" },
