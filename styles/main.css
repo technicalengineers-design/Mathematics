@@ -451,6 +451,20 @@ button.small {
   padding: 8px 0;
 }
 
+.solution-steps {
+  margin-top: 6px;
+  white-space: normal;
+}
+
+.solution-steps ol {
+  margin: 4px 0 0 20px;
+  padding-left: 18px;
+}
+
+.solution-steps li {
+  margin-bottom: 3px;
+}
+
 canvas { 
   display: block; 
   margin: var(--graph-canvas-vertical-margin, 15px) 0; 
