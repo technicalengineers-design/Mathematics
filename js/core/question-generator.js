@@ -201,7 +201,7 @@ class QuestionGenerator {
 
     const questionText = this.processTemplateText(question.question || "", variables);
     const answerText   = this.processTemplateText(question.answer   || "", variables);
-    const solutionText = this.buildSolution(question, questionText, answerText);
+    const solutionText = this.buildSolution(question, answerText);
 
     return {
       ...question,
@@ -214,7 +214,7 @@ class QuestionGenerator {
     };
   }
 
-  buildSolution(question, questionText, answerText) {
+  buildSolution(question, answerText) {
     if (!answerText) {
       return `
         <div class="solution-steps">

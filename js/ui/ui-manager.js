@@ -928,6 +928,23 @@ class UIManager {
         return;
       }
 
+      const requestedPrintLine = window.prompt("Optional line to print at the top (leave blank for none):", "");
+      if (requestedPrintLine === null) return;
+
+      const printLine = requestedPrintLine.replace(/\s+/g, " ").trim();
+      outputElement.classList.remove("has-print-custom-line");
+      document.body.classList.remove("has-print-custom-line");
+      outputElement.querySelector(".print-custom-line")?.remove();
+
+      if (printLine) {
+        const printLineElement = document.createElement("div");
+        printLineElement.className = "print-custom-line";
+        printLineElement.textContent = printLine;
+        outputElement.prepend(printLineElement);
+        outputElement.classList.add("has-print-custom-line");
+        document.body.classList.add("has-print-custom-line");
+      }
+
       const titleElement = outputElement.querySelector("#displayTitle");
       const rawTitle = (titleElement?.textContent || "assignment").trim();
       const safeTitle = rawTitle
@@ -944,13 +961,25 @@ class UIManager {
         document.title = previousTitle;
       };
 
+      const clearPrintLine = () => {
+        outputElement.classList.remove("has-print-custom-line");
+        document.body.classList.remove("has-print-custom-line");
+        outputElement.querySelector(".print-custom-line")?.remove();
+      };
+
       document.title = safeTitle;
 
       // Restore title when printing completes
-      window.addEventListener("afterprint", restoreTitle, { once: true });
+      window.addEventListener("afterprint", () => {
+        restoreTitle();
+        clearPrintLine();
+      }, { once: true });
 
       // Fallback restore in case afterprint is not fired by the browser
-      setTimeout(restoreTitle, 3000);
+      setTimeout(() => {
+        restoreTitle();
+      }, 3000);
+      setTimeout(clearPrintLine, 30000);
 
       window.print();
 

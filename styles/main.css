@@ -376,6 +376,10 @@ button.small {
   z-index: 1;
 }
 
+.print-custom-line {
+  display: none;
+}
+
 .print-assignment-header {
   display: flex;
   align-items: baseline;
@@ -580,6 +584,28 @@ canvas {
 @media print {
   @page {
     margin-bottom: 30pt;
+  }
+
+  body.has-print-custom-line {
+    padding-top: 5pt;
+  }
+
+  #output.has-print-custom-line {
+    position: relative;
+    padding-top: 30pt;
+  }
+
+  .print-custom-line {
+    position: absolute;
+    top: 0;
+    left: 20pt;
+    right: 20pt;
+    display: block;
+    overflow: hidden;
+    font-size: 8pt;
+    line-height: 10pt;
+    white-space: nowrap;
+    text-overflow: ellipsis;
   }
 
   /* Convert default spacing to print units */
