@@ -572,6 +572,16 @@ canvas {
   :root {
     --question-spacing: 15pt; /* Default print spacing */
   }
+
+  .assignment-footer-note {
+    position: fixed;
+    left: 15pt;
+    right: 15pt;
+    bottom: 12pt;
+    width: auto;
+    text-align: center;
+    page-break-inside: avoid;
+  }
   
   .header-section,
   .section:not(#output),
