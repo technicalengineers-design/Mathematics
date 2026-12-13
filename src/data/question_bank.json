@@ -5170,7 +5170,7 @@
             "formula": "missing_coordinate === 'y2' ? '?' : String(y2)"
           },
           "calculation_steps": {
-            "formula": "(function(){var l=String.fromCharCode(92);return missing_coordinate === 'x2' ? l+'(m = '+l+'frac{y_2-y_1}{x_2-x_1}'+l+')<br><b>Find '+l+'(x_2'+l+'):</b><br>'+l+'({m} = '+l+'frac{({y2})-({y1})}{x_2-({x1})}'+l+')<br>'+l+'(x_2 = x_1 + '+l+'frac{y_2-y_1}{m} = {x1} + '+l+'frac{({y2})-({y1})}{({m})} = {x2}'+l+')' : l+'(m = '+l+'frac{y_2-y_1}{x_2-x_1}'+l+')<br><b>Find '+l+'(y_2'+l+'):</b><br>'+l+'({m} = '+l+'frac{y_2-({y1})}{({x2})-({x1})}'+l+')<br>'+l+'(y_2 = y_1 + m(x_2-x_1) = {y1} + ({m})(({x2})-({x1})) = {y2}'+l+')';})()"
+            "formula": "(function(){var l=String.fromCharCode(92);return missing_coordinate === 'x2' ? l+'(m = '+l+'frac{y_2-y_1}{x_2-x_1}'+l+')<br><b>Find '+l+'(x_2'+l+'):</b><br>'+l+'({m} = '+l+'frac{({y2})-({y1})}{x_2-({x1})}'+l+')<br>'+l+'(x_2 = x_1 + (y_2-y_1)/m = {x1} + '+l+'frac{({y2})-({y1})}{({m})} = {x2}'+l+')' : l+'(m = '+l+'frac{y_2-y_1}{x_2-x_1}'+l+')<br><b>Find '+l+'(y_2'+l+'):</b><br>'+l+'({m} = '+l+'frac{y_2-({y1})}{({x2})-({x1})}'+l+')<br>'+l+'(y_2 = y_1 + m(x_2-x_1) = {y1} + ({m})(({x2})-({x1})) = {y2}'+l+')';})()"
           }
         },
         "question": "Given the slope \\( m = {m} \\), find the missing coordinate of the points \\( ({x1}, {y1}) \\) and \\( ({point2_x}, {point2_y}) \\) and graph the points and line and label the points.<br>{blank_graph_svg}",
