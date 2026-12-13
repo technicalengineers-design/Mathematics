@@ -26123,7 +26123,7 @@
             "formula": "proof_type === 1 ? [0,2,4][Math.floor(Math.random() * 3)] : [0,1,2,4][Math.floor(Math.random() * 4)]"
           },
           "proof_givens": {
-            "formula": "proof_type === 0 ? '<span style=text-decoration:overline>AB</span> is congruent to <span style=text-decoration:overline>CD</span>' : '<span style=text-decoration:overline>AB</span> is congruent to <span style=text-decoration:overline>CD</span>, and <span style=text-decoration:overline>CD</span> is congruent to <span style=text-decoration:overline>EF</span>'"
+            "formula": "proof_type === 0 ? '<span style=text-decoration:overline>AB</span> is congruent to <span style=text-decoration:overline>CD</span>, and points A, B, C, and D are collinear in that order' : '<span style=text-decoration:overline>AB</span> is congruent to <span style=text-decoration:overline>CD</span>, and <span style=text-decoration:overline>CD</span> is congruent to <span style=text-decoration:overline>EF</span>'"
           },
           "proof_goal": {
             "formula": "proof_type === 0 ? '<span style=text-decoration:overline>AC</span> is congruent to <span style=text-decoration:overline>BD</span>' : '<span style=text-decoration:overline>AB</span> is congruent to <span style=text-decoration:overline>EF</span>'"
