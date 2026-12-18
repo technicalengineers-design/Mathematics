@@ -6794,7 +6794,7 @@
       "formula": "graph_assets.solution"
     }
   },
-  "question": "Use a graphing calculator to see the graph of \\(f(x)\\), then state the x-intercepts and y-intercepts: <br> \\( f(x) = x^2 {b|signedCoef}x {c|sign} \\)<br>{blank_graph_svg}",
+  "question": "Use a graphing calculator to see and sketch on the grid below the graph of \\(f(x)\\), then state the x-intercepts and y-intercepts: <br> \\( f(x) = x^2 {b|signedCoef}x {c|sign} \\)<br>{blank_graph_svg}",
   "answer": "x-intercepts: \\( ({p}, 0), ({q}, 0) \\) <br> y-intercept: \\( (0, {c}) \\)<br>{solution_graph_svg}"
 },
 {
@@ -6885,7 +6885,7 @@
       "formula": "graph_assets.solution"
     }
   },
-  "question": "Use a graphing calculator to see the graph of \\(f(x) = {a|coef}x^3 {b|signedCoef}x^2 {c|signedCoef}x {d|sign}\\), then find the missing values: <br> a) \\( f({x1}) = ? \\) <br> b) \\( f({x2}) = ? \\) <br> c) \\( f(?) = {y3} \\) <br> d) \\( f(?) = {y4} \\)<br>{blank_graph_svg}",
+  "question": "Use a graphing calculator to see and sketch on the grid below the graph of \\(f(x) = {a|coef}x^3 {b|signedCoef}x^2 {c|signedCoef}x {d|sign}\\), then find the missing values: <br> a) \\( f({x1}) = ? \\) <br> b) \\( f({x2}) = ? \\) <br> c) \\( f(?) = {y3} \\) <br> d) \\( f(?) = {y4} \\)<br>{blank_graph_svg}",
   "answer": "a) \\( f({x1}) = {y1} \\) <br> b) \\( f({x2}) = {y2} \\) <br> c) \\( f({x3}) = {y3} \\) <br> d) \\( f({x4}) = {y4} \\)<br>{solution_graph_svg}"
 },
 {
@@ -19554,7 +19554,7 @@
       "formula": "graph_assets.solution"
     }
   },
-  "question": "Use a graphing calculator to see the graph of \\(f(x)\\), then state the x-intercepts and y-intercepts: <br> \\( f(x) = x^2 {b|signedCoef}x {c|sign} \\)<br>{blank_graph_svg}",
+  "question": "Use a graphing calculator to see and sketch on the grid below the graph of \\(f(x)\\), then state the x-intercepts and y-intercepts: <br> \\( f(x) = x^2 {b|signedCoef}x {c|sign} \\)<br>{blank_graph_svg}",
   "answer": "x-intercepts: \\( ({p}, 0), ({q}, 0) \\) <br> y-intercept: \\( (0, {c}) \\)<br>{solution_graph_svg}"
 },
 {
@@ -19645,7 +19645,7 @@
       "formula": "graph_assets.solution"
     }
   },
-  "question": "Use a graphing calculator to see the graph of \\(f(x) = {a|coef}x^3 {b|signedCoef}x^2 {c|signedCoef}x {d|sign}\\), then find the missing values: <br> a) \\( f({x1}) = ? \\) <br> b) \\( f({x2}) = ? \\) <br> c) \\( f(?) = {y3} \\) <br> d) \\( f(?) = {y4} \\)<br>{blank_graph_svg}",
+  "question": "Use a graphing calculator to see and sketch on the grid below the graph of \\(f(x) = {a|coef}x^3 {b|signedCoef}x^2 {c|signedCoef}x {d|sign}\\), then find the missing values: <br> a) \\( f({x1}) = ? \\) <br> b) \\( f({x2}) = ? \\) <br> c) \\( f(?) = {y3} \\) <br> d) \\( f(?) = {y4} \\)<br>{blank_graph_svg}",
   "answer": "a) \\( f({x1}) = {y1} \\) <br> b) \\( f({x2}) = {y2} \\) <br> c) \\( f({x3}) = {y3} \\) <br> d) \\( f({x4}) = {y4} \\)<br>{solution_graph_svg}"
 },
 {
@@ -27768,7 +27768,7 @@
       "formula": "graph_assets.solution"
     }
   },
-  "question": "Use a graphing calculator to see the graph of \\(f(x)\\), then state the x-intercepts and y-intercepts: <br> \\( f(x) = x^2 {b|signedCoef}x {c|sign} \\)<br>{blank_graph_svg}",
+  "question": "Use a graphing calculator to see and sketch on the grid below the graph of \\(f(x)\\), then state the x-intercepts and y-intercepts: <br> \\( f(x) = x^2 {b|signedCoef}x {c|sign} \\)<br>{blank_graph_svg}",
   "answer": "x-intercepts: \\( ({p}, 0), ({q}, 0) \\) <br> y-intercept: \\( (0, {c}) \\)<br>{solution_graph_svg}"
 },
 {
