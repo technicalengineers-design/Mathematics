@@ -2334,10 +2334,13 @@
           },
           "ans_answer": {
             "formula": "ans_final_den===1?'\\\\( x = '+ans_fraction+' \\\\)':'\\\\( x = '+ans_fraction+' \\\\) or \\\\( x = '+ans_repeating_decimal+' \\\\)'"
+          },
+          "solution_steps": {
+            "formula": "(function(){var cross='\\\\( '+c+'(x-'+a+') = '+b+'x \\\\)';var ac=a*c;var distributed='\\\\( '+c+'x '+(ac>=0?'- '+ac:'+ '+Math.abs(ac))+' = '+b+'x \\\\)';var collected='\\\\( ('+(c-b)+')x = '+ac+' \\\\)';var solved='\\\\( x = '+ans_fraction+' \\\\)';return '<b>Solution:</b><br><b>Step 1 - Cross-multiply:</b><br>'+cross+'<br><b>Step 2 - Distribute and collect x-terms:</b><br>'+distributed+'<br>Move the x-terms to one side and constants to the other:<br>'+collected+'<br><b>Step 3 - Divide to isolate x:</b><br>'+solved+'<br><b>Final answer:</b> '+ans_answer;})()"
           }
         },
         "question": "Solve for \\( x \\): <br> \\(\\frac{ x - {a} }{{b}} = \\frac{ x }{{c}} \\).",
-        "answer": "{ans_answer}"
+        "answer": "{solution_steps}"
       },
       {
         "id": "ALG1-2.6-A1",
@@ -2485,10 +2488,12 @@
           "d": {
             "min": 2,
             "max": 10
-          }
+          },
+          "solution_steps": {
+            "formula": "(function(){var original='\\\\( y - '+a+' = \\\\frac{'+b+'}{'+c+'}(x - '+d+') \\\\)';var addA='\\\\( y = '+a+' + \\\\frac{'+b+'}{'+c+'}(x - '+d+') \\\\)';var multiply='\\\\( x - '+d+' = \\\\frac{'+c+'}{'+b+'}(y - '+a+') \\\\)';var final='\\\\( x = \\\\frac{'+c+'}{'+b+'}(y - '+a+') + '+d+' \\\\)';return '<b>Solution:</b><br><b>Step 1 - Isolate the fraction:</b><br>Add '+a+' to both sides:<br>'+addA+'<br><b>Step 2 - Multiply to isolate the parentheses:</b><br>Multiply both sides by \\\\( \\\\frac{'+c+'}{'+b+'} \\\\):<br>'+multiply+'<br><b>Step 3 - Solve for x:</b><br>Add '+d+' to both sides:<br>'+final+'<br><b>Final answer:</b> '+final;})()"
         },
         "question": "Solve for \\( x \\): <br> \\( y - {a} = \\frac{{b}}{{c}}(x - {d}) \\).",
-        "answer": "\\( x = \\frac{{c}}{{b}}(y - {a}) + {d} \\)"
+        "answer": "{solution_steps}"
       },
       {
         "id": "ALG1-2.7-I1",
@@ -2522,10 +2527,12 @@
           },
           "negC": {
             "formula": "-1 * c"
-          }
+          },
+          "solution_steps": {
+            "formula": "(function(){var aNum=a===1?'r y':(a===-1?'-r y':a+'r y');var bNum=b===1?' + z':(b===-1?' - z':(b>0?' + '+b+'z':' - '+Math.abs(b)+'z'));var cOuter=c===1?' + t':(c===-1?' - t':(c>0?' + '+c+'t':' - '+Math.abs(c)+'t'));var cSubtract=c===1?'t':(c===-1?'(-t)':Math.abs(c)+'t');var subtract='\\\\( \\\\frac{'+aNum+bNum+'}{m} = x '+(c>=0?'- ':'+ ')+(c===1?'t':(c===-1?'(-t)':Math.abs(c)+'t'))+' \\\\)';var multiply='\\\\( '+aNum+bNum+' = m(x '+(c>=0?'- ':'+ ')+(c===1?'t':(c===-1?'(-t)':Math.abs(c)+'t'))+') \\\\)';var bMove=b===1?'z':(b===-1?'(-z)':Math.abs(b)+'z');var numerator='m(x '+(c>=0?'- ':'+ ') +(c===1?'t':(c===-1?'(-t)':Math.abs(c)+'t'))+')'+(b>=0?' - '+(b===1?'z':b+'z'):' + '+(b===-1?'z':Math.abs(b)+'z'));var denom=a===1?'r':(a===-1?'-r':a+'r');var final='\\\\( y = \\\\frac{'+numerator+'}{'+denom+'} \\\\)';return '<b>Solution:</b><br><b>Step 1 - Isolate the fraction:</b><br>Subtract '+cSubtract+' from both sides:<br>'+subtract+'<br><b>Step 2 - Clear the denominator:</b><br>Multiply both sides by m:<br>'+multiply+'<br><b>Step 3 - Solve for y:</b><br>Move '+bMove+' to the right side and divide by '+denom+':<br>'+final+'<br><b>Final answer:</b> '+final;})()"
         },
         "question": "Solve for \\( y \\): <br> \\( \\frac{ {a|coef}ry {b|signedCoef}z }{ m } {c|signedCoef}t = x \\).",
-        "answer": "\\( y = \\frac{ m(x {negC|sign}t) {negB|sign}z }{ {a|coef}r } \\)"
+        "answer": "{solution_steps}"
       },
       {
         "id": "ALG1-2.7-A1",
@@ -5807,10 +5814,40 @@
           },
           "c": {
             "formula": "mnum*x1 - mden*y1"
+          },
+          "std_x_raw": {
+            "formula": "mnum"
+          },
+          "std_y_raw": {
+            "formula": "-mden"
+          },
+          "std_sign": {
+            "formula": "std_x_raw < 0 ? -1 : 1"
+          },
+          "std_x_oriented": {
+            "formula": "std_sign*std_x_raw"
+          },
+          "std_y_oriented": {
+            "formula": "std_sign*std_y_raw"
+          },
+          "std_c_oriented": {
+            "formula": "std_sign*c"
+          },
+          "std_gcd": {
+            "formula": "(function(){var values=[Math.abs(std_x_oriented),Math.abs(std_y_oriented),Math.abs(std_c_oriented)],g=0;for(var i=0;i<values.length;i++){var a=g,b=values[i];while(b){var t=b;b=a%b;a=t;}g=a;}return g || 1;})()"
+          },
+          "std_a": {
+            "formula": "std_x_oriented/std_gcd"
+          },
+          "std_b": {
+            "formula": "std_y_oriented/std_gcd"
+          },
+          "std_c": {
+            "formula": "std_c_oriented/std_gcd"
           }
         },
         "question": "Write the equation of the line passing through \\( ({x1}, {y1}) \\) and \\( ({x2}, {y2}) \\) in Point-Slope, Slope-Intercept, and Standard Form.",
-        "answer": "Point-Slope Form: \\( y {negy1|sign} = {m|coef}(x {negx1|sign}) \\); Slope-Intercept Form: \\( y = {m|coef}x {b|sign} \\); Standard Form: \\( {mnum|coef}x {negmden|signedCoef}y = {c} \\)"
+        "answer": "Point-Slope Form: \\( y {negy1|sign} = {m|coef}(x {negx1|sign}) \\); Slope-Intercept Form: \\( y = {m|coef}x {b|sign} \\); Standard Form: \\( {std_a|coef}x {std_b|signedCoef}y = {std_c} \\)"
       },
       {
         "id": "ALG 5.2 Ab",
@@ -5888,10 +5925,40 @@
           },
           "c2": {
             "formula": "b*x1 - a*y1"
+          },
+          "std_x_raw": {
+            "formula": "b"
+          },
+          "std_y_raw": {
+            "formula": "-a"
+          },
+          "std_sign": {
+            "formula": "std_x_raw < 0 ? -1 : 1"
+          },
+          "std_x_oriented": {
+            "formula": "std_sign*std_x_raw"
+          },
+          "std_y_oriented": {
+            "formula": "std_sign*std_y_raw"
+          },
+          "std_c_oriented": {
+            "formula": "std_sign*c2"
+          },
+          "std_gcd": {
+            "formula": "(function(){var values=[Math.abs(std_x_oriented),Math.abs(std_y_oriented),Math.abs(std_c_oriented)],g=0;for(var i=0;i<values.length;i++){var a=g,b=values[i];while(b){var t=b;b=a%b;a=t;}g=a;}return g || 1;})()"
+          },
+          "std_a": {
+            "formula": "std_x_oriented/std_gcd"
+          },
+          "std_b": {
+            "formula": "std_y_oriented/std_gcd"
+          },
+          "std_c": {
+            "formula": "std_c_oriented/std_gcd"
           }
         },
         "question": "Write the equation of a line perpendicular to \\( {a|coef}x {b|signedCoef}y = {c} \\) that passes through the point \\( ({x1}, {y1}) \\). Write your answer in all three forms.",
-        "answer": "Point-Slope: \\( y {negy1|sign} = {m2|coef}(x {negx1|sign}) \\) <br> Slope-Intercept: \\( y = {m2|coef}x {b2|sign} \\) <br> Standard Form: \\( {b|coef}x {nega|signedCoef}y = {c2} \\)"
+        "answer": "Point-Slope: \\( y {negy1|sign} = {m2|coef}(x {negx1|sign}) \\) <br> Slope-Intercept: \\( y = {m2|coef}x {b2|sign} \\) <br> Standard Form: \\( {std_a|coef}x {std_b|signedCoef}y = {std_c} \\)"
       }
     ],
     "6 Inequalities": [
@@ -8891,11 +8958,41 @@
           "c": {
             "formula": "mnum*x1 - mden*y1"
           },
+          "std_x_raw": {
+            "formula": "mnum"
+          },
+          "std_y_raw": {
+            "formula": "-mden"
+          },
+          "std_sign": {
+            "formula": "std_x_raw < 0 ? -1 : 1"
+          },
+          "std_x_oriented": {
+            "formula": "std_sign*std_x_raw"
+          },
+          "std_y_oriented": {
+            "formula": "std_sign*std_y_raw"
+          },
+          "std_c_oriented": {
+            "formula": "std_sign*c"
+          },
+          "std_gcd": {
+            "formula": "(function(){var values=[Math.abs(std_x_oriented),Math.abs(std_y_oriented),Math.abs(std_c_oriented)],g=0;for(var i=0;i<values.length;i++){var a=g,b=values[i];while(b){var t=b;b=a%b;a=t;}g=a;}return g || 1;})()"
+          },
+          "std_a": {
+            "formula": "std_x_oriented/std_gcd"
+          },
+          "std_b": {
+            "formula": "std_y_oriented/std_gcd"
+          },
+          "std_c": {
+            "formula": "std_c_oriented/std_gcd"
+          },
           "blank_graph_svg": { "formula": "(function(){var W=360,H=390,L=40,R=340,T=20,B=320,grid=\"\",labels=\"\";for(var i=0;i\u003c=20;i++){var xv=-10+i,px=L+i*(R-L)/20,yv=10-i,py=T+i*(B-T)/20,stroke=(xv===0?\"#222\":\"#ddd\"),sw=(xv===0?2:1);grid+=\"\u003cline x1=\\\"\"+px+\"\\\" y1=\\\"\"+T+\"\\\" x2=\\\"\"+px+\"\\\" y2=\\\"\"+B+\"\\\" stroke=\\\"\"+stroke+\"\\\" stroke-width=\\\"\"+sw+\"\\\"/\u003e\u003cline x1=\\\"\"+L+\"\\\" y1=\\\"\"+py+\"\\\" x2=\\\"\"+R+\"\\\" y2=\\\"\"+py+\"\\\" stroke=\\\"\"+(yv===0?\"#222\":\"#ddd\")+\"\\\" stroke-width=\\\"\"+(yv===0?2:1)+\"\\\"/\u003e\";labels+=\"\u003ctext x=\\\"\"+px+\"\\\" y=\\\"338\\\" text-anchor=\\\"middle\\\" font-size=\\\"10\\\"\u003e\"+xv+\"\u003c/text\u003e\u003ctext x=\\\"32\\\" y=\\\"\"+(py+3)+\"\\\" text-anchor=\\\"end\\\" font-size=\\\"10\\\"\u003e\"+yv+\"\u003c/text\u003e\";}return \"\u003csvg xmlns=\\\"http://www.w3.org/2000/svg\\\" viewBox=\\\"0 0 \"+W+\" \"+H+\"\\\" style=\\\"display:block;width:100%;max-width:420px;height:auto;border:1px solid #777;background:white\\\"\u003e\"+grid+labels+\"\u003ctext x=\\\"348\\\" y=\\\"178\\\" font-size=\\\"12\\\"\u003ex\u003c/text\u003e\u003ctext x=\\\"188\\\" y=\\\"15\\\" font-size=\\\"12\\\"\u003ey\u003c/text\u003e\u003c/svg\u003e\"})()" },
           "solution_graph_svg": { "formula": "blank_graph_svg.replace(\"\u003c/svg\u003e\",(function(){var L=40,T=20,R=340,B=320,px1=L+(x1+10)*15,py1=T+(10-y1)*15,px2=L+(x2+10)*15,py2=T+(10-y2)*15,gy1=170-15*((mnum/mden)*(-100)+(b_num/b_den)),gy2=170-15*((mnum/mden)*100+(b_num/b_den));return \"\u003cdefs\u003e\u003cclipPath id=\\\"sum52a-clip\\\"\u003e\u003crect x=\\\"\"+L+\"\\\" y=\\\"\"+T+\"\\\" width=\\\"\"+(R-L)+\"\\\" height=\\\"\"+(B-T)+\"\\\"/\u003e\u003c/clipPath\u003e\u003c/defs\u003e\u003cg clip-path=\\\"url(#sum52a-clip)\\\"\u003e\u003cline x1=\\\"-1310\\\" y1=\\\"\"+gy1+\"\\\" x2=\\\"1690\\\" y2=\\\"\"+gy2+\"\\\" stroke=\\\"#c0392b\\\" stroke-width=\\\"3\\\"/\u003e\u003c/g\u003e\u003ccircle cx=\\\"\"+px1+\"\\\" cy=\\\"\"+py1+\"\\\" r=\\\"5\\\" fill=\\\"#2471a3\\\"/\u003e\u003ccircle cx=\\\"\"+px2+\"\\\" cy=\\\"\"+py2+\"\\\" r=\\\"5\\\" fill=\\\"#2471a3\\\"/\u003e\u003ctext x=\\\"\"+(px1+7)+\"\\\" y=\\\"\"+(py1-7)+\"\\\" font-size=\\\"11\\\" font-weight=\\\"bold\\\"\u003e(\"+x1+\", \"+y1+\")\u003c/text\u003e\u003ctext x=\\\"\"+(px2+7)+\"\\\" y=\\\"\"+(py2-7)+\"\\\" font-size=\\\"11\\\" font-weight=\\\"bold\\\"\u003e(\"+x2+\", \"+y2+\")\u003c/text\u003e\u003c/svg\u003e\"})())" }
         },
         "question": "Write the equation of the line passing through \\( ({x1}, {y1}) \\) and \\( ({x2}, {y2}) \\) in Point-Slope, Slope-Intercept, and Standard Form. Then graph the line on the coordinate plane.\u003cbr\u003e{blank_graph_svg}",
-        "answer": "Point-Slope Form: \\( y {negy1|sign} = {m|coef}(x {negx1|sign}) \\)\u003cbr\u003eSlope-Intercept Form: \\( y = {m|coef}x {b|sign} \\)\u003cbr\u003eStandard Form: \\( {mnum|coef}x {negmden|signedCoef}y = {c} \\)\u003cbr\u003e\u003cb\u003eGraph:\u003c/b\u003e\u003cbr\u003e{solution_graph_svg}"
+        "answer": "Point-Slope Form: \\( y {negy1|sign} = {m|coef}(x {negx1|sign}) \\)\u003cbr\u003eSlope-Intercept Form: \\( y = {m|coef}x {b|sign} \\)\u003cbr\u003eStandard Form: \\( {std_a|coef}x {std_b|signedCoef}y = {std_c} \\)\u003cbr\u003e\u003cb\u003eGraph:\u003c/b\u003e\u003cbr\u003e{solution_graph_svg}"
       },
       {
         "id": "Sum 5.2b A Graph a line perpendicular to a line in standard form and passing through a point",
@@ -8974,11 +9071,41 @@
           "c2": {
             "formula": "b*x1 - a*y1"
           },
+          "std_x_raw": {
+            "formula": "b"
+          },
+          "std_y_raw": {
+            "formula": "-a"
+          },
+          "std_sign": {
+            "formula": "std_x_raw < 0 ? -1 : 1"
+          },
+          "std_x_oriented": {
+            "formula": "std_sign*std_x_raw"
+          },
+          "std_y_oriented": {
+            "formula": "std_sign*std_y_raw"
+          },
+          "std_c_oriented": {
+            "formula": "std_sign*c2"
+          },
+          "std_gcd": {
+            "formula": "(function(){var values=[Math.abs(std_x_oriented),Math.abs(std_y_oriented),Math.abs(std_c_oriented)],g=0;for(var i=0;i<values.length;i++){var a=g,b=values[i];while(b){var t=b;b=a%b;a=t;}g=a;}return g || 1;})()"
+          },
+          "std_a": {
+            "formula": "std_x_oriented/std_gcd"
+          },
+          "std_b": {
+            "formula": "std_y_oriented/std_gcd"
+          },
+          "std_c": {
+            "formula": "std_c_oriented/std_gcd"
+          },
           "blank_graph_svg": { "formula": "(function(){var W=360,H=390,L=40,R=340,T=20,B=320,grid=\"\",labels=\"\";for(var i=0;i\u003c=20;i++){var xv=-10+i,px=L+i*(R-L)/20,yv=10-i,py=T+i*(B-T)/20,stroke=(xv===0?\"#222\":\"#ddd\"),sw=(xv===0?2:1);grid+=\"\u003cline x1=\\\"\"+px+\"\\\" y1=\\\"\"+T+\"\\\" x2=\\\"\"+px+\"\\\" y2=\\\"\"+B+\"\\\" stroke=\\\"\"+stroke+\"\\\" stroke-width=\\\"\"+sw+\"\\\"/\u003e\u003cline x1=\\\"\"+L+\"\\\" y1=\\\"\"+py+\"\\\" x2=\\\"\"+R+\"\\\" y2=\\\"\"+py+\"\\\" stroke=\\\"\"+(yv===0?\"#222\":\"#ddd\")+\"\\\" stroke-width=\\\"\"+(yv===0?2:1)+\"\\\"/\u003e\";labels+=\"\u003ctext x=\\\"\"+px+\"\\\" y=\\\"338\\\" text-anchor=\\\"middle\\\" font-size=\\\"10\\\"\u003e\"+xv+\"\u003c/text\u003e\u003ctext x=\\\"32\\\" y=\\\"\"+(py+3)+\"\\\" text-anchor=\\\"end\\\" font-size=\\\"10\\\"\u003e\"+yv+\"\u003c/text\u003e\";}return \"\u003csvg xmlns=\\\"http://www.w3.org/2000/svg\\\" viewBox=\\\"0 0 \"+W+\" \"+H+\"\\\" style=\\\"display:block;width:100%;max-width:420px;height:auto;border:1px solid #777;background:white\\\"\u003e\"+grid+labels+\"\u003ctext x=\\\"348\\\" y=\\\"178\\\" font-size=\\\"12\\\"\u003ex\u003c/text\u003e\u003ctext x=\\\"188\\\" y=\\\"15\\\" font-size=\\\"12\\\"\u003ey\u003c/text\u003e\u003c/svg\u003e\"})()" },
           "solution_graph_svg": { "formula": "blank_graph_svg.replace(\"\u003c/svg\u003e\",(function(){var L=40,T=20,R=340,B=320,origY1=170-15*((-a/b)*(-100)+c/b),origY2=170-15*((-a/b)*100+c/b),perpY1=170-15*((b/a)*(-100)+(b2_num/b2_den)),perpY2=170-15*((b/a)*100+(b2_num/b2_den)),px=L+(x1+10)*15,py=T+(10-y1)*15;return \"\u003cdefs\u003e\u003cclipPath id=\\\"sum52ab-clip\\\"\u003e\u003crect x=\\\"\"+L+\"\\\" y=\\\"\"+T+\"\\\" width=\\\"\"+(R-L)+\"\\\" height=\\\"\"+(B-T)+\"\\\"/\u003e\u003c/clipPath\u003e\u003c/defs\u003e\u003cg clip-path=\\\"url(#sum52ab-clip)\\\"\u003e\u003cline x1=\\\"-1310\\\" y1=\\\"\"+origY1+\"\\\" x2=\\\"1690\\\" y2=\\\"\"+origY2+\"\\\" stroke=\\\"#64748b\\\" stroke-width=\\\"2.5\\\" stroke-dasharray=\\\"6 4\\\"/\u003e\u003cline x1=\\\"-1310\\\" y1=\\\"\"+perpY1+\"\\\" x2=\\\"1690\\\" y2=\\\"\"+perpY2+\"\\\" stroke=\\\"#c0392b\\\" stroke-width=\\\"3\\\"/\u003e\u003c/g\u003e\u003ccircle cx=\\\"\"+px+\"\\\" cy=\\\"\"+py+\"\\\" r=\\\"5\\\" fill=\\\"#c0392b\\\"/\u003e\u003ctext x=\\\"\"+(px+7)+\"\\\" y=\\\"\"+(py-7)+\"\\\" font-size=\\\"11\\\" font-weight=\\\"bold\\\"\u003e(\"+x1+\", \"+y1+\")\u003c/text\u003e\u003crect x=\\\"70\\\" y=\\\"24\\\" width=\\\"230\\\" height=\\\"34\\\" fill=\\\"white\\\" fill-opacity=\\\"0.9\\\"/\u003e\u003cline x1=\\\"78\\\" y1=\\\"36\\\" x2=\\\"102\\\" y2=\\\"36\\\" stroke=\\\"#64748b\\\" stroke-width=\\\"2.5\\\" stroke-dasharray=\\\"6 4\\\"/\u003e\u003ctext x=\\\"108\\\" y=\\\"40\\\" font-size=\\\"10\\\"\u003eGiven line\u003c/text\u003e\u003cline x1=\\\"178\\\" y1=\\\"36\\\" x2=\\\"202\\\" y2=\\\"36\\\" stroke=\\\"#c0392b\\\" stroke-width=\\\"3\\\"/\u003e\u003ctext x=\\\"208\\\" y=\\\"40\\\" font-size=\\\"10\\\"\u003ePerpendicular line\u003c/text\u003e\u003c/svg\u003e\"})())" }
         },
         "question": "Write the equation of a line perpendicular to \\( {a|coef}x {b|signedCoef}y = {c} \\) that passes through \\( ({x1}, {y1}) \\). Write the answer in point-slope, slope-intercept, and standard forms. Then graph both lines.\u003cbr\u003e{blank_graph_svg}",
-        "answer": "Point-Slope: \\( y {negy1|sign} = {m2|coef}(x {negx1|sign}) \\)\u003cbr\u003eSlope-Intercept: \\( y = {m2|coef}x {b2|sign} \\)\u003cbr\u003eStandard Form: \\( {b|coef}x {nega|signedCoef}y = {c2} \\)\u003cbr\u003e\u003cb\u003eGraph:\u003c/b\u003e\u003cbr\u003e{solution_graph_svg}"
+        "answer": "Point-Slope: \\( y {negy1|sign} = {m2|coef}(x {negx1|sign}) \\)\u003cbr\u003eSlope-Intercept: \\( y = {m2|coef}x {b2|sign} \\)\u003cbr\u003eStandard Form: \\( {std_a|coef}x {std_b|signedCoef}y = {std_c} \\)\u003cbr\u003e\u003cb\u003eGraph:\u003c/b\u003e\u003cbr\u003e{solution_graph_svg}"
       },
 {
   "id": "Sum 1 6.1 I Solve and graph multi-step inequalities",

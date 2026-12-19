@@ -62,6 +62,20 @@ class QuestionGenerator {
       }
     );
 
+    /* A sign-only coefficient of 1 should contribute only its sign.
+       For example, +1z becomes +z and -1z becomes -z. */
+    result = result.replace(
+      /\{([a-zA-Z_][a-zA-Z0-9_]*)\|sign\}\s*([a-zA-Z][a-zA-Z0-9_]*)/g,
+      (match, varName, attachedTerm) => {
+        const value = variables[varName];
+        if (value === undefined || value === null) return match;
+        if (Math.abs(value) === 1) {
+          return `${value >= 0 ? '+' : '-'}${attachedTerm}`;
+        }
+        return match;
+      }
+    );
+
     /* --------------------------------------------------------------
        Step 1 – {var|option…}  (your original formatter)
        -------------------------------------------------------------- */
