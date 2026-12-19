@@ -7002,7 +7002,7 @@
       "formula": "graph_assets.solution"
     }
   },
-  "question": "Use a graphing calculator to see the graph of \\(f(x) = {a|coef}x^2 {b|signedCoef}x {c|sign}\\) <br> a) Identify the intervals (if any) where the function is increasing and decreasing. <br> b) Identify the intervalswhere the function is positive and negative.<br>{blank_graph_svg}",
+  "question": "Use a graphing calculator to see and sketch on the grid below the graph of \\(f(x) = {a|coef}x^2 {b|signedCoef}x {c|sign}\\) <br> a) Identify the intervals (if any) where the function is increasing. <br> b) Identify the intervals where the function is positive and negative.<br>{blank_graph_svg}",
   "answer": "a) It will change from increasing to decreasing at \\( x = {h} \\) <br> b) It will change from positive to negative at \\( x = {z1} \\) and \\( x = {z2} \\).<br>{solution_graph_svg}"
 },
 {
@@ -19822,7 +19822,7 @@
       "formula": "graph_assets.solution"
     }
   },
-  "question": "Use a graphing calculator to see the graph of \\(f(x) = {a|coef}x^2 {b|signedCoef}x {c|sign}\\) <br> a) Identify the intervals (if any) where the function is increasing and decreasing. <br> b) Identify the intervalswhere the function is positive and negative.<br>{blank_graph_svg}",
+  "question": "Use a graphing calculator to see and sketch on the grid below the graph of \\(f(x) = {a|coef}x^2 {b|signedCoef}x {c|sign}\\) <br> a) Identify the intervals (if any) where the function is increasing. <br> b) Identify the intervals where the function is positive and negative.<br>{blank_graph_svg}",
   "answer": "a) It will change from increasing to decreasing at \\( x = {h} \\) <br> b) It will change from positive to negative at \\( x = {z1} \\) and \\( x = {z2} \\).<br>{solution_graph_svg}"
 },
 {
@@ -28036,7 +28036,7 @@
       "formula": "graph_assets.solution"
     }
   },
-  "question": "Use a graphing calculator to see the graph of \\(f(x) = {a|coef}x^2 {b|signedCoef}x {c|sign}\\) <br> a) Identify the intervals (if any) where the function is increasing and decreasing. <br> b) Identify the intervalswhere the function is positive and negative.<br>{blank_graph_svg}",
+  "question": "Use a graphing calculator to see and sketch on the grid below the graph of \\(f(x) = {a|coef}x^2 {b|signedCoef}x {c|sign}\\) <br> a) Identify the intervals (if any) where the function is increasing. <br> b) Identify the intervals where the function is positive and negative.<br>{blank_graph_svg}",
   "answer": "a) It will change from increasing to decreasing at \\( x = {h} \\) <br> b) It will change from positive to negative at \\( x = {z1} \\) and \\( x = {z2} \\).<br>{solution_graph_svg}"
 },
 {
