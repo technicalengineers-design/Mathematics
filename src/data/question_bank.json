@@ -2491,6 +2491,7 @@
           },
           "solution_steps": {
             "formula": "(function(){var original='\\\\( y - '+a+' = \\\\frac{'+b+'}{'+c+'}(x - '+d+') \\\\)';var addA='\\\\( y = '+a+' + \\\\frac{'+b+'}{'+c+'}(x - '+d+') \\\\)';var multiply='\\\\( x - '+d+' = \\\\frac{'+c+'}{'+b+'}(y - '+a+') \\\\)';var final='\\\\( x = \\\\frac{'+c+'}{'+b+'}(y - '+a+') + '+d+' \\\\)';return '<b>Solution:</b><br><b>Step 1 - Isolate the fraction:</b><br>Add '+a+' to both sides:<br>'+addA+'<br><b>Step 2 - Multiply to isolate the parentheses:</b><br>Multiply both sides by \\\\( \\\\frac{'+c+'}{'+b+'} \\\\):<br>'+multiply+'<br><b>Step 3 - Solve for x:</b><br>Add '+d+' to both sides:<br>'+final+'<br><b>Final answer:</b> '+final;})()"
+          }
         },
         "question": "Solve for \\( x \\): <br> \\( y - {a} = \\frac{{b}}{{c}}(x - {d}) \\).",
         "answer": "{solution_steps}"
@@ -2530,6 +2531,7 @@
           },
           "solution_steps": {
             "formula": "(function(){var aNum=a===1?'r y':(a===-1?'-r y':a+'r y');var bNum=b===1?' + z':(b===-1?' - z':(b>0?' + '+b+'z':' - '+Math.abs(b)+'z'));var cOuter=c===1?' + t':(c===-1?' - t':(c>0?' + '+c+'t':' - '+Math.abs(c)+'t'));var cSubtract=c===1?'t':(c===-1?'(-t)':Math.abs(c)+'t');var subtract='\\\\( \\\\frac{'+aNum+bNum+'}{m} = x '+(c>=0?'- ':'+ ')+(c===1?'t':(c===-1?'(-t)':Math.abs(c)+'t'))+' \\\\)';var multiply='\\\\( '+aNum+bNum+' = m(x '+(c>=0?'- ':'+ ')+(c===1?'t':(c===-1?'(-t)':Math.abs(c)+'t'))+') \\\\)';var bMove=b===1?'z':(b===-1?'(-z)':Math.abs(b)+'z');var numerator='m(x '+(c>=0?'- ':'+ ') +(c===1?'t':(c===-1?'(-t)':Math.abs(c)+'t'))+')'+(b>=0?' - '+(b===1?'z':b+'z'):' + '+(b===-1?'z':Math.abs(b)+'z'));var denom=a===1?'r':(a===-1?'-r':a+'r');var final='\\\\( y = \\\\frac{'+numerator+'}{'+denom+'} \\\\)';return '<b>Solution:</b><br><b>Step 1 - Isolate the fraction:</b><br>Subtract '+cSubtract+' from both sides:<br>'+subtract+'<br><b>Step 2 - Clear the denominator:</b><br>Multiply both sides by m:<br>'+multiply+'<br><b>Step 3 - Solve for y:</b><br>Move '+bMove+' to the right side and divide by '+denom+':<br>'+final+'<br><b>Final answer:</b> '+final;})()"
+          }
         },
         "question": "Solve for \\( y \\): <br> \\( \\frac{ {a|coef}ry {b|signedCoef}z }{ m } {c|signedCoef}t = x \\).",
         "answer": "{solution_steps}"
