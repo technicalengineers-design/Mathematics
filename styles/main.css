@@ -6,7 +6,24 @@ body {
 }
 
 .header-section {
+  position: relative;
   margin-bottom: 30px;
+  padding-right: 164px;
+}
+
+.header-logos {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+}
+
+.header-logo {
+  width: 72px;
+  height: 80px;
+  object-fit: contain;
 }
 
 h1 {

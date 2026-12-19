@@ -6735,7 +6735,7 @@
   "answer": "{answer_html}"
 },
 {
-  "id": "Key 1.3 B Pie Fractions",
+  "id": "Key 1.3c B Pie Fractions",
   "type": "template",
   "objective": "Adding mixed numbers with unlike denominators and comparing sums",
   "difficulty": "basic",
@@ -6754,7 +6754,7 @@
   "answer": "{solution_steps}"
 },
 {
-  "id": "Key 1.3 I More Pie Fractions",
+  "id": "Key 1.3c I More Pie Fractions",
   "type": "template",
   "objective": "Adding mixed numbers and dividing by group size to compare unit rates (serving per person)",
   "difficulty": "intermediate",
@@ -19555,7 +19555,7 @@
   "answer": "{answer_html}"
 },
 {
-  "id": "Key 1.3 B Pie Fractions",
+  "id": "Key 1.3c B Pie Fractions",
   "type": "template",
   "objective": "Adding mixed numbers with unlike denominators and comparing sums",
   "difficulty": "basic",
@@ -19574,7 +19574,7 @@
   "answer": "{solution_steps}"
 },
 {
-  "id": "Key 1.3 I More Pie Fractions",
+  "id": "Key 1.3c I More Pie Fractions",
   "type": "template",
   "objective": "Adding mixed numbers and dividing by group size to compare unit rates (serving per person)",
   "difficulty": "intermediate",
@@ -27769,7 +27769,7 @@
   "answer": "{answer_html}"
 },
 {
-  "id": "Key 1.3 B Pie Fractions",
+  "id": "Key 1.3c B Pie Fractions",
   "type": "template",
   "objective": "Adding mixed numbers with unlike denominators and comparing sums",
   "difficulty": "basic",
@@ -27788,7 +27788,7 @@
   "answer": "{solution_steps}"
 },
 {
-  "id": "Key 1.3 I More Pie Fractions",
+  "id": "Key 1.3c I More Pie Fractions",
   "type": "template",
   "objective": "Adding mixed numbers and dividing by group size to compare unit rates (serving per person)",
   "difficulty": "intermediate",
