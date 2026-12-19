@@ -1,6 +1,4 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 215 240" width="215" height="240" role="img" aria-label="Mathemachicks">
-  <rect width="215" height="240" fill="#FFFFFF" rx="20" />
-
   <g stroke="#E67E22" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none">
     <path d="M 66 154 L 60 175 M 60 175 L 47 177 M 60 175 L 55 182 M 60 175 L 70 181" />
     <path d="M 114 164 L 111 184 M 111 184 L 98 187 M 111 184 L 108 191 M 111 184 L 123 188" />

@@ -1,6 +1,4 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 215 240" width="215" height="240" role="img" aria-label="Psi-ants">
-  <rect width="215" height="240" fill="#FFFFFF" rx="20" />
-
   <g stroke="#D4AC0D" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
     <path d="M 60 54 C 46 54, 44 68, 52 70 C 56 105, 76 126, 107.5 126 C 139 126, 159 105, 163 70 C 171 68, 169 54, 155 54 C 143 54, 141 67, 146 69 C 143 96, 128 110, 107.5 110 C 87 110, 72 96, 69 69 C 74 67, 72 54, 60 54 Z" fill="#F7DC6F" />
     <path d="M 94 38 C 94 31, 121 31, 121 38 C 121 43, 116 45, 116 49 L 116 168 C 116 172, 125 174, 125 180 C 125 186, 90 186, 90 180 C 90 174, 99 172, 99 168 L 99 49 C 99 45, 94 43, 94 38 Z" fill="#F7DC6F" />

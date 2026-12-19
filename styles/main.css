@@ -8,7 +8,7 @@ body {
 .header-section {
   position: relative;
   margin-bottom: 30px;
-  padding-right: 164px;
+  padding-right: 192px;
 }
 
 .header-logos {
@@ -21,8 +21,9 @@ body {
 }
 
 .header-logo {
-  width: 72px;
-  height: 80px;
+  display: block;
+  width: 88px;
+  height: 98px;
   object-fit: contain;
 }
 
@@ -531,6 +532,19 @@ canvas {
 }
 
 @media (max-width: 768px) {
+  .header-section {
+    padding-right: 116px;
+  }
+
+  .header-logos {
+    gap: 4px;
+  }
+
+  .header-logo {
+    width: 56px;
+    height: 62px;
+  }
+
   #editSection {
     top: 8px;
     left: 8px;
