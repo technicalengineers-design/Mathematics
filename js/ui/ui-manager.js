@@ -348,7 +348,7 @@ class UIManager {
     info.innerHTML = `
       <div class="objective-header">${question.id || 'Unknown ID'}</div>
       <div class="muted">
-        ${question.objective || 'No objective'} â€¢ 
+        ${question.objective || ''}${question.objective ? ' â€¢ ' : ''}
         <span class="difficulty-badge ${difficultyClass}">${question.difficulty || 'basic'}</span>
       </div>
       <div style="margin-top: 8px;">${question.question || 'No question text'}</div>
@@ -452,7 +452,7 @@ class UIManager {
     info.innerHTML = `
       <div><strong>${index + 1}. ${question.id || 'Unknown ID'}</strong></div>
       <div class="muted">
-        ${question.objective || 'No objective'} â€¢ 
+        ${question.objective || ''}${question.objective ? ' â€¢ ' : ''}
         <span class="difficulty-badge ${difficultyClass}">${question.difficulty || 'basic'}</span>
       </div>
     `;
@@ -791,7 +791,7 @@ class UIManager {
       questionDiv.innerHTML = `
         <div style="margin-bottom: 12px;">
           <strong>${index + 1})</strong>
-          <span class="objective-header">${question.objective || 'No objective'}</span>
+          <span class="objective-header">${question.objective || ''}</span>
           <span class="difficulty-badge ${difficultyClass}" style="margin-left: 8px;">${question.difficulty || 'basic'}</span>
           <span class="question-id" style="margin-left: 8px;">[${question.id || 'No ID'}]</span>
         </div>
