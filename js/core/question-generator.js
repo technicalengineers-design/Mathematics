@@ -191,7 +191,12 @@ class QuestionGenerator {
   }
 
   getChapters(course) {
-    return this.questionBank[course] ? Object.keys(this.questionBank[course]) : [];
+    if (!this.questionBank[course]) return [];
+
+    const hiddenChapters = new Set(this.questionBank[course].__hiddenChapters || []);
+    return Object.keys(this.questionBank[course]).filter(chapter =>
+      !chapter.startsWith("__") && !hiddenChapters.has(chapter)
+    );
   }
 
   getQuestionsFromChapters(course, chapters) {
