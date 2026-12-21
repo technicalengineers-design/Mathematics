@@ -9542,13 +9542,8 @@
   "question": "{question_html}",
   "answer": "{answer_html}"
 },
-
-
-
-
-
       {
-        "id": "ALG1-7.3&4-B1",
+        "id": "ALG 7.3a",
         "type": "template",
         "objective": "Solving Systems of Equations by Elimination",
         "difficulty": "basic",
@@ -9609,7 +9604,7 @@
         "answer": "\\({x}, {y}\\)"
       },
       {
-        "id": "ALG1-7.3&4-B2",
+        "id": "ALG 7.3b",
         "type": "template",
         "objective": "Solving Systems of Equations by Elimination",
         "difficulty": "basic",
@@ -9669,8 +9664,10 @@
         "question": "Solve the system of equations using elimination (show your work):<br>\\( {a1|coef}x {b1|signedCoef}y = {c1} \\)<br>\\( {a2|coef}x {b2|signedCoef}y = {c2} \\)",
         "answer": "\\({x}, {y}\\)"
       },
+
+
       {
-        "id": "ALG1-7.3&4-I1",
+        "id": "ALG 7.4 I",
         "type": "template",
         "objective": "Solving Systems of Equations by Elimination",
         "difficulty": "intermediate",
@@ -9736,7 +9733,7 @@
         "answer": "\\({x}, {y}\\)"
       },
       {
-        "id": "ALG1-7.3&4-A1",
+        "id": "ALG 7.4 A",
         "type": "template",
         "objective": "Solving Systems of Equations by Elimination",
         "difficulty": "advanced",
@@ -9810,6 +9807,8 @@
         "question": "Two gym members purchase protein bars and smoothies. The first buys {a1} protein bars and {b1} smoothies for a total of ${c1}. The second buys {a2} protein bars and {b2} smoothies for a total of ${c2}. Find the price of one protein bar and one smoothie (show your work).",
         "answer": "The protein bars cost ${x} each and the smoothies cost ${y} each."
       },
+
+      
       {
         "id": "ALG1-7.5-B1",
         "type": "template",
