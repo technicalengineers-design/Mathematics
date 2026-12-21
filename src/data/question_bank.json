@@ -9507,62 +9507,6 @@
 
 
 
-      {
-        "id": "ALG 7.2b",
-        "type": "template",
-        "objective": "Solving Systems of Equations by Substitution",
-        "difficulty": "basic",
-        "variables": {
-          "x": {
-            "min": -7,
-            "max": 7,
-            "exclude": [
-              0
-            ]
-          },
-          "y": {
-            "min": -7,
-            "max": 7,
-            "exclude": [
-              0
-            ]
-          },
-          "b1": {
-            "min": -5,
-            "max": 5,
-            "exclude": [
-              0
-            ]
-          },
-          "c1": {
-            "formula": "x + b1*y",
-            "exclude": [
-              0
-            ]
-          },
-          "a2": {
-            "min": -5,
-            "max": 5,
-            "exclude": [
-              0
-            ]
-          },
-          "b2": {
-            "values": [
-              -1,
-              1
-            ]
-          },
-          "c2": {
-            "formula": "a2*x + b2*y",
-            "exclude": [
-              0
-            ]
-          }
-        },
-        "question": "Solve the system of equations using substitution (show your work):<br>\\( x {b1|signedCoef}y = {c1} \\)<br>\\( {a2|coef}x {b2|signedCoef}y = {c2} \\)",
-        "answer": "\\({x}, {y}\\)"
-      },
 
 
 
