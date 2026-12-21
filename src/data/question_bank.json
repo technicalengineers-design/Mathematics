@@ -9348,7 +9348,7 @@
       "formula": "data.answer_html"
     }
   },
-  "question": "Solve each system of linear equations by graphing on the coordinate grid provided:<br>{question_html}",
+  "question": "Solve each system of linear equations by graphing on the coordinate grid provided and write the answer as a point (x,y), no solution, or infinite solutions.<br>{question_html}",
   "answer": "{answer_html}"
 },
 
