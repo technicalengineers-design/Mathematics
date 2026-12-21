@@ -9523,12 +9523,6 @@
   "question": "Solve the system of equations using substitution (round your answer to the nearest tenth and show your work):<br>{question_html}",
   "answer": "{answer_html}"
 },
-
-
-
-
-
-
       {
         "id": "ALG1-7.2-A1",
         "type": "template",
@@ -9609,6 +9603,9 @@
         "question": "At a store you are doing inventory on some shirts and pants for two customers but the prices are missing. The first customer has {a1} shirts and {b1} pairs of pants that totaled ${c1}. The second customer has {a2} shirts and {b2} pairs of pants that totaled ${c2}. Find the price of each shirt and each pair of pants (show your work).",
         "answer": "The shirts cost ${x} each and the pants cost ${y} each."
       },
+
+
+      
       {
         "id": "ALG1-7.3&4-B1",
         "type": "template",
