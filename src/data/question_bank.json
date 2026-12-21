@@ -9350,11 +9350,7 @@
   },
   "question": "Solve each system of linear equations by graphing on the coordinate grid provided:<br>{question_html}",
   "answer": "{answer_html}"
-}
-
-,
-
-
+},
 {
         "id": "ALG 7.1 I",
         "type": "template",
@@ -9450,7 +9446,7 @@
         },
         "question": "Solve the system of equations by graphing using the coordinate plane provided:<br>\\( {a1|coef}x {b1|signedCoef}y = {c1} \\)<br>\\( {a2|coef}x {b2|signedCoef}y = {c2} \\)",
         "answer": "The solution is \\({x}, {y}\\)."
-      },
+      },   
       {
         "id": "ALG 7.1 A",
         "type": "template",
@@ -9510,6 +9506,28 @@
         "question": "The total cost of some pizzas and sodas was ${total_cost}. The number of items purchased was {total_items}. If the cost of a pizza is ${pizza_cost} and the cost of a soda is ${soda_cost}, how many pizzas and sodas were purchased?",
         "answer": "\\({x}, {y}\\)"
       },
+      {
+  "id": "ALG 7.1 A",
+  "type": "template",
+  "objective": "Solving Real-World Systems of Linear Equations by Graphing",
+  "difficulty": "intermediate",
+  "variables": {
+    "data": {
+      "formula": "(function(){\n\nfunction fmtMoney(val){\n  var s = val.toFixed(2);\n  return '$' + s.replace(/\\.00$/, '');\n}\n\nfunction fmtEq(c1, c2, rhs){\n  var s1 = (c1 === 1 ? '' : fmtMoney(c1)) + '<i>x</i>';\n  var s2 = (c2 === 1 ? '' : fmtMoney(c2)) + '<i>y</i>';\n  return s1 + ' + ' + s2 + ' = ' + fmtMoney(rhs);\n}\n\nfunction drawGrid(mode, info, uid){\n  var size = 264, padL = 36, padB = 34, padT = 16, padR = 16;\n  var w = padL + size + padR, h = padT + size + padB;\n  var maxVal = 12;\n  var step = size / maxVal;\n  var ox = padL, oy = padT + size;\n  function toX(x){ return ox + x * step; }\n  function toY(y){ return oy - y * step; }\n\n  var svg = '<svg width=\"' + w + '\" height=\"' + h + '\" viewBox=\"0 0 ' + w + ' ' + h + '\" style=\"display:block;background:#ffffff\">';\n  svg += '<defs><clipPath id=\"clip_' + uid + '\"><rect x=\"' + ox + '\" y=\"' + padT + '\" width=\"' + size + '\" height=\"' + size + '\"/></clipPath></defs>';\n\n  for(var i = 0; i <= maxVal; i++){\n    var gx = toX(i), gy = toY(i);\n    var isAxis = (i === 0);\n    var col = isAxis ? '#202b36' : '#d8e0e8';\n    var sw = isAxis ? '1.8' : '0.9';\n    svg += '<line x1=\"' + gx + '\" y1=\"' + padT + '\" x2=\"' + gx + '\" y2=\"' + oy + '\" stroke=\"' + col + '\" stroke-width=\"' + sw + '\"/>';\n    svg += '<line x1=\"' + ox + '\" y1=\"' + gy + '\" x2=\"' + (ox + size) + '\" y2=\"' + gy + '\" stroke=\"' + col + '\" stroke-width=\"' + sw + '\"/>';\n    if(i % 2 === 0){\n      svg += '<text x=\"' + gx + '\" y=\"' + (oy + 13) + '\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"10\" fill=\"#4a5568\">' + i + '</text>';\n      svg += '<text x=\"' + (ox - 6) + '\" y=\"' + (gy + 3.5) + '\" text-anchor=\"end\" font-family=\"Arial,sans-serif\" font-size=\"10\" fill=\"#4a5568\">' + i + '</text>';\n    }\n  }\n\n  svg += '<text x=\"' + (ox + size / 2) + '\" y=\"' + (h - 4) + '\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"11\" font-weight=\"bold\" fill=\"#202b36\">' + info.xLabel + ' (x)</text>';\n  svg += '<text x=\"12\" y=\"' + (padT + size / 2) + '\" text-anchor=\"middle\" transform=\"rotate(-90 12 ' + (padT + size / 2) + ')\" font-family=\"Arial,sans-serif\" font-size=\"11\" font-weight=\"bold\" fill=\"#202b36\">' + info.yLabel + ' (y)</text>';\n\n  if(mode === 'solved'){\n    svg += '<g clip-path=\"url(#clip_' + uid + ')\">';\n    // Line 1: x + y = totalItems => intercepts (totalItems, 0) and (0, totalItems)\n    var N = info.totalItems;\n    svg += '<line x1=\"' + toX(0).toFixed(1) + '\" y1=\"' + toY(N).toFixed(1) + '\" x2=\"' + toX(N).toFixed(1) + '\" y2=\"' + toY(0).toFixed(1) + '\" stroke=\"#1d6fa5\" stroke-width=\"2.4\"/>';\n    // Line 2: p1*x + p2*y = totalCost\n    var xInt2 = info.totalCost / info.p1;\n    var yInt2 = info.totalCost / info.p2;\n    svg += '<line x1=\"' + toX(0).toFixed(1) + '\" y1=\"' + toY(yInt2).toFixed(1) + '\" x2=\"' + toX(xInt2).toFixed(1) + '\" y2=\"' + toY(0).toFixed(1) + '\" stroke=\"#d9383a\" stroke-width=\"2.4\"/>';\n    // Intersection point\n    var ix = toX(info.x), iy = toY(info.y);\n    svg += '<circle cx=\"' + ix.toFixed(1) + '\" cy=\"' + iy.toFixed(1) + '\" r=\"4.5\" fill=\"#15803d\" stroke=\"#ffffff\" stroke-width=\"1.4\"/>';\n    svg += '</g>';\n\n    var lblX = toX(info.x) + (info.x >= 8 ? -68 : 8);\n    var lblY = toY(info.y) + (info.y >= 10 ? 15 : -8);\n    svg += '<text x=\"' + lblX.toFixed(1) + '\" y=\"' + lblY.toFixed(1) + '\" font-family=\"Arial,sans-serif\" font-size=\"11\" font-weight=\"bold\" fill=\"#15803d\">(' + info.x + ', ' + info.y + ')</text>';\n  }\n\n  svg += '</svg>';\n  return svg;\n}\n\nvar scenarios = [\n  { item1: 'pizzas', item2: 'sodas', sing1: 'a pizza', sing2: 'a soda', p1s: [12.50, 13.75, 14.25, 15.50], p2s: [2.25, 2.50, 2.75, 3.00], verb: 'purchased', noun: 'items purchased' },\n  { item1: 'adult tickets', item2: 'student tickets', sing1: 'an adult ticket', sing2: 'a student ticket', p1s: [11.50, 12.00, 13.50, 14.00], p2s: [6.50, 7.00, 7.50, 8.00], verb: 'sold', noun: 'tickets sold' },\n  { item1: 'hardcover books', item2: 'paperback books', sing1: 'a hardcover book', sing2: 'a paperback book', p1s: [16.00, 18.50, 19.00, 20.00], p2s: [8.50, 9.00, 9.50, 10.50], verb: 'bought', noun: 'books bought' },\n  { item1: 'burgers', item2: 'orders of fries', sing1: 'a burger', sing2: 'an order of fries', p1s: [8.50, 9.25, 9.75, 10.50], p2s: [3.25, 3.50, 3.75, 4.25], verb: 'ordered', noun: 'items ordered' },\n  { item1: 'notebooks', item2: 'pens', sing1: 'a notebook', sing2: 'a pen', p1s: [4.50, 5.25, 5.75, 6.50], p2s: [1.25, 1.50, 1.75, 2.25], verb: 'purchased', noun: 'school supplies purchased' },\n  { item1: 't-shirts', item2: 'hats', sing1: 'a t-shirt', sing2: 'a hat', p1s: [15.00, 16.50, 18.00, 19.50], p2s: [9.00, 10.50, 11.00, 12.00], verb: 'sold', noun: 'items sold' },\n  { item1: 'bags of coffee', item2: 'muffins', sing1: 'a bag of coffee', sing2: 'a muffin', p1s: [11.25, 12.50, 13.00, 14.50], p2s: [3.25, 3.50, 3.75, 4.00], verb: 'bought', noun: 'items bought' },\n  { item1: 'movie tickets', item2: 'popcorn buckets', sing1: 'a movie ticket', sing2: 'a popcorn bucket', p1s: [12.50, 13.00, 14.50, 15.00], p2s: [6.50, 7.25, 7.50, 8.25], verb: 'purchased', noun: 'items purchased' },\n  { item1: 'plants', item2: 'bags of soil', sing1: 'a plant', sing2: 'a bag of soil', p1s: [9.50, 10.25, 11.50, 12.75], p2s: [4.50, 5.25, 5.50, 6.25], verb: 'bought', noun: 'items bought' },\n  { item1: 'sandwiches', item2: 'smoothies', sing1: 'a sandwich', sing2: 'a smoothie', p1s: [8.75, 9.50, 10.25, 11.00], p2s: [4.75, 5.25, 5.50, 6.00], verb: 'ordered', noun: 'items ordered' }\n];\n\nvar sc = scenarios[Math.floor(Math.random() * scenarios.length)];\nvar p1 = sc.p1s[Math.floor(Math.random() * sc.p1s.length)];\nvar p2 = sc.p2s[Math.floor(Math.random() * sc.p2s.length)];\n\n// Pick integer solution (x, y) so totalItems is between 7 and 11 (fits cleanly on 0..12 grid)\nvar x = 2 + Math.floor(Math.random() * 6); // 2..7\nvar y = 2 + Math.floor(Math.random() * 6); // 2..7\nwhile(x + y > 11 || x === y){\n  x = 2 + Math.floor(Math.random() * 6);\n  y = 2 + Math.floor(Math.random() * 6);\n}\n\nvar totalItems = x + y;\nvar totalCost = Math.round((p1 * x + p2 * y) * 100) / 100;\n\nvar info = {\n  x: x,\n  y: y,\n  p1: p1,\n  p2: p2,\n  totalItems: totalItems,\n  totalCost: totalCost,\n  xLabel: sc.item1.charAt(0).toUpperCase() + sc.item1.slice(1),\n  yLabel: sc.item2.charAt(0).toUpperCase() + sc.item2.slice(1)\n};\n\nvar promptText = 'The total cost of some ' + sc.item1 + ' and ' + sc.item2 + ' was ' + fmtMoney(totalCost) + '. '\n  + 'The number of ' + sc.noun + ' was ' + totalItems + '. '\n  + 'If the cost of ' + sc.sing1 + ' is ' + fmtMoney(p1) + ' and the cost of ' + sc.sing2 + ' is ' + fmtMoney(p2) + ', '\n  + 'write a system of equations and graph the solution to find how many ' + sc.item1 + ' and ' + sc.item2 + ' were ' + sc.verb + '.';\n\nvar qHtml = '<div style=\"margin-top:8px;text-align:left\">'\n  + '<div style=\"font-size:15px;line-height:1.55;margin-bottom:12px\">' + promptText + '</div>'\n  + drawGrid('empty', info, 'q_single')\n  + '</div>';\n\nvar eq1Str = '<i>x</i> + <i>y</i> = ' + totalItems;\nvar eq2Str = fmtEq(p1, p2, totalCost);\n\nvar aHtml = '<div style=\"display:inline-block;border:1px solid #d0d7de;border-radius:6px;padding:12px;background:#fafbfc;text-align:left\">'\n  + '<div style=\"font-size:14px;font-weight:bold;color:#1d6fa5;margin-bottom:6px\">Solution: (' + x + ', ' + y + ') &rarr; ' + x + ' ' + sc.item1 + ' and ' + y + ' ' + sc.item2 + '</div>'\n  + '<div style=\"font-size:13px;line-height:1.55;margin-bottom:10px\">System: ' + eq1Str + ' &nbsp;and&nbsp; ' + eq2Str + '</div>'\n  + drawGrid('solved', info, 'a_single')\n  + '</div>';\n\nreturn {\n  question_html: qHtml,\n  answer_html: aHtml\n};\n})()"
+    },
+    "question_html": {
+      "formula": "data.question_html"
+    },
+    "answer_html": {
+      "formula": "data.answer_html"
+    }
+  },
+  "question": "{question_html}",
+  "answer": "{answer_html}"
+},
+
+
+
       {
         "id": "ALG1-7.2-B1",
         "type": "template",
