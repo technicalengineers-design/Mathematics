@@ -773,20 +773,6 @@ class UIManager {
         questionDiv.classList.add("question--compact");
       }
       if (question.id === "ALG1-3.2 Mapping Diagram") questionDiv.classList.add("question--mapping-diagrams");
-      if (hasGraphQuestions && !hasDrawCanvas &&
-          question.id !== "ALG 4-1a Table of Values" &&
-          question.id !== "ALG 4.2 Ia Two Points to Slope" &&
-          question.id !== "ALG 4.2 Ib Missing Coordinate" &&
-          question.id !== "ALG 4.1b Intercepts" &&
-          question.id !== "ALG 4.3a Two Lines" &&
-          question.id !== "ALG 4.3b Point/Slope" &&
-          question.id !== "ALG 4.3 Ia Two Lines" &&
-          question.id !== "ALG 4.3 Ib Lines" &&
-          question.id !== "ALG 5.1 Aa Sales" &&
-          question.id !== "ALG 5.1 Ab Glider" &&
-          question.id !== "ALG 5.2a") {
-        questionDiv.classList.add("question--graph-footprint-reserved");
-      }
       
       const difficultyClass = `difficulty-${question.difficulty || 'basic'}`;
       
@@ -825,6 +811,11 @@ class UIManager {
           content.replaceChildren(graphPanel, promptPanel);
           content.classList.add("question--graph-side-by-side");
         }
+      }
+
+      if ((hasDrawCanvas || Boolean(questionDiv.querySelector("svg"))) &&
+          !questionDiv.classList.contains("question--compact")) {
+        questionDiv.classList.add("question--compact");
       }
 
       output.appendChild(questionDiv);
