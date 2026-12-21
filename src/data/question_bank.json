@@ -9472,75 +9472,18 @@
   "objective": "Solving Systems of Equations by Substitution",
   "difficulty": "basic",
   "variables": {
-    "x": {
-      "min": -7,
-      "max": 7,
-      "exclude": [
-        0
-      ]
+    "data": {
+      "formula": "(function(){\n\nfunction minusHtml(){return '<span style=\"display:inline-block;font-size:1.12em;font-weight:500;transform:translateY(-0.08em);margin-right:2px\">&minus;</span>';}\nfunction opMinusHtml(){return '<span style=\"display:inline-block;font-size:1.12em;font-weight:500;transform:translateY(-0.08em);margin:0 4px\">&minus;</span>';}\nfunction fmtNum(n){return n<0?minusHtml()+Math.abs(n):String(n);}\nfunction fmtSignedTerm(coeff,varStr,isFirst){\n  if(coeff===0)return '';\n  var absC=Math.abs(coeff);\n  var cStr=(varStr!==''&&absC===1)?'':String(absC);\n  if(isFirst){\n    return (coeff<0?minusHtml():'')+cStr+varStr;\n  }else{\n    return (coeff<0?opMinusHtml():' + ')+cStr+varStr;\n  }\n}\n\nfunction randNonZero(min,max,excludeArr){\n  while(true){\n    var v=min+Math.floor(Math.random()*(max-min+1));\n    if(v!==0 && excludeArr.indexOf(v)===-1) return v;\n  }\n}\n\nvar x = randNonZero(-7,7,[]);\nvar y = randNonZero(-7,7,[]);\nvar mode = Math.floor(Math.random()*4); // 0: eq1 x=, 1: eq1 y=, 2: eq2 x=, 3: eq2 y=\n\nvar b1 = randNonZero(-5,5,[]);\nvar c1 = x + b1 * y;\nwhile(c1 === 0){\n  b1 = randNonZero(-5,5,[]);\n  c1 = x + b1 * y;\n}\n\nvar b2 = Math.random() < 0.5 ? -1 : 1;\nvar forbiddenA2 = (b2 % b1 === 0) ? [b2 / b1] : [];\nvar a2 = randNonZero(-5,5,forbiddenA2);\nvar c2 = a2 * x + b2 * y;\nwhile(c2 === 0){\n  a2 = randNonZero(-5,5,forbiddenA2);\n  c2 = a2 * x + b2 * y;\n}\n\nvar m_x = -b1;\nvar m_y = -a2 * b2;\nvar int_y = c2 * b2;\n\nvar stdEq1 = '<i>x</i>' + fmtSignedTerm(b1,'<i>y</i>',false) + ' = ' + fmtNum(c1);\nvar stdEq2 = fmtSignedTerm(a2,'<i>x</i>',true) + fmtSignedTerm(b2,'<i>y</i>',false) + ' = ' + fmtNum(c2);\nvar subEqX = '<i>x</i> = ' + fmtSignedTerm(m_x,'<i>y</i>',true) + fmtSignedTerm(c1,'',false);\nvar subEqY = '<i>y</i> = ' + fmtSignedTerm(m_y,'<i>x</i>',true) + fmtSignedTerm(int_y,'',false);\n\nvar eq1Html, eq2Html, stepsHtml;\nvar solvedForX = (mode === 0 || mode === 2);\n\nif(solvedForX){\n  eq1Html = (mode === 0) ? subEqX : stdEq1;\n  eq2Html = (mode === 2) ? subEqX : stdEq2;\n\n  var exprX = fmtSignedTerm(m_x,'<i>y</i>',true) + fmtSignedTerm(c1,'',false);\n  var distY = a2 * m_x;\n  var distConst = a2 * c1;\n  var combY = distY + b2;\n  var rhsY = c2 - distConst;\n\n  var line1 = fmtSignedTerm(a2,'',true) + '(' + exprX + ')' + fmtSignedTerm(b2,'<i>y</i>',false) + ' = ' + fmtNum(c2);\n  var line2 = fmtSignedTerm(distY,'<i>y</i>',true) + fmtSignedTerm(distConst,'',false) + fmtSignedTerm(b2,'<i>y</i>',false) + ' = ' + fmtNum(c2);\n  var line3 = fmtSignedTerm(combY,'<i>y</i>',true) + ' = ' + fmtNum(rhsY) + ' &nbsp;&rarr;&nbsp; <b><i>y</i> = ' + fmtNum(y) + '</b>';\n  var line4 = '<i>x</i> = ' + fmtSignedTerm(m_x,'',true) + '(' + fmtNum(y) + ')' + fmtSignedTerm(c1,'',false) + ' = ' + fmtNum(m_x*y) + fmtSignedTerm(c1,'',false) + ' &nbsp;&rarr;&nbsp; <b><i>x</i> = ' + fmtNum(x) + '</b>';\n\n  stepsHtml = '<b>Step 1 (Substitute <i>x</i>):</b><br>' + line1 + '<br>' + line2 + '<br>' + line3\n    + '<br><br><b>Step 2 (Solve for <i>x</i>):</b><br>' + line4;\n} else {\n  eq1Html = (mode === 1) ? subEqY : stdEq1;\n  eq2Html = (mode === 3) ? subEqY : stdEq2;\n\n  var exprY = fmtSignedTerm(m_y,'<i>x</i>',true) + fmtSignedTerm(int_y,'',false);\n  var distX = b1 * m_y;\n  var distConst = b1 * int_y;\n  var combX = 1 + distX;\n  var rhsX = c1 - distConst;\n\n  var line1 = '<i>x</i>' + (b1 < 0 ? opMinusHtml() : ' + ') + Math.abs(b1) + '(' + exprY + ') = ' + fmtNum(c1);\n  var line2 = '<i>x</i>' + fmtSignedTerm(distX,'<i>x</i>',false) + fmtSignedTerm(distConst,'',false) + ' = ' + fmtNum(c1);\n  var line3 = fmtSignedTerm(combX,'<i>x</i>',true) + ' = ' + fmtNum(rhsX) + ' &nbsp;&rarr;&nbsp; <b><i>x</i> = ' + fmtNum(x) + '</b>';\n  var line4 = '<i>y</i> = ' + fmtSignedTerm(m_y,'',true) + '(' + fmtNum(x) + ')' + fmtSignedTerm(int_y,'',false) + ' = ' + fmtNum(m_y*x) + fmtSignedTerm(int_y,'',false) + ' &nbsp;&rarr;&nbsp; <b><i>y</i> = ' + fmtNum(y) + '</b>';\n\n  stepsHtml = '<b>Step 1 (Substitute <i>y</i>):</b><br>' + line1 + '<br>' + line2 + '<br>' + line3\n    + '<br><br><b>Step 2 (Solve for <i>y</i>):</b><br>' + line4;\n}\n\nvar qHtml = '<div style=\"margin-top:6px;font-size:15px;line-height:1.55\">' + eq1Html + '<br>' + eq2Html + '</div>';\nvar aHtml = '<div style=\"display:inline-block;border:1px solid #d0d7de;border-radius:6px;padding:12px;background:#fafbfc;text-align:left\">'\n  + '<div style=\"font-size:14px;font-weight:bold;color:#1d6fa5;margin-bottom:8px\">Solution: (' + fmtNum(x) + ', ' + fmtNum(y) + ')</div>'\n  + '<div style=\"font-size:13px;line-height:1.6\">' + stepsHtml + '</div>'\n  + '</div>';\n\nreturn {\n  question_html: qHtml,\n  answer_html: aHtml\n};\n})()"
     },
-    "y": {
-      "min": -7,
-      "max": 7,
-      "exclude": [
-        0
-      ]
+    "question_html": {
+      "formula": "data.question_html"
     },
-    "mode": {
-      "min": 0,
-      "max": 3
-    },
-    "b1": {
-      "min": -5,
-      "max": 5,
-      "exclude": [
-        0
-      ]
-    },
-    "c1": {
-      "formula": "x + b1*y",
-      "exclude": [
-        0
-      ]
-    },
-    "b2": {
-      "values": [
-        -1,
-        1
-      ]
-    },
-    "a2": {
-      "min": -5,
-      "max": 5,
-      "exclude": [
-        0,
-        "b2 / b1"
-      ]
-    },
-    "c2": {
-      "formula": "a2*x + b2*y",
-      "exclude": [
-        0
-      ]
-    },
-    "m_x": {
-      "formula": "-b1"
-    },
-    "m_y": {
-      "formula": "-a2 * b2"
-    },
-    "int_y": {
-      "formula": "c2 * b2"
-    },
-    "eq1": {
-      "formula": "mode == 0 ? 'x = ' + (m_x == 1 ? '' : (m_x == -1 ? '-' : m_x)) + 'y' + (c1 > 0 ? ' + ' + c1 : ' - ' + Math.abs(c1)) : (mode == 1 ? 'y = ' + (m_y == 1 ? '' : (m_y == -1 ? '-' : m_y)) + 'x' + (int_y > 0 ? ' + ' + int_y : ' - ' + Math.abs(int_y)) : 'x' + (b1 == 1 ? ' + y' : (b1 == -1 ? ' - y' : (b1 > 0 ? ' + ' + b1 + 'y' : ' - ' + Math.abs(b1) + 'y'))) + ' = ' + c1)"
-    },
-    "eq2": {
-      "formula": "mode == 2 ? 'x = ' + (m_x == 1 ? '' : (m_x == -1 ? '-' : m_x)) + 'y' + (c1 > 0 ? ' + ' + c1 : ' - ' + Math.abs(c1)) : (mode == 3 ? 'y = ' + (m_y == 1 ? '' : (m_y == -1 ? '-' : m_y)) + 'x' + (int_y > 0 ? ' + ' + int_y : ' - ' + Math.abs(int_y)) : (a2 == 1 ? 'x' : (a2 == -1 ? '-x' : a2 + 'x')) + (b2 == 1 ? ' + y' : ' - y') + ' = ' + c2)"
+    "answer_html": {
+      "formula": "data.answer_html"
     }
   },
-  "question": "Solve the system of equations using substitution (show your work):<br>\\( {eq1} \\)<br>\\( {eq2} \\)",
-  "answer": "\\({x}, {y}\\)"
+  "question": "Solve the system of equations using substitution (show your work):<br>{question_html}",
+  "answer": "{answer_html}"
 },
 {
   "id": "ALG 7.2b",
