@@ -9523,89 +9523,30 @@
   "question": "Solve the system of equations using substitution (round your answer to the nearest tenth and show your work):<br>{question_html}",
   "answer": "{answer_html}"
 },
-      {
-        "id": "ALG1-7.2-A1",
-        "type": "template",
-        "objective": "Solving Systems of Equations by Substitution",
-        "difficulty": "advanced",
-        "variables": {
-          "a1": {
-            "min": 2,
-            "max": 10
-          },
-          "b1": {
-            "min": 2,
-            "max": 10
-          },
-          "a2": {
-            "min": 2,
-            "max": 10,
-            "exclude": [
-              "a1"
-            ]
-          },
-          "b2": {
-            "min": 2,
-            "max": 10,
-            "exclude": [
-              "b1"
-            ]
-          },
-          "x": {
-            "values": [
-              12.25,
-              12.5,
-              12.75,
-              13.25,
-              13.5,
-              13.75,
-              14.25,
-              14.5,
-              14.75,
-              15.25,
-              15.5,
-              15.75
-            ],
-            "format": "decimal"
-          },
-          "y": {
-            "values": [
-              25.25,
-              25.5,
-              25.75,
-              26.25,
-              26.5,
-              26.75,
-              27.25,
-              27.5,
-              27.75,
-              28.25,
-              28.5,
-              28.75
-            ],
-            "format": "decimal"
-          },
-          "c1": {
-            "formula": "a1*x + b1*y",
-            "exclude": [
-              0
-            ],
-            "format": "decimal"
-          },
-          "c2": {
-            "formula": "a2*x + b2*y",
-            "exclude": [
-              0
-            ],
-            "format": "decimal"
-          }
-        },
-        "question": "At a store you are doing inventory on some shirts and pants for two customers but the prices are missing. The first customer has {a1} shirts and {b1} pairs of pants that totaled ${c1}. The second customer has {a2} shirts and {b2} pairs of pants that totaled ${c2}. Find the price of each shirt and each pair of pants (show your work).",
-        "answer": "The shirts cost ${x} each and the pants cost ${y} each."
-      },
+{
+  "id": "ALG1-7.2-A1",
+  "type": "template",
+  "objective": "Solving Systems of Equations by Substitution",
+  "difficulty": "advanced",
+  "variables": {
+    "data": {
+      "formula": "(function(){\n\nfunction r(n, d){\n  var f = Math.pow(10, d || 4);\n  return Math.round(n * f) / f;\n}\nfunction fmtMoney(val){\n  return '$' + val.toFixed(2);\n}\nfunction fmtNum(n, d){\n  var val = r(n, d || 4);\n  return val < 0 ? '&minus;' + Math.abs(val) : String(val);\n}\n\nvar scenarios = [\n  { intro: 'At a clothing store, you are reviewing receipts for two customers whose item prices are missing.', item1: 'shirts', item2: 'pairs of pants', unit1: 'each shirt', unit2: 'each pair of pants' },\n  { intro: 'At a garden center, two landscapers bought supplies without itemized price tags.', item1: 'flats of flowers', item2: 'bags of fertilizer', unit1: 'each flat of flowers', unit2: 'each bag of fertilizer' },\n  { intro: 'At a hardware store, two contractors purchased materials on separate invoices.', item1: 'boxes of nails', item2: 'gallon cans of paint', unit1: 'each box of nails', unit2: 'each gallon can of paint' },\n  { intro: 'At an art supply shop, two teachers bought materials for their classrooms.', item1: 'packs of canvases', item2: 'sets of acrylic paints', unit1: 'each pack of canvases', unit2: 'each set of acrylic paints' },\n  { intro: 'At an electronics store, two office managers ordered workstation accessories.', item1: 'wireless mice', item2: 'mechanical keyboards', unit1: 'each wireless mouse', unit2: 'each mechanical keyboard' },\n  { intro: 'At a sporting goods store, two coaches purchased equipment for team practice.', item1: 'packs of practice cones', item2: 'basketballs', unit1: 'each pack of practice cones', unit2: 'each basketball' },\n  { intro: 'At an outdoor outfitters shop, two hikers bought gear before a weekend trip.', item1: 'LED headlamps', item2: 'insulated water bottles', unit1: 'each LED headlamp', unit2: 'each insulated water bottle' },\n  { intro: 'At a pet supply store, two pet owners stocked up on essentials.', item1: 'packs of chew toys', item2: 'bags of pet food', unit1: 'each pack of chew toys', unit2: 'each bag of pet food' },\n  { intro: 'At a music store, two band members bought replacement accessories.', item1: 'sets of guitar strings', item2: 'instrument cables', unit1: 'each set of guitar strings', unit2: 'each instrument cable' },\n  { intro: 'At a fabric and craft shop, two designers purchased sewing materials.', item1: 'packs of sewing needles', item2: 'bolts of fabric', unit1: 'each pack of sewing needles', unit2: 'each bolt of fabric' }\n];\n\nvar sc = scenarios[Math.floor(Math.random() * scenarios.length)];\n\nvar xVals = [12.25, 12.5, 12.75, 13.25, 13.5, 13.75, 14.25, 14.5, 14.75, 15.25, 15.5, 15.75];\nvar yVals = [25.25, 25.5, 25.75, 26.25, 26.5, 26.75, 27.25, 27.5, 27.75, 28.25, 28.5, 28.75];\nvar x = xVals[Math.floor(Math.random() * xVals.length)];\nvar y = yVals[Math.floor(Math.random() * yVals.length)];\n\n// Choose clean divisor for a1 (2, 4, 5, 8, or 10) so isolating x produces exact terminating decimals\nvar cleanA1 = [2, 4, 5, 8, 10];\nvar a1 = cleanA1[Math.floor(Math.random() * cleanA1.length)];\nvar b1 = 2 + Math.floor(Math.random() * 9); // 2..10\n\nvar a2 = 2 + Math.floor(Math.random() * 9);\nwhile(a2 === a1){\n  a2 = 2 + Math.floor(Math.random() * 9);\n}\nvar b2 = 2 + Math.floor(Math.random() * 9);\nwhile(b2 === b1 || a1 * b2 === a2 * b1){\n  b2 = 2 + Math.floor(Math.random() * 9);\n}\n\nvar c1 = r(a1 * x + b1 * y, 2);\nvar c2 = r(a2 * x + b2 * y, 2);\n\nvar promptText = sc.intro + ' The first customer has ' + a1 + ' ' + sc.item1 + ' and ' + b1 + ' ' + sc.item2 + ' that totaled ' + fmtMoney(c1) + '. '\n  + 'The second customer has ' + a2 + ' ' + sc.item1 + ' and ' + b2 + ' ' + sc.item2 + ' that totaled ' + fmtMoney(c2) + '. '\n  + 'Find the price of ' + sc.unit1 + ' and ' + sc.unit2 + ' (show your work).';\n\n// Step 1: Write system & solve Eq 1 for x => x = k_x - m_x*y\nvar m_x = r(b1 / a1, 4);\nvar k_x = r(c1 / a1, 4);\n\nvar step1 = '<b>Step 1 (Write the system &amp; solve the first equation for <i>x</i>):</b><br>'\n  + a1 + '<i>x</i> + ' + b1 + '<i>y</i> = ' + c1.toFixed(2) + '<br>'\n  + a2 + '<i>x</i> + ' + b2 + '<i>y</i> = ' + c2.toFixed(2) + '<br>'\n  + 'Isolate <i>x</i> in the first equation: &nbsp;<i>x</i> = ' + fmtNum(k_x, 4) + ' &minus; ' + fmtNum(m_x, 4) + '<i>y</i>';\n\n// Step 2: Substitute into Eq 2 and solve for y\nvar distConst = r(a2 * k_x, 4);\nvar distY = r(-a2 * m_x, 4);\nvar combY = r(distY + b2, 4);\nvar rhsY = r(c2 - distConst, 4);\n\nvar step2 = '<b>Step 2 (Substitute into the second equation and solve for <i>y</i>):</b><br>'\n  + a2 + '(' + fmtNum(k_x, 4) + ' &minus; ' + fmtNum(m_x, 4) + '<i>y</i>) + ' + b2 + '<i>y</i> = ' + c2.toFixed(2) + '<br>'\n  + fmtNum(distConst, 4) + ' &minus; ' + fmtNum(Math.abs(distY), 4) + '<i>y</i> + ' + b2 + '<i>y</i> = ' + c2.toFixed(2) + '<br>'\n  + fmtNum(combY, 4) + '<i>y</i> = ' + fmtNum(rhsY, 4) + ' &nbsp;&rarr;&nbsp; <b><i>y</i> = ' + y.toFixed(2) + '</b>';\n\n// Step 3: Back-substitute y to find x\nvar subProd = r(m_x * y, 4);\nvar step3 = '<b>Step 3 (Substitute <i>y</i> = ' + y.toFixed(2) + ' back to find <i>x</i>):</b><br>'\n  + '<i>x</i> = ' + fmtNum(k_x, 4) + ' &minus; ' + fmtNum(m_x, 4) + '(' + y.toFixed(2) + ') = ' + fmtNum(k_x, 4) + ' &minus; ' + fmtNum(subProd, 4) + ' &nbsp;&rarr;&nbsp; <b><i>x</i> = ' + x.toFixed(2) + '</b>';\n\nvar aHtml = '<div style=\"display:inline-block;border:1px solid #d0d7de;border-radius:6px;padding:12px;background:#fafbfc;text-align:left\">'\n  + '<div style=\"font-size:14px;font-weight:bold;color:#1d6fa5;margin-bottom:8px\">Answer: ' + sc.unit1.charAt(0).toUpperCase() + sc.unit1.slice(1) + ' costs ' + fmtMoney(x) + ' and ' + sc.unit2 + ' costs ' + fmtMoney(y) + '.</div>'\n  + '<div style=\"font-size:13px;line-height:1.6\">' + step1 + '<br><br>' + step2 + '<br><br>' + step3 + '</div>'\n  + '</div>';\n\nreturn {\n  question_html: promptText,\n  answer_html: aHtml\n};\n})()"
+    },
+    "question_html": {
+      "formula": "data.question_html"
+    },
+    "answer_html": {
+      "formula": "data.answer_html"
+    }
+  },
+  "question": "{question_html}",
+  "answer": "{answer_html}"
+},
 
 
-      
+
+
+
       {
         "id": "ALG1-7.3&4-B1",
         "type": "template",
