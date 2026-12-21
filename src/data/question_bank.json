@@ -9253,7 +9253,7 @@
 }
     ],
     "7 Systems": [
-      {
+{
         "id": "ALG 7.1a",
         "type": "template",
         "objective": "Solving Systems of Equations Graphically",
@@ -9331,7 +9331,7 @@
         },
         "question": "Solve the system of equations by graphing using the coordinate plane provided and write the answer as a point (x,y), no solution, or infinite solutions.<br>\\( y = {m1|coef}x {b1|sign} \\)<br>\\( y = {m2|coef}x {b2|sign} \\)",
         "answer": "The solution is \\({x}, {y}\\)."
-      },
+},
 {
   "id": "ALG 7.1b",
   "type": "template",
@@ -9446,8 +9446,8 @@
         },
         "question": "Solve the system of equations by graphing using the coordinate plane provided:<br>\\( {a1|coef}x {b1|signedCoef}y = {c1} \\)<br>\\( {a2|coef}x {b2|signedCoef}y = {c2} \\)",
         "answer": "The solution is \\({x}, {y}\\)."
-      },
-      {
+},
+{
   "id": "ALG 7.1 A",
   "type": "template",
   "objective": "Solving Real-World Systems of Linear Equations by Graphing",
@@ -9541,6 +9541,25 @@
   },
   "question": "Solve the system of equations using substitution (show your work):<br>\\( {eq1} \\)<br>\\( {eq2} \\)",
   "answer": "\\({x}, {y}\\)"
+},
+{
+  "id": "ALG 7.2b",
+  "type": "template",
+  "objective": "Solving Systems of Equations by Substitution (No Solution vs. Infinite Solutions)",
+  "difficulty": "basic",
+  "variables": {
+    "data": {
+      "formula": "(function(){\n\nfunction minusHtml(){return '<span style=\"display:inline-block;font-size:1.12em;font-weight:500;transform:translateY(-0.08em);margin-right:2px\">&minus;</span>';}\nfunction opMinusHtml(){return '<span style=\"display:inline-block;font-size:1.12em;font-weight:500;transform:translateY(-0.08em);margin:0 4px\">&minus;</span>';}\nfunction fmtNum(n){return n<0?minusHtml()+Math.abs(n):String(n);}\nfunction fmtSignedTerm(coeff,varStr,isFirst){\n  if(coeff===0)return '';\n  var absC=Math.abs(coeff);\n  var cStr=(varStr!==''&&absC===1)?'':String(absC);\n  if(isFirst){\n    return (coeff<0?minusHtml():'')+cStr+varStr;\n  }else{\n    return (coeff<0?opMinusHtml():' + ')+cStr+varStr;\n  }\n}\n\nfunction randNonZero(min,max,excludeArr){\n  while(true){\n    var v=min+Math.floor(Math.random()*(max-min+1));\n    if(v!==0 && excludeArr.indexOf(v)===-1) return v;\n  }\n}\n\nvar types=Math.random()<0.5?['none','infinite']:['infinite','none'];\n\nfunction makeItem(type){\n  var solveForX = Math.random()<0.5;\n  var k = randNonZero(-4,4,[-1,1]); // multiplier for second equation\n  var eq1Html, eq2Html, stepsHtml;\n\n  if(solveForX){\n    // Eq 1: x = m*y + c1\n    var m = randNonZero(-4,4,[]);\n    var c1 = randNonZero(-6,6,[]);\n    // Eq 2: k*x - (k*m)*y = c2\n    var a2 = k;\n    var b2 = -k * m;\n    var c2 = (type==='infinite') ? (k * c1) : randNonZero(-18,18,[k * c1]);\n\n    eq1Html = '<i>x</i> = ' + fmtSignedTerm(m,'<i>y</i>',true) + fmtSignedTerm(c1,'',false);\n    eq2Html = fmtSignedTerm(a2,'<i>x</i>',true) + fmtSignedTerm(b2,'<i>y</i>',false) + ' = ' + fmtNum(c2);\n\n    var subTerm = fmtSignedTerm(a2*m,'<i>y</i>',true) + fmtSignedTerm(a2*c1,'',false);\n    stepsHtml = fmtSignedTerm(a2,'',true) + '(' + fmtSignedTerm(m,'<i>y</i>',true) + fmtSignedTerm(c1,'',false) + ')' + fmtSignedTerm(b2,'<i>y</i>',false) + ' = ' + fmtNum(c2) + '<br>'\n      + subTerm + fmtSignedTerm(b2,'<i>y</i>',false) + ' = ' + fmtNum(c2) + '<br>'\n      + '<b>' + fmtNum(a2*c1) + ' = ' + fmtNum(c2) + '</b> (' + (type==='infinite'?'True statement':'False statement') + ')';\n  } else {\n    // Eq 1: y = m*x + c1\n    var m = randNonZero(-4,4,[]);\n    var c1 = randNonZero(-6,6,[]);\n    // Eq 2: (-k*m)*x + k*y = c2\n    var a2 = -k * m;\n    var b2 = k;\n    var c2 = (type==='infinite') ? (k * c1) : randNonZero(-18,18,[k * c1]);\n\n    eq1Html = '<i>y</i> = ' + fmtSignedTerm(m,'<i>x</i>',true) + fmtSignedTerm(c1,'',false);\n    eq2Html = fmtSignedTerm(a2,'<i>x</i>',true) + fmtSignedTerm(b2,'<i>y</i>',false) + ' = ' + fmtNum(c2);\n\n    var subTerm = fmtSignedTerm(b2*m,'<i>x</i>',true) + fmtSignedTerm(b2*c1,'',false);\n    stepsHtml = fmtSignedTerm(a2,'<i>x</i>',true) + (b2<0?opMinusHtml():' + ') + Math.abs(b2) + '(' + fmtSignedTerm(m,'<i>x</i>',true) + fmtSignedTerm(c1,'',false) + ') = ' + fmtNum(c2) + '<br>'\n      + fmtSignedTerm(a2,'<i>x</i>',true) + (b2*m<0?opMinusHtml():' + ') + Math.abs(b2*m) + '<i>x</i>' + fmtSignedTerm(b2*c1,'',false) + ' = ' + fmtNum(c2) + '<br>'\n      + '<b>' + fmtNum(b2*c1) + ' = ' + fmtNum(c2) + '</b> (' + (type==='infinite'?'True statement':'False statement') + ')';\n  }\n\n  var ansTitle = (type==='none') ? 'No solution' : 'Infinite solutions';\n  return {\n    promptHtml: eq1Html + '<br>' + eq2Html,\n    ansTitle: ansTitle,\n    stepsHtml: stepsHtml\n  };\n}\n\nvar items=[makeItem(types[0]), makeItem(types[1])];\nvar labels=['A)','B)'];\n\nvar qCards=items.map(function(it,idx){\n  return '<div style=\"flex:1;min-width:260px;display:flex;flex-direction:column;align-items:flex-start;text-align:left\">'\n    +'<div style=\"font-size:15px;display:flex;align-items:flex-start;line-height:1.5\"><b>'+labels[idx]+'</b>&nbsp;&nbsp;<div>'+it.promptHtml+'</div></div>'\n    +'</div>';\n}).join('');\n\nvar aCards=items.map(function(it,idx){\n  return '<div style=\"flex:1;min-width:260px;border:1px solid #d0d7de;border-radius:6px;padding:12px;background:#fafbfc;text-align:left\">'\n    +'<div style=\"font-size:14px;font-weight:bold;color:#1d6fa5;margin-bottom:6px\">'+labels[idx]+' &nbsp;'+it.ansTitle+'</div>'\n    +'<div style=\"font-size:13px;line-height:1.55\">'+it.stepsHtml+'</div>'\n    +'</div>';\n}).join('');\n\nreturn {\n  question_html:'<div style=\"display:flex;flex-wrap:wrap;gap:32px;margin-top:8px\">'+qCards+'</div>',\n  answer_html:'<div style=\"display:flex;flex-wrap:wrap;gap:20px\">'+aCards+'</div>'\n};\n})()"
+    },
+    "question_html": {
+      "formula": "data.question_html"
+    },
+    "answer_html": {
+      "formula": "data.answer_html"
+    }
+  },
+  "question": "Solve each system of equations using substitution (show your work):<br>{question_html}",
+  "answer": "{answer_html}"
 },
 
 
