@@ -768,7 +768,8 @@ class UIManager {
           question.id === "ALG 5.1 Aa Sales" ||
           question.id === "ALG 5.1 Ab Glider" ||
           question.id === "ALG 5.2a" ||
-          question.id === "ALG 7.1b") {
+          question.id === "ALG 7.1b" ||
+          question.id === "ALG 7.1 A") {
         questionDiv.classList.add("question--compact");
       }
       if (question.id === "ALG1-3.2 Mapping Diagram") questionDiv.classList.add("question--mapping-diagrams");
