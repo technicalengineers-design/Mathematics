@@ -9466,11 +9466,86 @@
   "question": "{question_html}",
   "answer": "{answer_html}"
 },
+{
+  "id": "ALG 7.2a",
+  "type": "template",
+  "objective": "Solving Systems of Equations by Substitution",
+  "difficulty": "basic",
+  "variables": {
+    "x": {
+      "min": -7,
+      "max": 7,
+      "exclude": [
+        0
+      ]
+    },
+    "y": {
+      "min": -7,
+      "max": 7,
+      "exclude": [
+        0
+      ]
+    },
+    "mode": {
+      "min": 0,
+      "max": 3
+    },
+    "b1": {
+      "min": -5,
+      "max": 5,
+      "exclude": [
+        0
+      ]
+    },
+    "c1": {
+      "formula": "x + b1*y",
+      "exclude": [
+        0
+      ]
+    },
+    "a2": {
+      "min": -5,
+      "max": 5,
+      "exclude": [
+        0
+      ]
+    },
+    "b2": {
+      "values": [
+        -1,
+        1
+      ]
+    },
+    "c2": {
+      "formula": "a2*x + b2*y",
+      "exclude": [
+        0
+      ]
+    },
+    "m_x": {
+      "formula": "-b1"
+    },
+    "m_y": {
+      "formula": "-a2 * b2"
+    },
+    "int_y": {
+      "formula": "c2 * b2"
+    },
+    "eq1": {
+      "formula": "mode == 0 ? 'x = ' + (m_x == 1 ? '' : (m_x == -1 ? '-' : m_x)) + 'y' + (c1 > 0 ? ' + ' + c1 : ' - ' + Math.abs(c1)) : (mode == 1 ? 'y = ' + (m_y == 1 ? '' : (m_y == -1 ? '-' : m_y)) + 'x' + (int_y > 0 ? ' + ' + int_y : ' - ' + Math.abs(int_y)) : 'x' + (b1 == 1 ? ' + y' : (b1 == -1 ? ' - y' : (b1 > 0 ? ' + ' + b1 + 'y' : ' - ' + Math.abs(b1) + 'y'))) + ' = ' + c1)"
+    },
+    "eq2": {
+      "formula": "mode == 2 ? 'x = ' + (m_x == 1 ? '' : (m_x == -1 ? '-' : m_x)) + 'y' + (c1 > 0 ? ' + ' + c1 : ' - ' + Math.abs(c1)) : (mode == 3 ? 'y = ' + (m_y == 1 ? '' : (m_y == -1 ? '-' : m_y)) + 'x' + (int_y > 0 ? ' + ' + int_y : ' - ' + Math.abs(int_y)) : (a2 == 1 ? 'x' : (a2 == -1 ? '-x' : a2 + 'x')) + (b2 == 1 ? ' + y' : ' - y') + ' = ' + c2)"
+    }
+  },
+  "question": "Solve the system of equations using substitution (show your work):<br>\\( {eq1} \\)<br>\\( {eq2} \\)",
+  "answer": "\\({x}, {y}\\)"
+},
 
 
 
       {
-        "id": "ALG1-7.2-B1",
+        "id": "ALG 7.2b",
         "type": "template",
         "objective": "Solving Systems of Equations by Substitution",
         "difficulty": "basic",
@@ -9525,6 +9600,10 @@
         "question": "Solve the system of equations using substitution (show your work):<br>\\( x {b1|signedCoef}y = {c1} \\)<br>\\( {a2|coef}x {b2|signedCoef}y = {c2} \\)",
         "answer": "\\({x}, {y}\\)"
       },
+
+
+
+
       {
         "id": "ALG1-7.2-I1",
         "type": "template",
