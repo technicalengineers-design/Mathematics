@@ -9600,80 +9600,25 @@
   "answer": "{answer_html}"
 },
 {
-        "id": "ALG 7.4 A",
-        "type": "template",
-        "objective": "Solving Systems of Equations by Elimination",
-        "difficulty": "advanced",
-        "variables": {
-          "a1": {
-            "min": 2,
-            "max": 10
-          },
-          "b1": {
-            "min": 2,
-            "max": 10
-          },
-          "a2": {
-            "min": 2,
-            "max": 10,
-            "exclude": [
-              "a1"
-            ]
-          },
-          "b2": {
-            "min": 2,
-            "max": 10,
-            "exclude": [
-              "b1"
-            ]
-          },
-          "x": {
-            "values": [
-              3.25,
-              3.5,
-              3.75,
-              4.25,
-              4.5,
-              4.75,
-              5.25,
-              5.5
-            ],
-            "format": "decimal"
-          },
-          "y": {
-            "values": [
-              5.25,
-              5.5,
-              5.75,
-              6.25,
-              6.5,
-              6.75,
-              7.25,
-              7.5,
-              7.75,
-              8.25,
-              8.5
-            ],
-            "format": "decimal"
-          },
-          "c1": {
-            "formula": "a1*x + b1*y",
-            "exclude": [
-              0
-            ],
-            "format": "decimal"
-          },
-          "c2": {
-            "formula": "a2*x + b2*y",
-            "exclude": [
-              0
-            ],
-            "format": "decimal"
-          }
-        },
-        "question": "Two gym members purchase protein bars and smoothies. The first buys {a1} protein bars and {b1} smoothies for a total of ${c1}. The second buys {a2} protein bars and {b2} smoothies for a total of ${c2}. Find the price of one protein bar and one smoothie (show your work).",
-        "answer": "The protein bars cost ${x} each and the smoothies cost ${y} each."
-      },
+  "id": "ALG 7.4 A",
+  "type": "template",
+  "objective": "Solving Systems of Equations by Elimination",
+  "difficulty": "advanced",
+  "variables": {
+    "data": {
+      "formula": "(function(){\n\nfunction r(n, d){\n  var f = Math.pow(10, d || 4);\n  return Math.round(n * f) / f;\n}\nfunction fmtMoney(val){\n  return '$' + val.toFixed(2);\n}\nfunction fmtNum(n, d){\n  var val = r(n, d || 4);\n  return val < 0 ? '&minus;' + Math.abs(val) : String(val);\n}\nfunction gcd(a, b){\n  a = Math.abs(a); b = Math.abs(b);\n  while(b){ var t = b; b = a % b; a = t; }\n  return a;\n}\n\nvar scenarios = [\n  { intro: 'Two gardeners buy supplies at a nursery.', item1: 'seed packets', item2: 'potted herbs', unit1: 'one seed packet', unit2: 'one potted herb', plural1: 'seed packets', plural2: 'potted herbs' },\n  { intro: 'Two artists purchase materials at a craft store.', item1: 'sketch pencils', item2: 'tubes of paint', unit1: 'one sketch pencil', unit2: 'one tube of paint', plural1: 'sketch pencils', plural2: 'tubes of paint' },\n  { intro: 'Two carpenters buy hardware for a project.', item1: 'packs of sandpaper', item2: 'boxes of wood screws', unit1: 'one pack of sandpaper', unit2: 'one box of wood screws', plural1: 'packs of sandpaper', plural2: 'boxes of wood screws' },\n  { intro: 'Two students pick up items at a campus bookstore.', item1: 'highlighters', item2: 'spiral notebooks', unit1: 'one highlighter', unit2: 'one spiral notebook', plural1: 'highlighters', plural2: 'spiral notebooks' },\n  { intro: 'Two tennis players buy gear at a pro shop.', item1: 'overgrip rolls', item2: 'cans of tennis balls', unit1: 'one overgrip roll', unit2: 'one can of tennis balls', plural1: 'overgrip rolls', plural2: 'cans of tennis balls' },\n  { intro: 'Two campers stock up at an outdoor store.', item1: 'carabiners', item2: 'packs of tent stakes', unit1: 'one carabiner', unit2: 'one pack of tent stakes', plural1: 'carabiners', plural2: 'packs of tent stakes' },\n  { intro: 'Two pet owners shop at a pet supply store.', item1: 'rubber chew toys', item2: 'flea collars', unit1: 'one rubber chew toy', unit2: 'one flea collar', plural1: 'rubber chew toys', plural2: 'flea collars' },\n  { intro: 'Two musicians buy accessories at a music shop.', item1: 'packs of guitar picks', item2: 'sets of strings', unit1: 'one pack of guitar picks', unit2: 'one set of strings', plural1: 'packs of guitar picks', plural2: 'sets of strings' },\n  { intro: 'Two tailors purchase sewing notions at a fabric shop.', item1: 'spools of thread', item2: 'packs of buttons', unit1: 'one spool of thread', unit2: 'one pack of buttons', plural1: 'spools of thread', plural2: 'packs of buttons' },\n  { intro: 'Two photographers buy supplies at a camera shop.', item1: 'lens cloths', item2: 'rolls of film', unit1: 'one lens cloth', unit2: 'one roll of film', plural1: 'lens cloths', plural2: 'rolls of film' }\n];\n\nvar sc = scenarios[Math.floor(Math.random() * scenarios.length)];\n\nvar xVals = [3.25, 3.5, 3.75, 4.25, 4.5, 4.75, 5.25, 5.5];\nvar yVals = [5.25, 5.5, 5.75, 6.25, 6.5, 6.75, 7.25, 7.5, 7.75, 8.25, 8.5];\nvar x = xVals[Math.floor(Math.random() * xVals.length)];\nvar y = yVals[Math.floor(Math.random() * yVals.length)];\n\nvar a1 = 2 + Math.floor(Math.random() * 9); // 2..10\nvar b1 = 2 + Math.floor(Math.random() * 9); // 2..10\nvar a2 = 2 + Math.floor(Math.random() * 9);\nwhile(a2 === a1){\n  a2 = 2 + Math.floor(Math.random() * 9);\n}\nvar b2 = 2 + Math.floor(Math.random() * 9);\nwhile(b2 === b1 || a1 * b2 === a2 * b1){\n  b2 = 2 + Math.floor(Math.random() * 9);\n}\n\nvar c1 = r(a1 * x + b1 * y, 2);\nvar c2 = r(a2 * x + b2 * y, 2);\n\nvar promptText = sc.intro + ' The first buys ' + a1 + ' ' + sc.item1 + ' and ' + b1 + ' ' + sc.item2 + ' for a total of ' + fmtMoney(c1) + '. '\n  + 'The second buys ' + a2 + ' ' + sc.item1 + ' and ' + b2 + ' ' + sc.item2 + ' for a total of ' + fmtMoney(c2) + '. '\n  + 'Find the price of ' + sc.unit1 + ' and ' + sc.unit2 + ' (show your work).';\n\n// Step 1: Write system & scale equations to eliminate y\nvar g = gcd(b1, b2);\nvar m1 = b2 / g;\nvar m2 = b1 / g;\n\nvar na1 = m1 * a1, nb1 = m1 * b1, nc1 = r(m1 * c1, 2);\nvar na2 = m2 * a2, nb2 = m2 * b2, nc2 = r(m2 * c2, 2);\n\nvar scaleLines = [];\nscaleLines.push(m1 === 1\n  ? 'Keep Equation 1: ' + a1 + '<i>x</i> + ' + b1 + '<i>y</i> = ' + c1.toFixed(2)\n  : 'Multiply Eq. 1 by ' + m1 + ': ' + na1 + '<i>x</i> + ' + nb1 + '<i>y</i> = ' + nc1.toFixed(2));\nscaleLines.push(m2 === 1\n  ? 'Keep Equation 2: ' + a2 + '<i>x</i> + ' + b2 + '<i>y</i> = ' + c2.toFixed(2)\n  : 'Multiply Eq. 2 by ' + m2 + ': ' + na2 + '<i>x</i> + ' + nb2 + '<i>y</i> = ' + nc2.toFixed(2));\n\nvar step1 = '<b>Step 1 (Write the system &amp; match the <i>y</i>-coefficients):</b><br>'\n  + a1 + '<i>x</i> + ' + b1 + '<i>y</i> = ' + c1.toFixed(2) + '<br>'\n  + a2 + '<i>x</i> + ' + b2 + '<i>y</i> = ' + c2.toFixed(2) + '<br>'\n  + scaleLines.join('<br>');\n\n// Step 2: Subtract the scaled equations to eliminate y and solve for x\nvar diffA = na1 - na2;\nvar diffC = r(nc1 - nc2, 2);\nvar step2 = '<b>Step 2 (Subtract the equations to eliminate <i>y</i>):</b><br>'\n  + '(' + na1 + '<i>x</i> + ' + nb1 + '<i>y</i>) &minus; (' + na2 + '<i>x</i> + ' + nb2 + '<i>y</i>) = ' + nc1.toFixed(2) + ' &minus; ' + nc2.toFixed(2) + '<br>'\n  + fmtNum(diffA, 0) + '<i>x</i> = ' + fmtNum(diffC, 2) + ' &nbsp;&rarr;&nbsp; <b><i>x</i> = ' + x.toFixed(2) + '</b>';\n\n// Step 3: Substitute x back into original Eq. 1 to find y\nvar prodA1X = r(a1 * x, 2);\nvar rhsY = r(c1 - prodA1X, 2);\nvar step3 = '<b>Step 3 (Substitute <i>x</i> = ' + x.toFixed(2) + ' into Eq. 1 to find <i>y</i>):</b><br>'\n  + a1 + '(' + x.toFixed(2) + ') + ' + b1 + '<i>y</i> = ' + c1.toFixed(2) + '<br>'\n  + prodA1X.toFixed(2) + ' + ' + b1 + '<i>y</i> = ' + c1.toFixed(2) + '<br>'\n  + b1 + '<i>y</i> = ' + rhsY.toFixed(2) + ' &nbsp;&rarr;&nbsp; <b><i>y</i> = ' + y.toFixed(2) + '</b>';\n\nvar aHtml = '<div style=\"display:inline-block;border:1px solid #d0d7de;border-radius:6px;padding:12px;background:#fafbfc;text-align:left\">'\n  + '<div style=\"font-size:14px;font-weight:bold;color:#1d6fa5;margin-bottom:8px\">Answer: The ' + sc.plural1 + ' cost ' + fmtMoney(x) + ' each and the ' + sc.plural2 + ' cost ' + fmtMoney(y) + ' each.</div>'\n  + '<div style=\"font-size:13px;line-height:1.6\">' + step1 + '<br><br>' + step2 + '<br><br>' + step3 + '</div>'\n  + '</div>';\n\nreturn {\n  question_html: promptText,\n  answer_html: aHtml\n};\n})()"
+    },
+    "question_html": {
+      "formula": "data.question_html"
+    },
+    "answer_html": {
+      "formula": "data.answer_html"
+    }
+  },
+  "question": "{question_html}",
+  "answer": "{answer_html}"
+}
+,
 
 
       {
