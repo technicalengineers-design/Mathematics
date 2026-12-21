@@ -9504,101 +9504,28 @@
   "question": "Solve each system of equations using substitution (show your work):<br>{question_html}",
   "answer": "{answer_html}"
 },
-
-
-
-
-
-
-
-      {
+{
   "id": "ALG1-7.2-I1",
   "type": "template",
   "objective": "Solving Systems of Equations by Substitution",
   "difficulty": "intermediate",
   "variables": {
-    "x_tenths": {
-      "min": -60,
-      "max": 60,
-      "exclude": [
-        0, -10, 10, -20, 20, -30, 30, -40, 40, -50, 50, -60, 60
-      ]
+    "data": {
+      "formula": "(function(){\n\nfunction minusHtml(){return '<span style=\"display:inline-block;font-size:1.12em;font-weight:500;transform:translateY(-0.08em);margin-right:2px\">&minus;</span>';}\nfunction opMinusHtml(){return '<span style=\"display:inline-block;font-size:1.12em;font-weight:500;transform:translateY(-0.08em);margin:0 4px\">&minus;</span>';}\nfunction r(n, d){\n  var f = Math.pow(10, d || 4);\n  return Math.round(n * f) / f;\n}\nfunction fmtNum(n, d){\n  var val = r(n, d || 4);\n  var absStr = String(Math.abs(val));\n  return val < 0 ? minusHtml() + absStr : absStr;\n}\nfunction fmtSignedTerm(coeff, varStr, isFirst, d){\n  var val = r(coeff, d || 4);\n  if(val === 0) return '';\n  var absC = Math.abs(val);\n  var cStr = (varStr !== '' && absC === 1) ? '' : String(absC);\n  if(isFirst){\n    return (val < 0 ? minusHtml() : '') + cStr + varStr;\n  } else {\n    return (val < 0 ? opMinusHtml() : ' + ') + cStr + varStr;\n  }\n}\nfunction randTenth(minTenth, maxTenth, excludeArr){\n  while(true){\n    var t = minTenth + Math.floor(Math.random() * (maxTenth - minTenth + 1));\n    if(t !== 0 && t % 10 !== 0 && excludeArr.indexOf(t) === -1) return t;\n  }\n}\n\nvar xT = randTenth(-60, 60, []);\nvar yT = randTenth(-60, 60, []);\nvar x = r(xT / 10, 1);\nvar y = r(yT / 10, 1);\n\n// Choose clean tenths for a1 (e.g. ±0.5, ±1.5, ±2.5, ±0.2, ±0.4, ±0.8) so dividing by a1 produces clean terminating decimals\nvar cleanA1Tenths = [-25, -15, -8, -5, -4, -2, 2, 4, 5, 8, 15, 25];\nvar a1T = cleanA1Tenths[Math.floor(Math.random() * cleanA1Tenths.length)];\nvar b1T = randTenth(-45, 45, [a1T]);\nvar c1T = a1T * xT + b1T * yT;\nwhile(c1T === 0){\n  b1T = randTenth(-45, 45, [a1T]);\n  c1T = a1T * xT + b1T * yT;\n}\n\nvar a2T = randTenth(-35, 35, [a1T]);\nvar b2T = randTenth(-45, 45, [a2T, b1T]);\nvar c2T = a2T * xT + b2T * yT;\nwhile(a1T * b2T === a2T * b1T || c2T === 0){\n  b2T = randTenth(-45, 45, [a2T, b1T]);\n  c2T = a2T * xT + b2T * yT;\n}\n\nvar a1 = r(a1T / 10, 1);\nvar b1 = r(b1T / 10, 1);\nvar c1 = r(c1T / 100, 2);\nvar a2 = r(a2T / 10, 1);\nvar b2 = r(b2T / 10, 1);\nvar c2 = r(c2T / 100, 2);\n\nvar eq1Html = fmtSignedTerm(a1, '<i>x</i>', true, 1) + fmtSignedTerm(b1, '<i>y</i>', false, 1) + ' = ' + fmtNum(c1, 2);\nvar eq2Html = fmtSignedTerm(a2, '<i>x</i>', true, 1) + fmtSignedTerm(b2, '<i>y</i>', false, 1) + ' = ' + fmtNum(c2, 2);\n\n// Step 1: Solve Equation 1 for x => x = m_x * y + k_x\nvar m_x = r(-b1 / a1, 4);\nvar k_x = r(c1 / a1, 4);\nvar exprX = fmtSignedTerm(m_x, '<i>y</i>', true, 4) + fmtSignedTerm(k_x, '', false, 4);\n\nvar step1 = '<b>Step 1 (Solve the first equation for <i>x</i>):</b><br>'\n  + fmtSignedTerm(a1, '<i>x</i>', true, 1) + ' = ' + fmtSignedTerm(-b1, '<i>y</i>', true, 1) + fmtSignedTerm(c1, '', false, 2) + '<br>'\n  + '<i>x</i> = ' + exprX;\n\n// Step 2: Substitute into Equation 2 and solve for y\nvar distY = r(a2 * m_x, 4);\nvar distConst = r(a2 * k_x, 4);\nvar combY = r(distY + b2, 4);\nvar rhsY = r(c2 - distConst, 4);\n\nvar step2 = '<b>Step 2 (Substitute into the second equation and solve for <i>y</i>):</b><br>'\n  + fmtSignedTerm(a2, '', true, 1) + '(' + exprX + ')' + fmtSignedTerm(b2, '<i>y</i>', false, 1) + ' = ' + fmtNum(c2, 2) + '<br>'\n  + fmtSignedTerm(distY, '<i>y</i>', true, 4) + fmtSignedTerm(distConst, '', false, 4) + fmtSignedTerm(b2, '<i>y</i>', false, 1) + ' = ' + fmtNum(c2, 2) + '<br>'\n  + fmtSignedTerm(combY, '<i>y</i>', true, 4) + ' = ' + fmtNum(rhsY, 4) + ' &nbsp;&rarr;&nbsp; <b><i>y</i> = ' + fmtNum(y, 1) + '</b>';\n\n// Step 3: Back-substitute y into x = m_x * y + k_x\nvar prodX = r(m_x * y, 4);\nvar step3 = '<b>Step 3 (Substitute <i>y</i> = ' + fmtNum(y, 1) + ' back to find <i>x</i>):</b><br>'\n  + '<i>x</i> = ' + fmtSignedTerm(m_x, '', true, 4) + '(' + fmtNum(y, 1) + ')' + fmtSignedTerm(k_x, '', false, 4) + ' = ' + fmtNum(prodX, 4) + fmtSignedTerm(k_x, '', false, 4) + ' &nbsp;&rarr;&nbsp; <b><i>x</i> = ' + fmtNum(x, 1) + '</b>';\n\nvar qHtml = '<div style=\"margin-top:6px;font-size:15px;line-height:1.55\">' + eq1Html + '<br>' + eq2Html + '</div>';\nvar aHtml = '<div style=\"display:inline-block;border:1px solid #d0d7de;border-radius:6px;padding:12px;background:#fafbfc;text-align:left\">'\n  + '<div style=\"font-size:14px;font-weight:bold;color:#1d6fa5;margin-bottom:8px\">Solution: (' + fmtNum(x, 1) + ', ' + fmtNum(y, 1) + ')</div>'\n  + '<div style=\"font-size:13px;line-height:1.6\">' + step1 + '<br><br>' + step2 + '<br><br>' + step3 + '</div>'\n  + '</div>';\n\nreturn {\n  question_html: qHtml,\n  answer_html: aHtml\n};\n})()"
     },
-    "y_tenths": {
-      "min": -60,
-      "max": 60,
-      "exclude": [
-        0, -10, 10, -20, 20, -30, 30, -40, 40, -50, 50, -60, 60
-      ]
+    "question_html": {
+      "formula": "data.question_html"
     },
-    "x": {
-      "formula": "Number((x_tenths / 10).toFixed(1))"
-    },
-    "y": {
-      "formula": "Number((y_tenths / 10).toFixed(1))"
-    },
-    "a1_tenths": {
-      "min": -35,
-      "max": 35,
-      "exclude": [
-        0, -10, 10, -20, 20, -30, 30
-      ]
-    },
-    "b1_tenths": {
-      "min": -45,
-      "max": 45,
-      "exclude": [
-        0, -10, 10, -20, 20, -30, 30, -40, 40,
-        "a1_tenths"
-      ]
-    },
-    "a2_tenths": {
-      "min": -35,
-      "max": 35,
-      "exclude": [
-        0, -10, 10, -20, 20, -30, 30,
-        "a1_tenths"
-      ]
-    },
-    "b2_tenths": {
-      "min": -45,
-      "max": 45,
-      "exclude": [
-        0, -10, 10, -20, 20, -30, 30, -40, 40,
-        "a2_tenths",
-        "b1_tenths",
-        "(a2_tenths * b1_tenths) / a1_tenths"
-      ]
-    },
-    "a1": {
-      "formula": "Number((a1_tenths / 10).toFixed(1))"
-    },
-    "b1": {
-      "formula": "Number((b1_tenths / 10).toFixed(1))"
-    },
-    "c1": {
-      "formula": "Number(((a1_tenths * x_tenths + b1_tenths * y_tenths) / 100).toFixed(2))",
-      "exclude": [
-        0
-      ]
-    },
-    "a2": {
-      "formula": "Number((a2_tenths / 10).toFixed(1))"
-    },
-    "b2": {
-      "formula": "Number((b2_tenths / 10).toFixed(1))"
-    },
-    "c2": {
-      "formula": "Number(((a2_tenths * x_tenths + b2_tenths * y_tenths) / 100).toFixed(2))",
-      "exclude": [
-        0
-      ]
+    "answer_html": {
+      "formula": "data.answer_html"
     }
   },
-  "question": "Solve the system of equations using substitution (round your answer to the nearest tenth and show your work):<br>\\( {a1|coef}x {b1|signedCoef}y = {c1} \\)<br>\\( {a2|coef}x {b2|signedCoef}y = {c2} \\)",
-  "answer": "\\({x}, {y}\\)"
-}
-,
+  "question": "Solve the system of equations using substitution (round your answer to the nearest tenth and show your work):<br>{question_html}",
+  "answer": "{answer_html}"
+},
+
+
+
 
 
 
