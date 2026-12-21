@@ -9254,7 +9254,7 @@
     ],
     "7 Systems": [
       {
-        "id": "ALG 7.1",
+        "id": "ALG 7.1a",
         "type": "template",
         "objective": "Solving Systems of Equations Graphically",
         "difficulty": "basic",
@@ -9329,13 +9329,13 @@
             }
           ]
         },
-        "question": "Solve the system of equations by graphing using the coordinate plane provided:<br>\\( y = {m1|coef}x {b1|sign} \\)<br>\\( y = {m2|coef}x {b2|sign} \\)",
+        "question": "Solve the system of equations by graphing using the coordinate plane provided and write the answer as a point (x,y), no solution, or infinite solutions.<br>\\( y = {m1|coef}x {b1|sign} \\)<br>\\( y = {m2|coef}x {b2|sign} \\)",
         "answer": "The solution is \\({x}, {y}\\)."
       },
 {
   "id": "ALG 7.1b",
   "type": "template",
-  "objective": "Solving Systems of Linear Equations in Slope-Intercept Form Graphically (No Solution vs. Infinite Solutions)",
+  "objective": "Solving Systems of Linear Equations Graphically",
   "difficulty": "basic",
   "variables": {
     "data": {
