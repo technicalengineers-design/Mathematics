@@ -9512,73 +9512,96 @@
 
 
       {
-        "id": "ALG1-7.2-I1",
-        "type": "template",
-        "objective": "Solving Systems of Equations by Substitution",
-        "difficulty": "intermediate",
-        "variables": {
-          "x": {
-            "min": -6,
-            "max": 6,
-            "exclude": [
-              0
-            ]
-          },
-          "y": {
-            "min": -6,
-            "max": 6,
-            "exclude": [
-              0
-            ]
-          },
-          "a1": {
-            "min": -3,
-            "max": 3,
-            "exclude": [
-              0
-            ]
-          },
-          "b1": {
-            "min": -4,
-            "max": 4,
-            "exclude": [
-              0,
-              "a1"
-            ]
-          },
-          "c1": {
-            "formula": "a1*x + b1*y",
-            "exclude": [
-              0
-            ]
-          },
-          "a2": {
-            "min": -3,
-            "max": 3,
-            "exclude": [
-              0,
-              "a1"
-            ]
-          },
-          "b2": {
-            "min": -4,
-            "max": 4,
-            "exclude": [
-              0,
-              "a2",
-              "b1"
-            ]
-          },
-          "c2": {
-            "formula": "a2*x + b2*y",
-            "exclude": [
-              0
-            ]
-          }
-        },
-        "question": "Solve the system of equations using substitution (show your work):<br>\\( {a1|coef}x {b1|signedCoef}y = {c1} \\)<br>\\( {a2|coef}x {b2|signedCoef}y = {c2} \\)",
-        "answer": "\\({x}, {y}\\)"
-      },
+  "id": "ALG1-7.2-I1",
+  "type": "template",
+  "objective": "Solving Systems of Equations by Substitution",
+  "difficulty": "intermediate",
+  "variables": {
+    "x_tenths": {
+      "min": -60,
+      "max": 60,
+      "exclude": [
+        0, -10, 10, -20, 20, -30, 30, -40, 40, -50, 50, -60, 60
+      ]
+    },
+    "y_tenths": {
+      "min": -60,
+      "max": 60,
+      "exclude": [
+        0, -10, 10, -20, 20, -30, 30, -40, 40, -50, 50, -60, 60
+      ]
+    },
+    "x": {
+      "formula": "Number((x_tenths / 10).toFixed(1))"
+    },
+    "y": {
+      "formula": "Number((y_tenths / 10).toFixed(1))"
+    },
+    "a1_tenths": {
+      "min": -35,
+      "max": 35,
+      "exclude": [
+        0, -10, 10, -20, 20, -30, 30
+      ]
+    },
+    "b1_tenths": {
+      "min": -45,
+      "max": 45,
+      "exclude": [
+        0, -10, 10, -20, 20, -30, 30, -40, 40,
+        "a1_tenths"
+      ]
+    },
+    "a2_tenths": {
+      "min": -35,
+      "max": 35,
+      "exclude": [
+        0, -10, 10, -20, 20, -30, 30,
+        "a1_tenths"
+      ]
+    },
+    "b2_tenths": {
+      "min": -45,
+      "max": 45,
+      "exclude": [
+        0, -10, 10, -20, 20, -30, 30, -40, 40,
+        "a2_tenths",
+        "b1_tenths",
+        "(a2_tenths * b1_tenths) / a1_tenths"
+      ]
+    },
+    "a1": {
+      "formula": "Number((a1_tenths / 10).toFixed(1))"
+    },
+    "b1": {
+      "formula": "Number((b1_tenths / 10).toFixed(1))"
+    },
+    "c1": {
+      "formula": "Number(((a1_tenths * x_tenths + b1_tenths * y_tenths) / 100).toFixed(2))",
+      "exclude": [
+        0
+      ]
+    },
+    "a2": {
+      "formula": "Number((a2_tenths / 10).toFixed(1))"
+    },
+    "b2": {
+      "formula": "Number((b2_tenths / 10).toFixed(1))"
+    },
+    "c2": {
+      "formula": "Number(((a2_tenths * x_tenths + b2_tenths * y_tenths) / 100).toFixed(2))",
+      "exclude": [
+        0
+      ]
+    }
+  },
+  "question": "Solve the system of equations using substitution (round your answer to the nearest tenth and show your work):<br>\\( {a1|coef}x {b1|signedCoef}y = {c1} \\)<br>\\( {a2|coef}x {b2|signedCoef}y = {c2} \\)",
+  "answer": "\\({x}, {y}\\)"
+}
+,
+
+
+
       {
         "id": "ALG1-7.2-A1",
         "type": "template",
