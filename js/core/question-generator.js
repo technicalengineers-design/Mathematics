@@ -234,51 +234,7 @@ class QuestionGenerator {
   }
 
   buildSolution(question, answerText) {
-    if (!answerText) {
-      return `
-        <div class="solution-steps">
-          <strong>Basic solution steps:</strong>
-          <ol>
-            <li>Write the given information and identify the required quantity.</li>
-            <li>Apply the stated relationship or operation.</li>
-            <li><strong>Final answer:</strong> No answer is currently supplied for this item.</li>
-          </ol>
-        </div>
-      `;
-    }
-
-    const detailedPattern = /(?:\bstep\s*\d\b|\bsteps?:|\bfollow the order|propert(?:y|ies) used|substitut(?:e|ing)|simplif(?:y|ied)|isolate|because\b)/i;
-    if (detailedPattern.test(answerText)) return answerText;
-
-    const objective = (question.objective || "").toLowerCase();
-    let action = "Apply the stated operation and simplify.";
-
-    if (/solve|equation|isolate/.test(objective)) {
-      action = "Apply inverse operations to isolate the variable.";
-    } else if (/simplify|distribut|combine|factor/.test(objective)) {
-      action = "Apply the indicated algebraic rules, distribute or factor as needed, and combine like terms.";
-    } else if (/evaluate|order of operations|substitut/.test(objective)) {
-      action = "Substitute the given values and simplify using the order of operations.";
-    } else if (/graph|intercept|slope|domain|range|transform/.test(objective)) {
-      action = "Identify the key values or transformations and use them to construct or describe the graph.";
-    } else if (/write|model|equation|expression|formula|inequality/.test(objective)) {
-      action = "Identify the known quantities and translate the relationships into the requested mathematical form.";
-    } else if (/convert|measurement|unit|percent|ratio|proportion/.test(objective)) {
-      action = "Set up the conversion or relationship, apply the ratio or formula, and include units.";
-    } else if (/area|perimeter|volume|surface|distance|angle|triangle|circle/.test(objective)) {
-      action = "Choose the appropriate formula, substitute the given measurements, and simplify.";
-    }
-
-    return `
-      <div class="solution-steps">
-        <strong>Basic solution steps:</strong>
-        <ol>
-          <li>Write the given problem and identify the required quantity.</li>
-          <li>${action}</li>
-          <li><strong>Final answer:</strong> ${answerText}</li>
-        </ol>
-      </div>
-    `;
+    return answerText || "";
   }
 
   getObjectives(questions) {
