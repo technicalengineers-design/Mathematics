@@ -10090,113 +10090,46 @@
   "question": "{question_html}",
   "answer": "{answer_html}"
 },
+{
+  "id": "ALG 8.3",
+  "type": "template",
+  "objective": "Negative Exponents",
+  "difficulty": "basic",
+  "variables": {
+    "data": {
+      "formula": "(function(){\n\nfunction randInt(min, max, excludeArr){\n  while(true){\n    var v = min + Math.floor(Math.random() * (max - min + 1));\n    if(excludeArr.indexOf(v) === -1) return v;\n  }\n}\n\nvar a = randInt(-10, 7, [0, 1]);\nvar b = randInt(-10, 7, [0, 1]);\nvar c = randInt(-10, 7, [0, 1, a]);\nvar d = randInt(-10, 7, [0, 1, b]);\n\nvar exp_x = a - c;\nvar exp_y = b - d;\n\nfunction fmtPow(v, p){\n  if(p === 1) return v;\n  return v + '^{' + p + '}';\n}\n\nvar qTex = '\\\\(\\\\frac{x^{' + a + '}y^{' + b + '}}{x^{' + c + '}y^{' + d + '}}\\\\)';\n\nvar cSub = c < 0 ? '(' + c + ')' : String(c);\nvar dSub = d < 0 ? '(' + d + ')' : String(d);\n\nvar step1 = '<b>Step 1 (Apply the Quotient of Powers property):</b><br>'\n  + '\\\\(x^{' + a + ' - ' + cSub + '} y^{' + b + ' - ' + dSub + '} = ' + fmtPow('x', exp_x) + fmtPow('y', exp_y) + '\\\\)';\n\nvar numParts = [];\nvar denParts = [];\nif(exp_x > 0) numParts.push(fmtPow('x', exp_x));\nelse denParts.push(fmtPow('x', -exp_x));\n\nif(exp_y > 0) numParts.push(fmtPow('y', exp_y));\nelse denParts.push(fmtPow('y', -exp_y));\n\nvar posAnsTex = (denParts.length === 0)\n  ? numParts.join('')\n  : '\\\\frac{' + (numParts.length === 0 ? '1' : numParts.join('')) + '}{' + denParts.join('') + '}';\n\nvar hasNeg = (exp_x < 0 || exp_y < 0);\nvar step2 = hasNeg\n  ? '<br><br><b>Step 2 (Rewrite with positive exponents using \\\\(x^{-n} = \\\\frac{1}{x^n}\\\\)):</b><br>\\\\(' + fmtPow('x', exp_x) + fmtPow('y', exp_y) + ' = ' + posAnsTex + '\\\\)'\n  : '<br><br><b>Step 2 (Check for negative exponents):</b><br>All exponents are already positive: \\\\(' + posAnsTex + '\\\\)';\n\nvar aHtml = '<div style=\"display:inline-block;border:1px solid #d0d7de;border-radius:6px;padding:12px;background:#fafbfc;text-align:left\">'\n  + '<div style=\"font-size:14px;font-weight:bold;color:#1d6fa5;margin-bottom:8px\">Answer: \\\\(' + posAnsTex + '\\\\)</div>'\n  + '<div style=\"font-size:13px;line-height:1.65\">' + step1 + step2 + '</div>'\n  + '</div>';\n\nreturn {\n  question_html: 'Simplify so that there are no negative exponents: ' + qTex + '.',\n  answer_html: aHtml\n};\n})()"
+    },
+    "question_html": {
+      "formula": "data.question_html"
+    },
+    "answer_html": {
+      "formula": "data.answer_html"
+    }
+  },
+  "question": "{question_html}",
+  "answer": "{answer_html}"
+},
+{
+  "id": "ALG 8.3 I",
+  "type": "template",
+  "objective": "Negative Exponents",
+  "difficulty": "intermediate",
+  "variables": {
+    "data": {
+      "formula": "(function(){\n\nfunction gcd(x, y){\n  x = Math.abs(x); y = Math.abs(y);\n  while(y){ var t = y; y = x % y; x = t; }\n  return x;\n}\n\nfunction randInt(min, max, excludeArr){\n  while(true){\n    var v = min + Math.floor(Math.random() * (max - min + 1));\n    if(excludeArr.indexOf(v) === -1) return v;\n  }\n}\n\nvar a = randInt(-4, 4, [0, 1, -1]);\nvar b = randInt(-5, 5, [0, 1, -1, a, -a]);\nvar c = randInt(-7, 7, [0, 1]);\nvar d = randInt(-7, 7, [0, 1]);\nvar e = randInt(-7, 7, [0, 1]);\nvar f = randInt(-7, 7, [0, 1, c]);\nvar g = randInt(-7, 7, [0, 1, d]);\nvar h = randInt(-7, 7, [0, 1, e]);\nvar i = randInt(-3, -1, []);\nvar posP = -i;\n\nvar dx = c - f;\nvar dy = d - g;\nvar dz = e - h;\n\nvar exp_x = dx * i;\nvar exp_y = dy * i;\nvar exp_z = dz * i;\n\nvar common = gcd(a, b);\nvar redA = a / common;\nvar redB = b / common;\nif(redB < 0){ redA = -redA; redB = -redB; }\n\n// Because i < 0, (redA / redB)^i = (redB / redA)^(-i)\nvar flippedNum = Math.pow(redB, posP);\nvar flippedDen = Math.pow(Math.abs(redA), posP);\nvar signStr = (redA < 0 && posP % 2 !== 0) ? '-' : '';\n\nfunction fmtVarPow(v, p){\n  if(p === 0) return '';\n  if(p === 1) return v;\n  return v + '^{' + p + '}';\n}\n\nfunction subWrap(val){\n  return val < 0 ? '(' + val + ')' : String(val);\n}\n\n// Inside simplified fraction before outer exponent\nvar inNumSign = redA < 0 ? '-' : '';\nvar inNumCoeff = Math.abs(redA) === 1 ? '' : String(Math.abs(redA));\nvar insideVars = fmtVarPow('x', dx) + fmtVarPow('y', dy) + fmtVarPow('z', dz);\nvar insideTex = (redB === 1)\n  ? (inNumSign + inNumCoeff + insideVars)\n  : (inNumSign + '\\\\frac{' + inNumCoeff + insideVars + '}{' + redB + '}');\n\n// Intermediate expression with inline exponents\nvar inlineVars = fmtVarPow('x', exp_x) + fmtVarPow('y', exp_y) + fmtVarPow('z', exp_z);\nvar inlineTex = (flippedDen === 1)\n  ? (signStr + (flippedNum === 1 ? '' : flippedNum) + inlineVars)\n  : (signStr + '\\\\frac{' + (flippedNum === 1 ? '' : flippedNum) + inlineVars + '}{' + flippedDen + '}');\n\n// Final positive-exponent fraction\nvar posNumVars = (exp_x > 0 ? fmtVarPow('x', exp_x) : '')\n  + (exp_y > 0 ? fmtVarPow('y', exp_y) : '')\n  + (exp_z > 0 ? fmtVarPow('z', exp_z) : '');\nvar posDenVars = (exp_x < 0 ? fmtVarPow('x', -exp_x) : '')\n  + (exp_y < 0 ? fmtVarPow('y', -exp_y) : '')\n  + (exp_z < 0 ? fmtVarPow('z', -exp_z) : '');\n\nvar topStr = (flippedNum === 1 && posNumVars !== '') ? posNumVars : (flippedNum + posNumVars);\nvar botStr = (flippedDen === 1 && posDenVars !== '') ? posDenVars : (flippedDen + posDenVars);\nvar finalAnsTex = (botStr === '1')\n  ? (signStr + topStr)\n  : (signStr + '\\\\frac{' + topStr + '}{' + botStr + '}');\n\nvar qTex = '\\\\(\\\\bigg(\\\\frac{' + a + 'x^{' + c + '}y^{' + d + '}z^{' + e + '}}{' + b + 'x^{' + f + '}y^{' + g + '}z^{' + h + '}}\\\\bigg)^{' + i + '}\\\\)';\n\nvar step1 = '<b>Step 1 (Simplify inside the parentheses using Quotient of Powers):</b><br>'\n  + '\\\\(\\\\left(\\\\frac{' + a + '}{' + b + '} x^{' + c + ' - ' + subWrap(f) + '} y^{' + d + ' - ' + subWrap(g) + '} z^{' + e + ' - ' + subWrap(h) + '}\\\\right)^{' + i + '} = \\\\left(' + insideTex + '\\\\right)^{' + i + '}\\\\)';\n\nvar recipFrac = (redB === 1 && Math.abs(redA) === 1)\n  ? (redA < 0 ? '-1' : '1')\n  : ((redA < 0 ? '-' : '') + '\\\\frac{' + redB + '}{' + Math.abs(redA) + '}');\n\nvar step2 = '<b>Step 2 (Apply the negative outer exponent \\\\(' + i + '\\\\) by taking the reciprocal of the numerical fraction and multiplying variable exponents):</b><br>'\n  + '\\\\(\\\\left(' + recipFrac + '\\\\right)^{' + posP + '} x^{(' + dx + ')(' + i + ')} y^{(' + dy + ')(' + i + ')} z^{(' + dz + ')(' + i + ')} = ' + inlineTex + '\\\\)';\n\nvar hasNeg = (exp_x < 0 || exp_y < 0 || exp_z < 0);\nvar step3 = hasNeg\n  ? '<br><br><b>Step 3 (Rewrite with positive exponents):</b><br>\\\\(' + inlineTex + ' = ' + finalAnsTex + '\\\\)'\n  : '';\n\nvar aHtml = '<div style=\"display:inline-block;border:1px solid #d0d7de;border-radius:6px;padding:12px;background:#fafbfc;text-align:left\">'\n  + '<div style=\"font-size:14px;font-weight:bold;color:#1d6fa5;margin-bottom:8px\">Answer: \\\\(' + finalAnsTex + '\\\\)</div>'\n  + '<div style=\"font-size:13px;line-height:1.65\">' + step1 + '<br><br>' + step2 + step3 + '</div>'\n  + '</div>';\n\nreturn {\n  question_html: 'Simplify so that there are no negative exponents: ' + qTex + '.',\n  answer_html: aHtml\n};\n})()"
+    },
+    "question_html": {
+      "formula": "data.question_html"
+    },
+    "answer_html": {
+      "formula": "data.answer_html"
+    }
+  },
+  "question": "{question_html}",
+  "answer": "{answer_html}"
+},
 
 
-      {
-        "id": "ALG1-8.3-B1",
-        "type": "template",
-        "objective": "Negative Exponents",
-        "difficulty": "basic",
-        "variables": {
-          "a": {
-            "min": -10,
-            "max": 7
-          },
-          "b": {
-            "min": -10,
-            "max": 7
-          },
-          "c": {
-            "min": -10,
-            "max": 7,
-            "exclude": [
-              "a"
-            ]
-          },
-          "d": {
-            "min": -10,
-            "max": 7,
-            "exclude": [
-              "b"
-            ]
-          },
-          "exp_x": {
-            "formula": "a - c"
-          },
-          "exp_y": {
-            "formula": "b - d"
-          }
-        },
-        "question": "Simplify so that there are no negative exponents: \\( \\frac{x^{a}y^{b}}{x^{c}y^{d}} \\).",
-        "answer": "\\( x^{exp_x} y^{exp_y} \\)"
-      },
-      {
-        "id": "ALG1-8.3-I1",
-        "type": "template",
-        "objective": "Negative Exponents",
-        "difficulty": "intermediate",
-        "variables": {
-          "a": {
-            "min": -4,
-            "max": 4,
-            "exclude": [
-              0,
-              1
-            ]
-          },
-          "b": {
-            "min": -5,
-            "max": 5,
-            "exclude": [
-              0,
-              1,
-              "a"
-            ]
-          },
-          "c": {
-            "min": -7,
-            "max": 7
-          },
-          "d": {
-            "min": -7,
-            "max": 7
-          },
-          "e": {
-            "min": -7,
-            "max": 7
-          },
-          "f": {
-            "min": -7,
-            "max": 7
-          },
-          "g": {
-            "min": -7,
-            "max": 7
-          },
-          "h": {
-            "min": -7,
-            "max": 7
-          },
-          "i": {
-            "min": -3,
-            "max": -1
-          },
-          "coef_base": {
-            "formula": "a/b"
-          },
-          "exp_x": {
-            "formula": "(c - f)*i"
-          },
-          "exp_y": {
-            "formula": "(d - g)*i"
-          },
-          "exp_z": {
-            "formula": "(e - h)*i"
-          }
-        },
-        "question": "Simplify so that there are no negative exponents: \\( \\big(\\frac{{a}x^{c}y^{d}z^{e} }{ {b}x^{f}y^{g}z^{h} }\\big)^{i} \\).",
-        "answer": "\\( {coef_base}^{i} x^{exp_x} y^{exp_y} z^{exp_z} \\)"
-      },
       {
         "id": "ALG1-8.4-B1",
         "type": "template",
