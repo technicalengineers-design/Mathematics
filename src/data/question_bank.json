@@ -9758,52 +9758,114 @@
     ],
     "8 Exponents": [
       {
-        "id": "ALG1-8.1-B1",
-        "type": "template",
-        "objective": "Multiplication Properties of Exponents",
-        "difficulty": "basic",
-        "variables": {
-          "a": {
-            "min": 2,
-            "max": 10
-          },
-          "b": {
-            "min": 2,
-            "max": 5,
-            "exclude": [
-              "a"
-            ]
-          },
-          "c": {
-            "min": 2,
-            "max": 5
-          },
-          "m": {
-            "min": -5,
-            "max": 5,
-            "exclude": [
-              0,
-              1,
-              -1
-            ]
-          },
-          "n": {
-            "min": 2,
-            "max": 5,
-            "exclude": [
-              "m"
-            ]
-          },
-          "coef": {
-            "formula": "m*n"
-          },
-          "expo": {
-            "formula": "a + b + c"
-          }
-        },
-        "question": "Simplify: \\( {m}x^{ {a} } \\cdot {n}x^{b} \\cdot x^{c} \\).",
-        "answer": "\\({coef}x^{expo}\\)"
-      },
+  "id": "ALG 8.1a",
+  "type": "template",
+  "objective": "Multiplication Properties of Exponents",
+  "difficulty": "basic",
+  "variables": {
+    "a": {
+      "min": 2,
+      "max": 10
+    },
+    "b": {
+      "min": 2,
+      "max": 5,
+      "exclude": [
+        "a"
+      ]
+    },
+    "c": {
+      "min": 2,
+      "max": 5
+    },
+    "m": {
+      "min": -5,
+      "max": 5,
+      "exclude": [
+        0,
+        1,
+        -1
+      ]
+    },
+    "n": {
+      "min": 2,
+      "max": 5,
+      "exclude": [
+        "m"
+      ]
+    },
+    "coef": {
+      "formula": "m*n"
+    },
+    "expo": {
+      "formula": "a + b + c"
+    }
+  },
+  "question": "Simplify: \\( {m}x^{ {a} } \\cdot {n}x^{b} \\cdot x^{c} \\).",
+  "answer": "<div style=\"display:inline-block;border:1px solid #d0d7de;border-radius:6px;padding:12px;background:#fafbfc;text-align:left\"><div style=\"font-size:14px;font-weight:bold;color:#1d6fa5;margin-bottom:8px\">Answer: \\({coef}x^{ {expo} }\\)</div><div style=\"font-size:13px;line-height:1.6\"><b>Step 1 (Group coefficients and powers of \\(x\\)):</b><br>\\(({m} \\cdot {n} \\cdot 1)(x^{ {a} } \\cdot x^{b} \\cdot x^{c})\\)<br><br><b>Step 2 (Multiply coefficients and add exponents):</b><br>\\({coef}x^{ {a} + {b} + {c} } = {coef}x^{ {expo} }\\)</div></div>"
+},
+{
+  "id": "ALG 8.1b",
+  "type": "template",
+  "objective": "Multiplication Properties of Exponents",
+  "difficulty": "basic",
+  "variables": {
+    "m": {
+      "min": -5,
+      "max": 5,
+      "exclude": [
+        0,
+        1,
+        -1
+      ]
+    },
+    "n": {
+      "min": -5,
+      "max": 5,
+      "exclude": [
+        0,
+        1,
+        -1,
+        "m"
+      ]
+    },
+    "a": {
+      "min": 2,
+      "max": 7
+    },
+    "b": {
+      "min": 2,
+      "max": 6,
+      "exclude": [
+        "a"
+      ]
+    },
+    "c": {
+      "min": 2,
+      "max": 6
+    },
+    "d": {
+      "min": 2,
+      "max": 7,
+      "exclude": [
+        "c"
+      ]
+    },
+    "coef": {
+      "formula": "m * n"
+    },
+    "expX": {
+      "formula": "a + d"
+    },
+    "expY": {
+      "formula": "b + c"
+    }
+  },
+  "question": "Simplify: \\( ({m}x^{ {a} }y^{ {b} })({n}y^{ {c} }x^{ {d} }) \\).",
+  "answer": "<div style=\"display:inline-block;border:1px solid #d0d7de;border-radius:6px;padding:12px;background:#fafbfc;text-align:left\"><div style=\"font-size:14px;font-weight:bold;color:#1d6fa5;margin-bottom:8px\">Answer: \\({coef}x^{ {expX} }y^{ {expY} }\\)</div><div style=\"font-size:13px;line-height:1.6\"><b>Step 1 (Group coefficients and like bases):</b><br>\\(({m} \\cdot {n})(x^{ {a} } \\cdot x^{ {d} })(y^{ {b} } \\cdot y^{ {c} })\\)<br><br><b>Step 2 (Multiply coefficients and add exponents):</b><br>\\({coef}x^{ {a} + {d} }y^{ {b} + {c} } = {coef}x^{ {expX} }y^{ {expY} }\\)</div></div>"
+},
+
+
       {
         "id": "ALG1-8.1-I1",
         "type": "template",
