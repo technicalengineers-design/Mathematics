@@ -9864,119 +9864,150 @@
   "question": "Simplify: \\( ({m}x^{ {a} }y^{ {b} })({n}y^{ {c} }x^{ {d} }) \\).",
   "answer": "<div style=\"display:inline-block;border:1px solid #d0d7de;border-radius:6px;padding:12px;background:#fafbfc;text-align:left\"><div style=\"font-size:14px;font-weight:bold;color:#1d6fa5;margin-bottom:8px\">Answer: \\({coef}x^{ {expX} }y^{ {expY} }\\)</div><div style=\"font-size:13px;line-height:1.6\"><b>Step 1 (Group coefficients and like bases):</b><br>\\(({m} \\cdot {n})(x^{ {a} } \\cdot x^{ {d} })(y^{ {b} } \\cdot y^{ {c} })\\)<br><br><b>Step 2 (Multiply coefficients and add exponents):</b><br>\\({coef}x^{ {a} + {d} }y^{ {b} + {c} } = {coef}x^{ {expX} }y^{ {expY} }\\)</div></div>"
 },
+{
+  "id": "ALG 8.1 I",
+  "type": "template",
+  "objective": "Multiplication Properties of Exponents",
+  "difficulty": "intermediate",
+  "variables": {
+    "a": {
+      "min": 2,
+      "max": 10
+    },
+    "b": {
+      "min": 2,
+      "max": 5,
+      "exclude": [
+        "a"
+      ]
+    },
+    "m": {
+      "min": -5,
+      "max": 5,
+      "exclude": [
+        0,
+        1
+      ]
+    },
+    "n": {
+      "min": -5,
+      "max": 5,
+      "exclude": [
+        0,
+        1,
+        "m"
+      ]
+    },
+    "coef": {
+      "formula": "m * n"
+    },
+    "expo": {
+      "formula": "a + b"
+    },
+    "needs_adj": {
+      "formula": "Math.abs(coef) >= 10 ? 1 : 0"
+    },
+    "final_coef": {
+      "formula": "needs_adj == 1 ? coef / 10 : coef"
+    },
+    "final_expo": {
+      "formula": "needs_adj == 1 ? expo + 1 : expo"
+    },
+    "step3_html": {
+      "formula": "needs_adj == 1 ? '<br><br><b>Step 3 (Convert to proper scientific notation):</b><br>Since \\\\(|' + coef + '| \\\\ge 10\\\\), rewrite \\\\(' + coef + ' = ' + final_coef + ' \\\\times 10^1\\\\):<br>\\\\((' + final_coef + ' \\\\times 10^1) \\\\times 10^{' + expo + '} = ' + final_coef + ' \\\\times 10^{' + final_expo + '}\\\\)' : '<br><br><b>Step 3 (Check scientific notation format):</b><br>Since \\\\(1 \\\\le |' + coef + '| < 10\\\\), the result is already in proper scientific notation: \\\\(' + final_coef + ' \\\\times 10^{' + final_expo + '}\\\\)'"
+    }
+  },
+  "question": "Calculate. Leave your answer in scientific notation: \\( ({m}\\times10^{ {a} }) \\cdot ({n}\\times10^{b}) \\).",
+  "answer": "<div style=\"display:inline-block;border:1px solid #d0d7de;border-radius:6px;padding:12px;background:#fafbfc;text-align:left\"><div style=\"font-size:14px;font-weight:bold;color:#1d6fa5;margin-bottom:8px\">Answer: \\({final_coef}\\times10^{ {final_expo} }\\)</div><div style=\"font-size:13px;line-height:1.6\"><b>Step 1 (Group coefficients and powers of 10):</b><br>\\(({m} \\cdot {n}) \\times (10^{ {a} } \\cdot 10^{b})\\)<br><br><b>Step 2 (Multiply coefficients and add exponents):</b><br>\\({coef} \\times 10^{ {a} + {b} } = {coef} \\times 10^{ {expo} }\\){step3_html}</div></div>"
+},
+{
+  "id": "ALG 8.1 A",
+  "type": "template",
+  "objective": "Multiplication Properties of Exponents",
+  "difficulty": "advanced",
+  "variables": {
+    "a": {
+      "min": 2,
+      "max": 10
+    },
+    "b": {
+      "min": 2,
+      "max": 5
+    },
+    "c": {
+      "min": 2,
+      "max": 4
+    },
+    "d": {
+      "min": 2,
+      "max": 5
+    },
+    "e": {
+      "min": 2,
+      "max": 5
+    },
+    "f": {
+      "min": 2,
+      "max": 3
+    },
+    "g": {
+      "min": 2,
+      "max": 5
+    },
+    "m": {
+      "min": -3,
+      "max": 4,
+      "exclude": [
+        0,
+        1
+      ]
+    },
+    "n": {
+      "min": -3,
+      "max": 4,
+      "exclude": [
+        0,
+        1,
+        "m"
+      ]
+    },
+    "m_pow": {
+      "formula": "m**c"
+    },
+    "n_pow": {
+      "formula": "n**f"
+    },
+    "ac": {
+      "formula": "a*c"
+    },
+    "bc": {
+      "formula": "b*c"
+    },
+    "df": {
+      "formula": "d*f"
+    },
+    "ef": {
+      "formula": "e*f"
+    },
+    "coef": {
+      "formula": "m**c * n**f"
+    },
+    "exp_x": {
+      "formula": "a*c + f"
+    },
+    "exp_y": {
+      "formula": "b*c + d*f"
+    },
+    "exp_z": {
+      "formula": "e*f"
+    }
+  },
+  "question": "Simplify: \\( ({m}x^{ {a} }y^{b})^{c}({n}xy^{d}z^{e})^{f} \\).",
+  "answer": "<div style=\"display:inline-block;border:1px solid #d0d7de;border-radius:6px;padding:12px;background:#fafbfc;text-align:left\"><div style=\"font-size:14px;font-weight:bold;color:#1d6fa5;margin-bottom:8px\">Answer: \\({coef}x^{ {exp_x} }y^{ {exp_y} }z^{ {exp_z} }\\)</div><div style=\"font-size:13px;line-height:1.6\"><b>Step 1 (Apply Power of a Product &amp; Power of a Power):</b><br>\\(({m})^{c}x^{ {a} \\cdot {c} }y^{ {b} \\cdot {c} } \\cdot ({n})^{f}x^{1 \\cdot {f} }y^{ {d} \\cdot {f} }z^{ {e} \\cdot {f} }\\)<br>\\(= ({m_pow}x^{ {ac} }y^{ {bc} })({n_pow}x^{f}y^{ {df} }z^{ {ef} })\\)<br><br><b>Step 2 (Group coefficients and like bases):</b><br>\\(({m_pow} \\cdot {n_pow})(x^{ {ac} } \\cdot x^{f})(y^{ {bc} } \\cdot y^{ {df} })z^{ {ef} }\\)<br><br><b>Step 3 (Multiply coefficients and add exponents):</b><br>\\({coef}x^{ {ac} + {f} }y^{ {bc} + {df} }z^{ {ef} } = {coef}x^{ {exp_x} }y^{ {exp_y} }z^{ {exp_z} }\\)</div></div>"
+},
 
 
-      {
-        "id": "ALG1-8.1-I1",
-        "type": "template",
-        "objective": "Multiplication Properties of Exponents",
-        "difficulty": "intermediate",
-        "variables": {
-          "a": {
-            "min": 2,
-            "max": 10
-          },
-          "b": {
-            "min": 2,
-            "max": 5,
-            "exclude": [
-              "a"
-            ]
-          },
-          "m": {
-            "min": -5,
-            "max": 5,
-            "exclude": [
-              0,
-              1
-            ]
-          },
-          "n": {
-            "min": -5,
-            "max": 5,
-            "exclude": [
-              0,
-              1,
-              "m"
-            ]
-          },
-          "coef": {
-            "formula": "m*n"
-          },
-          "expo": {
-            "formula": "a + b"
-          }
-        },
-        "question": "Calculate. Leave your answer in scientific notation: \\( ({m}\\times10^{a}) \\cdot ({n}\\times10^{b}) \\).",
-        "answer": "\\({coef}\\times10^{expo}\\) (You may need to manually convert to proper S.N.)"
-      },
-      {
-        "id": "ALG1-8.1-A1",
-        "type": "template",
-        "objective": "Multiplication Properties of Exponents",
-        "difficulty": "advanced",
-        "variables": {
-          "a": {
-            "min": 2,
-            "max": 10
-          },
-          "b": {
-            "min": 2,
-            "max": 5
-          },
-          "c": {
-            "min": 2,
-            "max": 4
-          },
-          "d": {
-            "min": 2,
-            "max": 5
-          },
-          "e": {
-            "min": 2,
-            "max": 5
-          },
-          "f": {
-            "min": 2,
-            "max": 3
-          },
-          "g": {
-            "min": 2,
-            "max": 5
-          },
-          "m": {
-            "min": -3,
-            "max": 4,
-            "exclude": [
-              0,
-              1
-            ]
-          },
-          "n": {
-            "min": -3,
-            "max": 4,
-            "exclude": [
-              0,
-              1,
-              "m"
-            ]
-          },
-          "coef": {
-            "formula": "m**c * n**f"
-          },
-          "exp_x": {
-            "formula": "a*c + f"
-          },
-          "exp_y": {
-            "formula": "b*c + d*f"
-          },
-          "exp_z": {
-            "formula": "e*f"
-          }
-        },
-        "question": "Simplify: \\( ({m}x^{ {a} }y^{b})^{c}({n}xy^{d}z^{e})^{f} \\).",
-        "answer": "\\({coef}x^{exp_x}y^{exp_y}z^{exp_z}\\)"
-      },
+
       {
         "id": "ALG1-8.2-B1",
         "type": "template",
