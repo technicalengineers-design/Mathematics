@@ -10005,149 +10005,93 @@
   "question": "Simplify: \\( ({m}x^{ {a} }y^{b})^{c}({n}xy^{d}z^{e})^{f} \\).",
   "answer": "<div style=\"display:inline-block;border:1px solid #d0d7de;border-radius:6px;padding:12px;background:#fafbfc;text-align:left\"><div style=\"font-size:14px;font-weight:bold;color:#1d6fa5;margin-bottom:8px\">Answer: \\({coef}x^{ {exp_x} }y^{ {exp_y} }z^{ {exp_z} }\\)</div><div style=\"font-size:13px;line-height:1.6\"><b>Step 1 (Apply Power of a Product &amp; Power of a Power):</b><br>\\(({m})^{c}x^{ {a} \\cdot {c} }y^{ {b} \\cdot {c} } \\cdot ({n})^{f}x^{1 \\cdot {f} }y^{ {d} \\cdot {f} }z^{ {e} \\cdot {f} }\\)<br>\\(= ({m_pow}x^{ {ac} }y^{ {bc} })({n_pow}x^{f}y^{ {df} }z^{ {ef} })\\)<br><br><b>Step 2 (Group coefficients and like bases):</b><br>\\(({m_pow} \\cdot {n_pow})(x^{ {ac} } \\cdot x^{f})(y^{ {bc} } \\cdot y^{ {df} })z^{ {ef} }\\)<br><br><b>Step 3 (Multiply coefficients and add exponents):</b><br>\\({coef}x^{ {ac} + {f} }y^{ {bc} + {df} }z^{ {ef} } = {coef}x^{ {exp_x} }y^{ {exp_y} }z^{ {exp_z} }\\)</div></div>"
 },
+{
+  "id": "ALG 8.2",
+  "type": "template",
+  "objective": "Division Properties of Exponents",
+  "difficulty": "basic",
+  "variables": {
+    "a": {
+      "min": 2,
+      "max": 9
+    },
+    "b": {
+      "min": 2,
+      "max": 5
+    },
+    "c": {
+      "min": 2,
+      "max": 5
+    },
+    "m": {
+      "values": [
+        -6,
+        -4,
+        -2,
+        2,
+        4,
+        6
+      ]
+    },
+    "n": {
+      "values": [
+        -6,
+        -4,
+        -2,
+        2,
+        4,
+        6
+      ],
+      "exclude": [
+        "m"
+      ]
+    },
+    "num_exp": {
+      "formula": "a + b"
+    },
+    "expo": {
+      "formula": "a + b - c"
+    },
+    "g": {
+      "formula": "Math.abs(m) == Math.abs(n) ? Math.abs(m) : ((Math.abs(m) % 4 == 0 && Math.abs(n) % 4 == 0) ? 4 : 2)"
+    },
+    "sign": {
+      "formula": "(m * n < 0) ? '-' : ''"
+    },
+    "red_m": {
+      "formula": "Math.abs(m) / g"
+    },
+    "red_n": {
+      "formula": "Math.abs(n) / g"
+    },
+    "final_tex": {
+      "formula": "red_n == 1 ? (sign + (red_m == 1 ? '' : red_m) + 'x^{' + expo + '}') : (sign + '\\\\frac{' + (red_m == 1 ? '' : red_m) + 'x^{' + expo + '}}{' + red_n + '}')"
+    }
+  },
+  "question": "Simplify: \\( \\frac{ {m}x^{ {a} } \\cdot x^{b} }{ {n}x^{c} } \\).",
+  "answer": "<div style=\"display:inline-block;border:1px solid #d0d7de;border-radius:6px;padding:12px;background:#fafbfc;text-align:left\"><div style=\"font-size:14px;font-weight:bold;color:#1d6fa5;margin-bottom:8px\">Answer: \\({final_tex}\\)</div><div style=\"font-size:13px;line-height:1.6\"><b>Step 1 (Combine powers of \\(x\\) in the numerator):</b><br>\\(\\frac{ {m}x^{ {a} + {b} } }{ {n}x^{c} } = \\frac{ {m}x^{ {num_exp} } }{ {n}x^{c} }\\)<br><br><b>Step 2 (Apply the Quotient of Powers property):</b><br>\\(\\frac{ {m} }{ {n} } x^{ {num_exp} - {c} } = \\frac{ {m} }{ {n} } x^{ {expo} }\\)<br><br><b>Step 3 (Simplify the numerical fraction):</b><br>\\({final_tex}\\)</div></div>"
+},
+{
+  "id": "ALG 8.2 I",
+  "type": "template",
+  "objective": "Division Properties of Exponents",
+  "difficulty": "intermediate",
+  "variables": {
+    "data": {
+      "formula": "(function(){\n\nfunction gcd(x, y){\n  x = Math.abs(x); y = Math.abs(y);\n  while(y){ var t = y; y = x % y; x = t; }\n  return x;\n}\n\nfunction randChoice(arr){\n  return arr[Math.floor(Math.random() * arr.length)];\n}\n\nfunction randInt(min, max, excludeArr){\n  while(true){\n    var v = min + Math.floor(Math.random() * (max - min + 1));\n    if(excludeArr.indexOf(v) === -1) return v;\n  }\n}\n\nvar a = randInt(2, 9, []);\nvar b = randInt(2, 5, []);\nvar c = randInt(2, 3, []);\nvar d = randInt(2, 5, [a]);\nvar e = randInt(2, 5, [b]);\nvar f = randInt(2, 5, [c]);\nvar g = randInt(2, 4, []); // keep outer exponent 2..4 so powers stay clean\n\nvar pool = [-6, -4, -3, -2, 2, 3, 4, 6];\nvar m = randChoice(pool);\nvar n = randChoice(pool);\nwhile(n === m){\n  n = randChoice(pool);\n}\n\nvar dx = a - d;\nvar dy = b - e;\nvar dz = c - f;\n\nvar exp_x = dx * g;\nvar exp_y = dy * g;\nvar exp_z = dz * g;\n\n// Reduce m/n first, then raise to power g\nvar common = gcd(m, n);\nvar redM = m / common;\nvar redN = n / common;\nif(redN < 0){ redM = -redM; redN = -redN; }\n\nvar numPow = Math.pow(redM, g);\nvar denPow = Math.pow(redN, g);\nvar signStr = (numPow < 0) ? '-' : '';\nvar absNum = Math.abs(numPow);\n\nfunction fmtVarPow(v, p){\n  if(p === 0) return '';\n  if(p === 1) return v;\n  return v + '^{' + p + '}';\n}\n\n// Inline form (allowing negative exponents)\nvar inlineVars = fmtVarPow('x', exp_x) + fmtVarPow('y', exp_y) + fmtVarPow('z', exp_z);\nvar inlineAnsTex = (denPow === 1)\n  ? (signStr + (absNum === 1 ? '' : absNum) + inlineVars)\n  : (signStr + '\\\\frac{' + (absNum === 1 ? '' : absNum) + inlineVars + '}{' + denPow + '}');\n\n// Positive-exponent fraction form (moving negative exponents to denominator)\nvar posNumVars = (exp_x > 0 ? fmtVarPow('x', exp_x) : '')\n  + (exp_y > 0 ? fmtVarPow('y', exp_y) : '')\n  + (exp_z > 0 ? fmtVarPow('z', exp_z) : '');\nvar posDenVars = (exp_x < 0 ? fmtVarPow('x', -exp_x) : '')\n  + (exp_y < 0 ? fmtVarPow('y', -exp_y) : '')\n  + (exp_z < 0 ? fmtVarPow('z', -exp_z) : '');\n\nvar topStr = (absNum === 1 && posNumVars !== '') ? posNumVars : (absNum + posNumVars);\nvar botStr = (denPow === 1 && posDenVars !== '') ? posDenVars : (denPow + posDenVars);\nvar posAnsTex = (botStr === '1')\n  ? (signStr + topStr)\n  : (signStr + '\\\\frac{' + topStr + '}{' + botStr + '}');\n\nvar hasNegExp = (exp_x < 0 || exp_y < 0 || exp_z < 0);\n\n// Step 1: Simplify inside parentheses using Quotient of Powers\nvar insideFracTex = (redN === 1)\n  ? ((redM === -1 ? '-' : (redM === 1 ? '' : redM)) + fmtVarPow('x', dx) + fmtVarPow('y', dy) + fmtVarPow('z', dz))\n  : ((redM < 0 ? '-' : '') + '\\\\frac{' + (Math.abs(redM) === 1 ? '' : Math.abs(redM)) + fmtVarPow('x', dx) + fmtVarPow('y', dy) + fmtVarPow('z', dz) + '}{' + redN + '}');\n\nvar step1 = '<b>Step 1 (Simplify inside the parentheses using Quotient of Powers):</b><br>'\n  + '\\\\(\\\\left(\\\\frac{' + m + '}{' + n + '} x^{' + a + ' - ' + d + '} y^{' + b + ' - ' + e + '} z^{' + c + ' - ' + f + '}\\\\right)^{' + g + '} = \\\\left(' + insideFracTex + '\\\\right)^{' + g + '}\\\\)';\n\n// Step 2: Apply Power of a Quotient & Power of a Product\nvar step2 = '<b>Step 2 (Apply Power of a Quotient &amp; Power of a Product):</b><br>'\n  + '\\\\(\\\\left(\\\\frac{' + redM + '}{' + redN + '}\\\\right)^{' + g + '} x^{(' + dx + ') \\\\cdot ' + g + '} y^{(' + dy + ') \\\\cdot ' + g + '} z^{(' + dz + ') \\\\cdot ' + g + '} = ' + inlineAnsTex + '\\\\)';\n\n// Step 3: Rewrite with positive exponents if any exponent is negative\nvar step3 = hasNegExp\n  ? '<br><br><b>Step 3 (Rewrite using positive exponents):</b><br>\\\\(' + inlineAnsTex + ' = ' + posAnsTex + '\\\\)'\n  : '';\n\nvar qTex = '\\\\(\\\\bigg(\\\\frac{' + m + 'x^{' + a + '}y^{' + b + '}z^{' + c + '}}{' + n + 'x^{' + d + '}y^{' + e + '}z^{' + f + '}}\\\\bigg)^{' + g + '}\\\\)';\n\nvar aHtml = '<div style=\"display:inline-block;border:1px solid #d0d7de;border-radius:6px;padding:12px;background:#fafbfc;text-align:left\">'\n  + '<div style=\"font-size:14px;font-weight:bold;color:#1d6fa5;margin-bottom:8px\">Answer: \\\\(' + posAnsTex + '\\\\)</div>'\n  + '<div style=\"font-size:13px;line-height:1.65\">' + step1 + '<br><br>' + step2 + step3 + '</div>'\n  + '</div>';\n\nreturn {\n  question_html: 'Simplify: ' + qTex + '.',\n  answer_html: aHtml\n};\n})()"
+    },
+    "question_html": {
+      "formula": "data.question_html"
+    },
+    "answer_html": {
+      "formula": "data.answer_html"
+    }
+  },
+  "question": "{question_html}",
+  "answer": "{answer_html}"
+},
 
 
-
-      {
-        "id": "ALG1-8.2-B1",
-        "type": "template",
-        "objective": "Division Properties of Exponents",
-        "difficulty": "basic",
-        "variables": {
-          "a": {
-            "min": 2,
-            "max": 9
-          },
-          "b": {
-            "min": 2,
-            "max": 5
-          },
-          "c": {
-            "min": 2,
-            "max": 5
-          },
-          "m": {
-            "values": [
-              -6,
-              -4,
-              -2,
-              2,
-              4,
-              6
-            ]
-          },
-          "n": {
-            "values": [
-              -6,
-              -4,
-              -2,
-              2,
-              4,
-              6
-            ],
-            "exclude": [
-              "m"
-            ]
-          },
-          "expo": {
-            "formula": "a + b - c"
-          }
-        },
-        "question": "Simplify: \\( \\frac{{m}x^{a} \\cdot x^{b}}{{n}x^{c}} \\).",
-        "answer": "\\( {m} x^{expo} / {n}\\)"
-      },
-      {
-        "id": "ALG1-8.2-I1",
-        "type": "template",
-        "objective": "Division Properties of Exponents",
-        "difficulty": "intermediate",
-        "variables": {
-          "a": {
-            "min": 2,
-            "max": 9
-          },
-          "b": {
-            "min": 2,
-            "max": 5
-          },
-          "c": {
-            "min": 2,
-            "max": 3
-          },
-          "d": {
-            "min": 2,
-            "max": 5,
-            "exclude": [
-              "a"
-            ]
-          },
-          "e": {
-            "min": 2,
-            "max": 5,
-            "exclude": [
-              "b"
-            ]
-          },
-          "f": {
-            "min": 2,
-            "max": 5,
-            "exclude": [
-              "c"
-            ]
-          },
-          "g": {
-            "min": 2,
-            "max": 5
-          },
-          "m": {
-            "values": [
-              -6,
-              -4,
-              -3,
-              -2,
-              2,
-              3,
-              4,
-              6
-            ]
-          },
-          "n": {
-            "values": [
-              -6,
-              -4,
-              -3,
-              -2,
-              2,
-              3,
-              4,
-              6
-            ],
-            "exclude": [
-              "m"
-            ]
-          },
-          "coef_num": {
-            "formula": "m**g"
-          },
-          "coef_den": {
-            "formula": "n**g"
-          },
-          "coef_all": {
-            "formula": "coef_num/coef_den"
-          },
-          "exp_x": {
-            "formula": "(a - d)*g"
-          },
-          "exp_y": {
-            "formula": "(b - e)*g"
-          },
-          "exp_z": {
-            "formula": "(c - f)*g"
-          }
-        },
-        "question": "Simplify: \\(\\bigg(\\frac{{m}x^{a}y^{b}z^{c}}{{n}x^{d}y^{e}z^{f}} \\bigg)^{g} \\).",
-        "answer": "\\({coef_all}x^{exp_x} y^{exp_y} z^{exp_z}\\)"
-      },
       {
         "id": "ALG1-8.3-B1",
         "type": "template",
