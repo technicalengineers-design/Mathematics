@@ -10242,207 +10242,198 @@
   "question": "{question_html}",
   "answer": "{answer_html}"
 },
-
-
-
-      {
-        "id": "ALG1-8.6-B1",
-        "type": "template",
-        "objective": "Operations with Radical Expressions",
-        "difficulty": "basic",
-        "variables": {
-          "a": {
-            "min": 2,
-            "max": 10
-          },
-          "b": {
-            "values": [
-              2,
-              3,
-              5,
-              7,
-              11,
-              13
-            ]
-          },
-          "c": {
-            "min": 2,
-            "max": 10
-          },
-          "d": {
-            "values": [
-              2,
-              3,
-              5,
-              7,
-              11,
-              13
-            ],
-            "exclude": [
-              "b"
-            ]
-          },
-          "e": {
-            "min": 2,
-            "max": 10,
-            "exclude": [
-              "a"
-            ]
-          },
-          "f": {
-            "min": 2,
-            "max": 10,
-            "exclude": [
-              "c"
-            ]
-          },
-          "coef_b": {
-            "formula": "a + e"
-          },
-          "coef_d": {
-            "formula": "f - c"
-          }
-        },
-        "question": "Simplify: \\( {a}\\sqrt{{b}}-{c}\\sqrt{{d}}+{e}\\sqrt{{b}}+{f}\\sqrt{{d}}\\)",
-        "answer": "\\( {coef_b}\\sqrt{{b}} + {coef_d}\\sqrt{{d}} \\)"
-      },
-      {
-        "id": "ALG1-8.6-I1",
-        "type": "template",
-        "objective": "Operations with Radical Expressions",
-        "difficulty": "intermediate",
-        "variables": {
-          "a": {
-            "min": 2,
-            "max": 5
-          },
-          "b": {
-            "values": [
-              2,
-              3,
-              5,
-              7,
-              11
-            ]
-          },
-          "c": {
-            "min": 2,
-            "max": 5
-          },
-          "d": {
-            "values": [
-              2,
-              3,
-              5,
-              7,
-              11
-            ],
-            "exclude": [
-              "b"
-            ]
-          },
-          "e": {
-            "min": 2,
-            "max": 5,
-            "exclude": [
-              "a"
-            ]
-          },
-          "f": {
-            "values": [
-              2,
-              3,
-              5,
-              7,
-              11
-            ],
-            "exclude": [
-              "b",
-              "d"
-            ]
-          },
-          "num1": {
-            "formula": "b*d"
-          },
-          "num2": {
-            "formula": "b*f"
-          },
-          "coef_d": {
-            "formula": "a*c*b"
-          },
-          "coef_f": {
-            "formula": "a*e*b"
-          }
-        },
-        "question": "Simplify: \\( {a}\\sqrt{{b}}\\big({c}\\sqrt{{num1}} - {e}\\sqrt{{num2}}\\big) \\)",
-        "answer": "\\( {coef_d}\\sqrt{{d}} - {coef_f}\\sqrt{{f}} \\)"
-      },
-      {
-        "id": "ALG1-8.6-A1",
-        "type": "template",
-        "objective": "Operations with Radical Expressions",
-        "difficulty": "advanced",
-        "variables": {
-          "a": {
-            "min": -10,
-            "max": 10,
-            "exclude": [
-              0,
-              1,
-              -1
-            ]
-          },
-          "b": {
-            "min": 2,
-            "max": 10
-          },
-          "c": {
-            "min": 2,
-            "max": 10
-          },
-          "d": {
-            "values": [
-              2,
-              3,
-              5,
-              7
-            ]
-          },
-          "x": {
-            "min": 2,
-            "max": 7
-          },
-          "y": {
-            "min": 2,
-            "max": 7,
-            "exclude": [
-              "x"
-            ]
-          },
-          "z": {
-            "min": 2,
-            "max": 7,
-            "exclude": [
-              "x",
-              "y"
-            ]
-          },
-          "num1": {
-            "formula": "x*x*d"
-          },
-          "num2": {
-            "formula": "y*y*d"
-          },
-          "num3": {
-            "formula": "z*z*d"
-          },
-          "coef": {
-            "formula": "a*x - b*y + c*z"
-          }
-        },
-        "question": "Simplify: \\( {a}\\sqrt{{num1}} - {b}\\sqrt{{num2}} + {c}\\sqrt{{num3}}\\)",
-        "answer": "\\({coef}\\sqrt{{d}}\\)"
-      }
+{
+  "id": "ALG 8.6",
+  "type": "template",
+  "objective": "Operations with Radical Expressions",
+  "difficulty": "basic",
+  "variables": {
+    "data": {
+      "formula": "(function(){\n\nfunction randChoice(arr){\n  return arr[Math.floor(Math.random() * arr.length)];\n}\n\nfunction randInt(min, max, excludeArr){\n  while(true){\n    var v = min + Math.floor(Math.random() * (max - min + 1));\n    if(excludeArr.indexOf(v) === -1) return v;\n  }\n}\n\nvar primes = [2, 3, 5, 7, 11, 13];\n\nvar a = randInt(2, 10, []);\nvar b = randChoice(primes);\nvar c = randInt(2, 10, []);\nvar d = randChoice(primes);\nwhile(d === b){ d = randChoice(primes); }\nvar e = randInt(2, 10, [a]);\nvar f = randInt(2, 10, [c]);\n\nvar coef_b = a + e;\nvar coef_d = f - c;\n\nfunction fmtSecondRadTerm(coef, rad){\n  if(coef === 1) return ' + \\\\sqrt{' + rad + '}';\n  if(coef === -1) return ' - \\\\sqrt{' + rad + '}';\n  if(coef > 0) return ' + ' + coef + '\\\\sqrt{' + rad + '}';\n  return ' - ' + Math.abs(coef) + '\\\\sqrt{' + rad + '}';\n}\n\nvar qTex = '\\\\(' + a + '\\\\sqrt{' + b + '} - ' + c + '\\\\sqrt{' + d + '} + ' + e + '\\\\sqrt{' + b + '} + ' + f + '\\\\sqrt{' + d + '}\\\\)';\nvar finalAnsTex = coef_b + '\\\\sqrt{' + b + '}' + fmtSecondRadTerm(coef_d, d);\n\nvar step1 = '<b>Step 1 (Group like radicals together):</b><br>'\n  + '\\\\((' + a + '\\\\sqrt{' + b + '} + ' + e + '\\\\sqrt{' + b + '}) + (-' + c + '\\\\sqrt{' + d + '} + ' + f + '\\\\sqrt{' + d + '})\\\\)';\n\nvar step2 = '<b>Step 2 (Factor out each radical and combine coefficients):</b><br>'\n  + '\\\\((' + a + ' + ' + e + ')\\\\sqrt{' + b + '} + (-' + c + ' + ' + f + ')\\\\sqrt{' + d + '}\\\\)<br>'\n  + '\\\\(= ' + finalAnsTex + '\\\\)';\n\nvar aHtml = '<div style=\"display:inline-block;border:1px solid #d0d7de;border-radius:6px;padding:12px;background:#fafbfc;text-align:left\">'\n  + '<div style=\"font-size:14px;font-weight:bold;color:#1d6fa5;margin-bottom:8px\">Answer: \\\\(' + finalAnsTex + '\\\\)</div>'\n  + '<div style=\"font-size:13px;line-height:1.65\">' + step1 + '<br><br>' + step2 + '</div>'\n  + '</div>';\n\nreturn {\n  question_html: 'Simplify: ' + qTex + '.',\n  answer_html: aHtml\n};\n})()"
+    },
+    "question_html": {
+      "formula": "data.question_html"
+    },
+    "answer_html": {
+      "formula": "data.answer_html"
+    }
+  },
+  "question": "{question_html}",
+  "answer": "{answer_html}"
+},
+{
+  "id": "ALG 8.6 I",
+  "type": "template",
+  "objective": "Operations with Radical Expressions",
+  "difficulty": "intermediate",
+  "variables": {
+    "a": {
+      "min": 2,
+      "max": 5
+    },
+    "b": {
+      "values": [
+        2,
+        3,
+        5,
+        7,
+        11
+      ]
+    },
+    "c": {
+      "min": 2,
+      "max": 5
+    },
+    "d": {
+      "values": [
+        2,
+        3,
+        5,
+        7,
+        11
+      ],
+      "exclude": [
+        "b"
+      ]
+    },
+    "e": {
+      "min": 2,
+      "max": 5,
+      "exclude": [
+        "a"
+      ]
+    },
+    "f": {
+      "values": [
+        2,
+        3,
+        5,
+        7,
+        11
+      ],
+      "exclude": [
+        "b",
+        "d"
+      ]
+    },
+    "num1": {
+      "formula": "b * d"
+    },
+    "num2": {
+      "formula": "b * f"
+    },
+    "ac": {
+      "formula": "a * c"
+    },
+    "ae": {
+      "formula": "a * e"
+    },
+    "b_sq": {
+      "formula": "b * b"
+    },
+    "prod1": {
+      "formula": "b * num1"
+    },
+    "prod2": {
+      "formula": "b * num2"
+    },
+    "coef_d": {
+      "formula": "a * c * b"
+    },
+    "coef_f": {
+      "formula": "a * e * b"
+    }
+  },
+  "question": "Simplify: \\( {a}\\sqrt{{b}}\\big({c}\\sqrt{{num1}} - {e}\\sqrt{{num2}}\\big) \\).",
+  "answer": "<div style=\"display:inline-block;border:1px solid #d0d7de;border-radius:6px;padding:12px;background:#fafbfc;text-align:left\"><div style=\"font-size:14px;font-weight:bold;color:#1d6fa5;margin-bottom:8px\">Answer: \\({coef_d}\\sqrt{{d}} - {coef_f}\\sqrt{{f}}\\)</div><div style=\"font-size:13px;line-height:1.65\"><b>Step 1 (Distribute \\({a}\\sqrt{{b}}\\) across both terms):</b><br>\\(({a} \\cdot {c})\\sqrt{{b} \\cdot {num1}} - ({a} \\cdot {e})\\sqrt{{b} \\cdot {num2}} = {ac}\\sqrt{{prod1}} - {ae}\\sqrt{{prod2}}\\)<br><br><b>Step 2 (Factor out the perfect square \\({b_sq} = {b}^2\\) from each radical):</b><br>\\(= {ac}\\sqrt{{b_sq} \\cdot {d}} - {ae}\\sqrt{{b_sq} \\cdot {f}}\\)<br>\\(= {ac}({b})\\sqrt{{d}} - {ae}({b})\\sqrt{{f}}\\)<br><br><b>Step 3 (Multiply the outer coefficients):</b><br>\\(= {coef_d}\\sqrt{{d}} - {coef_f}\\sqrt{{f}}\\)</div></div>"
+},
+{
+  "id": "ALG 8.6 A",
+  "type": "template",
+  "objective": "Operations with Radical Expressions",
+  "difficulty": "advanced",
+  "variables": {
+    "a": {
+      "min": -10,
+      "max": 10,
+      "exclude": [
+        0,
+        1,
+        -1
+      ]
+    },
+    "b": {
+      "min": 2,
+      "max": 10
+    },
+    "c": {
+      "min": 2,
+      "max": 10
+    },
+    "d": {
+      "values": [
+        2,
+        3,
+        5,
+        7
+      ]
+    },
+    "x": {
+      "min": 2,
+      "max": 7
+    },
+    "y": {
+      "min": 2,
+      "max": 7,
+      "exclude": [
+        "x"
+      ]
+    },
+    "z": {
+      "min": 2,
+      "max": 7,
+      "exclude": [
+        "x",
+        "y"
+      ]
+    },
+    "x_sq": {
+      "formula": "x * x"
+    },
+    "y_sq": {
+      "formula": "y * y"
+    },
+    "z_sq": {
+      "formula": "z * z"
+    },
+    "num1": {
+      "formula": "x * x * d"
+    },
+    "num2": {
+      "formula": "y * y * d"
+    },
+    "num3": {
+      "formula": "z * z * d"
+    },
+    "ax": {
+      "formula": "a * x"
+    },
+    "by": {
+      "formula": "b * y"
+    },
+    "cz": {
+      "formula": "c * z"
+    },
+    "coef": {
+      "formula": "a * x - b * y + c * z"
+    },
+    "final_tex": {
+      "formula": "coef == 0 ? '0' : (coef == 1 ? '\\\\sqrt{' + d + '}' : (coef == -1 ? '-\\\\sqrt{' + d + '}' : coef + '\\\\sqrt{' + d + '}'))"
+    }
+  },
+  "question": "Simplify: \\( {a}\\sqrt{{num1}} - {b}\\sqrt{{num2}} + {c}\\sqrt{{num3}} \\).",
+  "answer": "<div style=\"display:inline-block;border:1px solid #d0d7de;border-radius:6px;padding:12px;background:#fafbfc;text-align:left\"><div style=\"font-size:14px;font-weight:bold;color:#1d6fa5;margin-bottom:8px\">Answer: \\({final_tex}\\)</div><div style=\"font-size:13px;line-height:1.65\"><b>Step 1 (Factor out the largest perfect square from each radical):</b><br>\\({a}\\sqrt{{x_sq} \\cdot {d}} - {b}\\sqrt{{y_sq} \\cdot {d}} + {c}\\sqrt{{z_sq} \\cdot {d}}\\)<br><br><b>Step 2 (Extract square roots and multiply outer coefficients):</b><br>\\(= {a}({x})\\sqrt{{d}} - {b}({y})\\sqrt{{d}} + {c}({z})\\sqrt{{d}}\\)<br>\\(= {ax}\\sqrt{{d}} - {by}\\sqrt{{d}} + {cz}\\sqrt{{d}}\\)<br><br><b>Step 3 (Combine like radicals):</b><br>\\(= ({ax} - {by} + {cz})\\sqrt{{d}} = {final_tex}\\)</div></div>"
+}
     ],
     "9 Exponentials": [
       {
