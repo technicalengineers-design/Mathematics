@@ -10128,166 +10128,65 @@
   "question": "{question_html}",
   "answer": "{answer_html}"
 },
+{
+  "id": "ALG 8.4a",
+  "type": "template",
+  "objective": "Rational Exponents",
+  "difficulty": "basic",
+  "variables": {
+    "data": {
+      "formula": "(function(){\n\nfunction gcd(x, y){\n  x = Math.abs(x); y = Math.abs(y);\n  while(y){ var t = y; y = x % y; x = t; }\n  return x;\n}\n\nfunction randInt(min, max, excludeArr){\n  while(true){\n    var v = min + Math.floor(Math.random() * (max - min + 1));\n    if(excludeArr.indexOf(v) === -1) return v;\n  }\n}\n\n// Pick coprime bases a and c (with at least one > 1) so base1/base2 is already in lowest terms\nvar a = randInt(1, 6, []);\nvar c = randInt(1, 6, [a]);\nwhile(gcd(a, c) !== 1){\n  c = randInt(1, 6, [a]);\n}\n\n// Pick coprime denominator b (root index) and numerator d (power)\nvar b = randInt(2, 4, []);\nvar d = randInt(2, 4, [b]);\nwhile(gcd(b, d) !== 1){\n  d = randInt(2, 4, [b]);\n}\n\nvar base1 = Math.pow(a, b);\nvar base2 = Math.pow(c, b);\nvar num_result = Math.pow(a, d);\nvar den_result = Math.pow(c, d);\n\nvar finalAnsTex = (den_result === 1)\n  ? String(num_result)\n  : '\\\\frac{' + num_result + '}{' + den_result + '}';\n\nvar baseFracTex = (base2 === 1)\n  ? String(base1)\n  : '\\\\frac{' + base1 + '}{' + base2 + '}';\n\nvar rootBaseTex = (c === 1)\n  ? String(a)\n  : '\\\\frac{' + a + '}{' + c + '}';\n\nvar rootSym = (b === 2) ? '\\\\sqrt{' + baseFracTex + '}' : '\\\\sqrt[' + b + ']{' + baseFracTex + '}';\n\nvar qTex = '\\\\(\\\\Big(\\\\frac{' + base1 + '}{' + base2 + '}\\\\Big)^{\\\\frac{' + d + '}{' + b + '}}\\\\)';\n\nvar step1 = '<b>Step 1 (Rewrite using radical form \\\\(u^{\\\\frac{d}{b}} = (\\\\sqrt[b]{u})^{d}\\\\)):</b><br>'\n  + '\\\\(\\\\Big(\\\\frac{' + base1 + '}{' + base2 + '}\\\\Big)^{\\\\frac{' + d + '}{' + b + '}} = \\\\left(' + rootSym + '\\\\right)^{' + d + '}\\\\)';\n\nvar step2 = '<b>Step 2 (Take the ' + (b === 2 ? 'square' : (b === 3 ? 'cube' : '4th')) + ' root of the numerator and denominator):</b><br>'\n  + 'Since \\\\(' + a + '^{' + b + '} = ' + base1 + '\\\\) and \\\\(' + c + '^{' + b + '} = ' + base2 + '\\\\), we have \\\\(' + rootSym + ' = ' + rootBaseTex + '\\\\).';\n\nvar step3 = '<b>Step 3 (Raise the result to the power of \\\\(' + d + '\\\\)):</b><br>'\n  + '\\\\(\\\\left(' + rootBaseTex + '\\\\right)^{' + d + '} = \\\\frac{' + a + '^{' + d + '}}{' + c + '^{' + d + '}} = ' + finalAnsTex + '\\\\)';\n\nvar aHtml = '<div style=\"display:inline-block;border:1px solid #d0d7de;border-radius:6px;padding:12px;background:#fafbfc;text-align:left\">'\n  + '<div style=\"font-size:14px;font-weight:bold;color:#1d6fa5;margin-bottom:8px\">Answer: \\\\(' + finalAnsTex + '\\\\)</div>'\n  + '<div style=\"font-size:13px;line-height:1.65\">' + step1 + '<br><br>' + step2 + '<br><br>' + step3 + '</div>'\n  + '</div>';\n\nreturn {\n  question_html: 'Simplify: ' + qTex + '.',\n  answer_html: aHtml\n};\n})()"
+    },
+    "question_html": {
+      "formula": "data.question_html"
+    },
+    "answer_html": {
+      "formula": "data.answer_html"
+    }
+  },
+  "question": "{question_html}",
+  "answer": "{answer_html}"
+},
+{
+  "id": "ALG 8.4b",
+  "type": "template",
+  "objective": "Rational Exponents",
+  "difficulty": "basic",
+  "variables": {
+    "data": {
+      "formula": "(function(){\n\nfunction randInt(min, max, excludeArr){\n  while(true){\n    var v = min + Math.floor(Math.random() * (max - min + 1));\n    if(excludeArr.indexOf(v) === -1) return v;\n  }\n}\n\nvar a = randInt(3, 6, []);\nvar facta = randInt(2, 4, []);\nvar b = a * facta;\n\nvar c = randInt(3, 6, [a]);\nvar factc = randInt(2, 4, []);\nvar d = c * factc;\n\nvar baseRedTex = '\\\\frac{1}{' + facta + '}';\nvar expRedTex = '\\\\frac{1}{' + factc + '}';\n\nvar ratFormTex = '\\\\left(' + baseRedTex + '\\\\right)^{' + expRedTex + '}';\nvar radFormTex = (factc === 2)\n  ? '\\\\sqrt{' + baseRedTex + '}'\n  : '\\\\sqrt[' + factc + ']{' + baseRedTex + '}';\n\nvar qTex = '\\\\(\\\\Big(\\\\frac{' + a + '}{' + b + '}\\\\Big)^{\\\\frac{' + c + '}{' + d + '}}\\\\)';\n\nvar step1 = '<b>Step 1 (Reduce the base fraction \\\\(\\\\frac{' + a + '}{' + b + '}\\\\)):</b><br>'\n  + 'Divide numerator and denominator by \\\\(' + a + '\\\\): &nbsp;\\\\(\\\\frac{' + a + '}{' + b + '} = ' + baseRedTex + '\\\\)';\n\nvar step2 = '<b>Step 2 (Reduce the rational exponent \\\\(\\\\frac{' + c + '}{' + d + '}\\\\)):</b><br>'\n  + 'Divide numerator and denominator by \\\\(' + c + '\\\\): &nbsp;\\\\(\\\\frac{' + c + '}{' + d + '} = ' + expRedTex + '\\\\)';\n\nvar step3 = '<b>Step 3 (Write in simplified rational-exponent and radical form):</b><br>'\n  + '\\\\(\\\\Big(\\\\frac{' + a + '}{' + b + '}\\\\Big)^{\\\\frac{' + c + '}{' + d + '}} = ' + ratFormTex + ' = ' + radFormTex + '\\\\)';\n\nvar aHtml = '<div style=\"display:inline-block;border:1px solid #d0d7de;border-radius:6px;padding:12px;background:#fafbfc;text-align:left\">'\n  + '<div style=\"font-size:14px;font-weight:bold;color:#1d6fa5;margin-bottom:8px\">Answer: \\\\(' + ratFormTex + '\\\\) &nbsp;or&nbsp; \\\\(' + radFormTex + '\\\\)</div>'\n  + '<div style=\"font-size:13px;line-height:1.65\">' + step1 + '<br><br>' + step2 + '<br><br>' + step3 + '</div>'\n  + '</div>';\n\nreturn {\n  question_html: 'Simplify: ' + qTex + '.',\n  answer_html: aHtml\n};\n})()"
+    },
+    "question_html": {
+      "formula": "data.question_html"
+    },
+    "answer_html": {
+      "formula": "data.answer_html"
+    }
+  },
+  "question": "{question_html}",
+  "answer": "{answer_html}"
+},
+{
+  "id": "ALG 8.4 I",
+  "type": "template",
+  "objective": "Rational Exponents",
+  "difficulty": "intermediate",
+  "variables": {
+    "data": {
+      "formula": "(function(){\n\nfunction gcd(x, y){\n  x = Math.abs(x); y = Math.abs(y);\n  while(y){ var t = y; y = x % y; x = t; }\n  return x;\n}\n\nfunction randInt(min, max, excludeArr){\n  while(true){\n    var v = min + Math.floor(Math.random() * (max - min + 1));\n    if(excludeArr.indexOf(v) === -1) return v;\n  }\n}\n\n// Pick coprime fraction a/b\nvar a = randInt(2, 9, []);\nvar b = randInt(2, 9, [a]);\nwhile(gcd(a, b) !== 1){\n  b = randInt(2, 9, [a]);\n}\n\n// Pick coprime fraction c/d (with c != a)\nvar c = randInt(2, 9, [a]);\nvar d = randInt(2, 9, [c]);\nwhile(gcd(c, d) !== 1){\n  d = randInt(2, 9, [c]);\n}\n\nvar e = randInt(2, 4, []);\nvar f = randInt(2, 4, []);\n\n// Step 1: Add exponents inside parentheses: a/b + c/d = sumNum / sumDen\nvar lcd = (b * d) / gcd(b, d);\nvar mult1 = lcd / b;\nvar mult2 = lcd / d;\nvar rawSumNum = a * mult1 + c * mult2;\nvar gSum = gcd(rawSumNum, lcd);\nvar sumNum = rawSumNum / gSum;\nvar sumDen = lcd / gSum;\n\n// Step 2: Multiply by outer exponent e and raise f^e\nvar coef = Math.pow(f, e);\nvar rawFinalNum = sumNum * e;\nvar gFinal = gcd(rawFinalNum, sumDen);\nvar finalNum = rawFinalNum / gFinal;\nvar finalDen = sumDen / gFinal;\n\nfunction fmtFrac(n, den){\n  if(den === 1) return String(n);\n  return '\\\\frac{' + n + '}{' + den + '}';\n}\n\nvar insideSumTex = (sumDen === 1)\n  ? (sumNum === 1 ? 'x' : 'x^{' + sumNum + '}')\n  : 'x^{\\\\frac{' + sumNum + '}{' + sumDen + '}}';\n\nvar ratAnsTex = (finalDen === 1)\n  ? (coef + (finalNum === 1 ? 'x' : 'x^{' + finalNum + '}'))\n  : (coef + 'x^{\\\\frac{' + finalNum + '}{' + finalDen + '}}');\n\nvar xPowTex = (finalNum === 1) ? 'x' : 'x^{' + finalNum + '}';\nvar radAnsTex = (finalDen === 1)\n  ? (coef + xPowTex)\n  : (finalDen === 2 ? (coef + '\\\\sqrt{' + xPowTex + '}') : (coef + '\\\\sqrt[' + finalDen + ']{' + xPowTex + '}'));\n\nvar qTex = '\\\\(\\\\big(' + f + 'x^{\\\\tfrac{' + a + '}{' + b + '}} \\\\cdot x^{\\\\tfrac{' + c + '}{' + d + '}}\\\\big)^{' + e + '}\\\\)';\n\nvar addDetail = (b === d)\n  ? '\\\\(\\\\frac{' + a + '}{' + b + '} + \\\\frac{' + c + '}{' + d + '} = ' + fmtFrac(rawSumNum, lcd) + (gSum > 1 ? ' = ' + fmtFrac(sumNum, sumDen) : '') + '\\\\)'\n  : '\\\\(\\\\frac{' + a + '}{' + b + '} + \\\\frac{' + c + '}{' + d + '} = \\\\frac{' + (a * mult1) + '}{' + lcd + '} + \\\\frac{' + (c * mult2) + '}{' + lcd + '} = ' + fmtFrac(rawSumNum, lcd) + (gSum > 1 ? ' = ' + fmtFrac(sumNum, sumDen) : '') + '\\\\)';\n\nvar step1 = '<b>Step 1 (Add the exponents inside the parentheses using Product of Powers):</b><br>'\n  + addDetail + '<br>'\n  + 'Inside becomes: &nbsp;\\\\((' + f + insideSumTex + ')^{' + e + '}\\\\)';\n\nvar multDetail = (sumDen === 1)\n  ? '\\\\(' + sumNum + ' \\\\cdot ' + e + ' = ' + finalNum + '\\\\)'\n  : '\\\\(' + fmtFrac(sumNum, sumDen) + ' \\\\cdot ' + e + ' = ' + fmtFrac(rawFinalNum, sumDen) + (gFinal > 1 ? ' = ' + fmtFrac(finalNum, finalDen) : '') + '\\\\)';\n\nvar step2 = '<b>Step 2 (Apply Power of a Product &amp; Power of a Power):</b><br>'\n  + 'Raise coefficient to \\\\(' + e + '\\\\): &nbsp;\\\\(' + f + '^{' + e + '} = ' + coef + '\\\\)<br>'\n  + 'Multiply exponent by \\\\(' + e + '\\\\): &nbsp;' + multDetail + '<br>'\n  + 'Rational exponent form: &nbsp;\\\\(' + ratAnsTex + '\\\\)';\n\nvar step3 = (finalDen === 1)\n  ? '<br><br><b>Step 3 (Final simplified form):</b><br>Since the exponent is a whole number, no radical is needed: &nbsp;\\\\(' + radAnsTex + '\\\\)'\n  : '<br><br><b>Step 3 (Convert to radical form using \\\\(x^{\\\\frac{m}{n}} = \\\\sqrt[n]{x^m}\\\\)):</b><br>\\\\(' + ratAnsTex + ' = ' + radAnsTex + '\\\\)';\n\nvar aHtml = '<div style=\"display:inline-block;border:1px solid #d0d7de;border-radius:6px;padding:12px;background:#fafbfc;text-align:left\">'\n  + '<div style=\"font-size:14px;font-weight:bold;color:#1d6fa5;margin-bottom:8px\">Answer: \\\\(' + radAnsTex + '\\\\)</div>'\n  + '<div style=\"font-size:13px;line-height:1.65\">' + step1 + '<br><br>' + step2 + step3 + '</div>'\n  + '</div>';\n\nreturn {\n  question_html: 'Simplify by writing your answer in radical form: ' + qTex + '.',\n  answer_html: aHtml\n};\n})()"
+    },
+    "question_html": {
+      "formula": "data.question_html"
+    },
+    "answer_html": {
+      "formula": "data.answer_html"
+    }
+  },
+  "question": "{question_html}",
+  "answer": "{answer_html}"
+},
 
 
-      {
-        "id": "ALG1-8.4-B1",
-        "type": "template",
-        "objective": "Rational Exponents",
-        "difficulty": "basic",
-        "variables": {
-          "a": {
-            "min": 1,
-            "max": 6
-          },
-          "b": {
-            "min": 2,
-            "max": 4,
-            "exclude": [
-              0,
-              1,
-              -1
-            ]
-          },
-          "c": {
-            "min": 1,
-            "max": 6,
-            "exclude": [
-              "a"
-            ]
-          },
-          "d": {
-            "min": 2,
-            "max": 4,
-            "exclude": [
-              "b"
-            ]
-          },
-          "base1": {
-            "formula": "a^b"
-          },
-          "base2": {
-            "formula": "c^b"
-          },
-          "num_result": {
-            "formula": "a^d"
-          },
-          "den_result": {
-            "formula": "c^d"
-          },
-          "result": {
-            "formula": "num_result/den_result",
-            "format": "simplified"
-          }
-        },
-        "question": "Simplify: \\( \\Big(\\frac{{base1}}{{base2}}\\Big)^{\\frac{d}{b}}\\).",
-        "answer": "\\( \\{result} \\) or \\( \\sqrt[{b}]{\\{result}}\\)"
-      },
-      {
-        "id": "ALG1-8.4-B1v2",
-        "type": "template",
-        "objective": "Rational Exponents",
-        "difficulty": "basic",
-        "variables": {
-          "a": {
-            "min": 3,
-            "max": 6
-          },
-          "facta": {
-            "min": 2,
-            "max": 4
-          },
-          "b": {
-            "formula": "a*facta"
-          },
-          "c": {
-            "min": 3,
-            "max": 6,
-            "exclude": [
-              "a"
-            ]
-          },
-          "factc": {
-            "min": 2,
-            "max": 4
-          },
-          "d": {
-            "formula": "c*factc"
-          },
-          "equations": {
-            "a/b": "b/a"
-          },
-          "base_result": {
-            "formula": "a/b",
-            "format": "simplified"
-          },
-          "exp_result": {
-            "formula": "c/d",
-            "format": "simplified"
-          },
-          "result": {
-            "formula": "(base_result)^(exp_result)",
-            "format": "simplified"
-          }
-        },
-        "question": "Simplify: \\( \\Big(\\frac{{a}}{{b}}\\Big)^\\frac{{c}}{{d}}\\).",
-        "answer": "\\(\\{base_result\\}^\\{exp_result\\}  or \\( \\sqrt[\\{d\\}]{\\{base_result\\}^\\c}\\}\\)"
-      },
-      {
-        "id": "ALG1-8.4-I1",
-        "type": "template",
-        "objective": "Rational Exponents",
-        "difficulty": "intermediate",
-        "variables": {
-          "a": {
-            "min": 2,
-            "max": 9
-          },
-          "b": {
-            "min": 2,
-            "max": 9,
-            "exclude": [
-              "a"
-            ]
-          },
-          "c": {
-            "min": 2,
-            "max": 9,
-            "exclude": [
-              "a"
-            ]
-          },
-          "d": {
-            "min": 2,
-            "max": 9,
-            "exclude": [
-              "c"
-            ]
-          },
-          "e": {
-            "min": 2,
-            "max": 4
-          },
-          "f": {
-            "min": 2,
-            "max": 4
-          },
-          "coef": {
-            "formula": "f**e"
-          },
-          "exp_rational": {
-            "formula": "(a/b + c/d)*e"
-          },
-          "radical_index": {
-            "formula": "b*d"
-          },
-          "exp_integer": {
-            "formula": "(a*d + b*c)*e"
-          }
-        },
-        "question": "Simplify by writing your answer in radical form: \\( \\big({f}x^{\\tfrac{{a}}{{b}}} \\cdot x^{\\tfrac{{c}}{{d}}}\\big)^{ {e} } \\).",
-        "answer": "\\( {coef} x^{exp_rational} \\) or \\( \\sqrt[radical_index]{ x^{exp_integer} } \\)"
-      },
       {
         "id": "ALG1-8.5-B1",
         "type": "template",
