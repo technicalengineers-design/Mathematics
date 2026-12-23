@@ -10613,126 +10613,29 @@
   "question": "Use the parent exponential graph provided on each coordinate grid to sketch the transformed function:<br>{question_html}",
   "answer": "{answer_html}"
 },
+{
+  "id": "ALG 9.2 Ib",
+  "type": "template",
+  "objective": "Graphing Reflections, Dilations, and Translations of Exponential Functions",
+  "difficulty": "intermediate",
+  "variables": {
+    "data": {
+      "formula": "(function(){function gcd(x,y){x=Math.abs(x);y=Math.abs(y);while(y){var t=y;y=x%y;x=t;}return x;}function rc(a){return a[Math.floor(Math.random()*a.length)];}function fTex(n,d){if(d<0){n=-n;d=-d;}var g=gcd(n,d);n/=g;d/=g;if(d===1)return String(n);return(n<0?'-':'')+'\\\\frac{'+Math.abs(n)+'}{'+d+'}';}function fPln(n,d){if(d<0){n=-n;d=-d;}var g=gcd(n,d);n/=g;d/=g;return d===1?String(n):(n+'/'+d);}function grid(m,inf,u){var s=260,p=12,tot=284,sx=s/12,sy=s/20,cx=p+6*sx,cy=p+10*sy;function tx(x){return(cx+x*sx).toFixed(1);}function ty(y){return(cy-y*sy).toFixed(1);}var o='<svg width=\"'+tot+'\" height=\"'+tot+'\" viewBox=\"0 0 '+tot+' '+tot+'\" style=\"display:block;margin:0;padding:0;background:#fff\"><defs><clipPath id=\"c_'+u+'\"><rect x=\"'+p+'\" y=\"'+p+'\" width=\"'+s+'\" height=\"'+s+'\"/></clipPath></defs>';for(var i=-6;i<=6;i++){var gx=tx(i),ax=i===0;o+='<line x1=\"'+gx+'\" y1=\"'+p+'\" x2=\"'+gx+'\" y2=\"'+(p+s)+'\" stroke=\"'+(ax?'#202b36':'#d8e0e8')+'\" stroke-width=\"'+(ax?'1.8':'0.9')+'\"/>';}for(var j=-10;j<=10;j++){var gy=ty(j),ay=j===0;o+='<line x1=\"'+p+'\" y1=\"'+gy+'\" x2=\"'+(p+s)+'\" y2=\"'+gy+'\" stroke=\"'+(ay?'#202b36':'#d8e0e8')+'\" stroke-width=\"'+(ay?'1.8':'0.9')+'\"/>';}o+='<polygon points=\"'+cx+','+(p-5)+' '+(cx-3.5)+','+(p+3)+' '+(cx+3.5)+','+(p+3)+'\" fill=\"#202b36\"/><polygon points=\"'+cx+','+(p+s+5)+' '+(cx-3.5)+','+(p+s-3)+' '+(cx+3.5)+','+(p+s-3)+'\" fill=\"#202b36\"/><polygon points=\"'+(p+s+5)+','+cy+' '+(p+s-3)+','+(cy-3.5)+' '+(p+s-3)+','+(cy+3.5)+'\" fill=\"#202b36\"/><polygon points=\"'+(p-5)+','+cy+' '+(p+3)+','+(cy-3.5)+' '+(p+3)+','+(cy+3.5)+'\" fill=\"#202b36\"/><g clip-path=\"url(#c_'+u+')\">';var pp=[];for(var x=-6;x<=6;x+=0.1){var y=Math.pow(inf.b,x);if(y>=-12&&y<=12)pp.push(tx(x)+','+ty(y));}o+='<polyline fill=\"none\" stroke=\"#1d6fa5\" stroke-width=\"2.2\"'+(m==='s'?' stroke-dasharray=\"5,4\"':'')+' points=\"'+pp.join(' ')+'\"/><circle cx=\"'+tx(0)+'\" cy=\"'+ty(1)+'\" r=\"3.8\" fill=\"#1d6fa5\" stroke=\"#fff\" stroke-width=\"1.1\"/>';if(m==='s'){o+='<line x1=\"'+p+'\" y1=\"'+ty(inf.k)+'\" x2=\"'+(p+s)+'\" y2=\"'+ty(inf.k)+'\" stroke=\"#15803d\" stroke-width=\"1.6\" stroke-dasharray=\"5,4\"/>';var tp=[];for(var x2=-6;x2<=6;x2+=0.1){var y2=inf.aV*Math.pow(inf.b,x2-inf.h)+inf.k;if(y2>=-12&&y2<=12)tp.push(tx(x2)+','+ty(y2));}o+='<polyline fill=\"none\" stroke=\"#d9383a\" stroke-width=\"2.5\" points=\"'+tp.join(' ')+'\"/><circle cx=\"'+tx(inf.p1x)+'\" cy=\"'+ty(inf.p1y)+'\" r=\"4.2\" fill=\"#d9383a\" stroke=\"#fff\" stroke-width=\"1.2\"/><circle cx=\"'+tx(inf.p2x)+'\" cy=\"'+ty(inf.p2y)+'\" r=\"4.2\" fill=\"#d9383a\" stroke=\"#fff\" stroke-width=\"1.2\"/>';}o+='</g>';if(m==='q'){o+='<text x=\"'+(Number(tx(0))+6)+'\" y=\"'+(Number(ty(1))-6)+'\" font-family=\"Arial,sans-serif\" font-size=\"10\" font-weight=\"bold\" fill=\"#1d6fa5\">y = '+inf.b+'^x</text>';}else{var l1x=Number(tx(inf.p1x))+(inf.p1x>=4?-48:6),l1y=Number(ty(inf.p1y))+(inf.p1y<=0?13:-7),l2x=Number(tx(inf.p2x))+(inf.p2x>=4?-48:6),l2y=Number(ty(inf.p2y))+4;o+='<text x=\"'+l1x+'\" y=\"'+l1y+'\" font-family=\"Arial,sans-serif\" font-size=\"10\" font-weight=\"bold\" fill=\"#b82527\">('+inf.p1x+', '+inf.p1yP+')</text><text x=\"'+l2x+'\" y=\"'+l2y+'\" font-family=\"Arial,sans-serif\" font-size=\"10\" font-weight=\"bold\" fill=\"#b82527\">('+inf.p2x+', '+inf.p2yP+')</text>';}return o+'</svg>';}var so=Math.random()<0.5?['h','v']:['v','h'],do_=Math.random()<0.5?['st','sh']:['sh','st'];function mk(st,dt){var b=rc([2,3]),ao=dt==='st'?(b===2?rc([{n:-2,d:1},{n:-3,d:1}]):{n:-2,d:1}):rc([{n:-1,d:2},{n:-1,d:3}]),aV=ao.n/ao.d,aT=fTex(ao.n,ao.d),absAT=fTex(Math.abs(ao.n),ao.d),h=0,k=0;if(st==='h'){h=rc([-3,-2,2,3]);}else{var vk=[-3,-2,2,3,4].filter(function(c){var y1=aV+c,y2=aV*b+c;return y1>=-9&&y1<=9&&y2>=-9&&y2<=9;});k=rc(vk.length?vk:[2,3]);}var ep=h===0?'x':(h>0?'x - '+h:'x + '+Math.abs(h)),kp=k===0?'':(k>0?' + '+k:' - '+Math.abs(k)),eq='\\\\( y = '+aT+'('+b+')^{'+ep+'}'+kp+' \\\\)',p1x=h,p2x=1+h,p1N=ao.n+k*ao.d,p2N=ao.n*b+k*ao.d,p1y=p1N/ao.d,p2y=p2N/ao.d,p1T=fTex(p1N,ao.d),p2T=fTex(p2N,ao.d),p1P=fPln(p1N,ao.d),p2P=fPln(p2N,ao.d);var dw='Reflect across x-axis, '+(dt==='st'?'vertical stretch by ':'vertical shrink by ')+absAT,sw=st==='h'?('shift '+(h>0?'right ':'left ')+Math.abs(h)+' units'):('shift '+(k>0?'up ':'down ')+Math.abs(k)+' units');var s1='<b>Step 1 (Identify reflection, dilation &amp; translation from \\\\(y = '+b+'^x\\\\)):</b><br>&bull; <b>Reflection &amp; Dilation:</b> \\\\(a = '+aT+' < 0\\\\) &rarr; <b>reflect across the \\\\(x\\\\)-axis</b> and '+(dt==='st'?'<b>vertical stretch</b>':'<b>vertical shrink</b>')+' by \\\\('+absAT+'\\\\).<br>&bull; <b>Translation:</b> '+(st==='h'?('\\\\(h = '+h+'\\\\) &rarr; shift <b>'+(h>0?'right ':'left ')+Math.abs(h)+' units</b>.'):('\\\\(k = '+k+'\\\\) &rarr; shift <b>'+(k>0?'up ':'down ')+Math.abs(k)+' units</b>.'));var s2;if(st==='h'){var ha=h<0?'('+h+')':String(h);s2='<b>Step 2 (Apply \\\\((x, y) \\\\rightarrow (x + '+h+', '+aT+'y)\\\\)):</b><br>\\\\((0, 1) \\\\rightarrow (0 + '+ha+', 1 \\\\cdot ('+aT+')) = \\\\left('+p1x+', '+p1T+'\\\\right)\\\\)<br>\\\\((1, '+b+') \\\\rightarrow (1 + '+ha+', '+b+' \\\\cdot ('+aT+')) = \\\\left('+p2x+', '+p2T+'\\\\right)\\\\)';}else{var ka=k<0?'('+k+')':String(k),m2=fTex(ao.n*b,ao.d);s2='<b>Step 2 (Apply \\\\((x, y) \\\\rightarrow (x, '+aT+'y + '+k+')\\\\)):</b><br>\\\\((0, 1) \\\\rightarrow \\\\left(0, '+aT+' + '+ka+'\\\\right) = \\\\left(0, '+p1T+'\\\\right)\\\\)<br>\\\\((1, '+b+') \\\\rightarrow \\\\left(1, '+m2+' + '+ka+'\\\\right) = \\\\left(1, '+p2T+'\\\\right)\\\\)';}var s3='<b>Step 3 (Horizontal asymptote):</b><br>'+(k===0?'Remains \\\\(y = 0\\\\).':'Shifts to \\\\(y = '+k+'\\\\).');return{eq:eq,pt:'\\\\( y = '+b+'^x \\\\)',lbl:dw+', '+sw,sh:s1+'<br><br>'+s2+'<br><br>'+s3,inf:{b:b,aV:aV,h:h,k:k,p1x:p1x,p1y:p1y,p2x:p2x,p2y:p2y,p1yP:p1P,p2yP:p2P}};}var its=[mk(so[0],do_[0]),mk(so[1],do_[1])],lbs=['A)','B)'];var qc=its.map(function(it,i){return'<div style=\"flex:1 1 295px;min-width:295px;margin:0;padding:0;display:flex;flex-direction:column;align-items:flex-start;text-align:left\"><div style=\"font-size:15px;margin:0 0 8px 0;line-height:1.45\"><b>'+lbs[i]+'</b>&nbsp;&nbsp;Sketch '+it.eq+' <span style=\"font-size:12.5px;color:#1d6fa5\">(parent '+it.pt+' shown)</span></div>'+grid('q',it.inf,'q_'+i)+'</div>';}).join('');var ac=its.map(function(it,i){return'<div style=\"flex:1 1 295px;min-width:295px;border:1px solid #d0d7de;border-radius:6px;padding:10px;margin:0;background:#fafbfc;text-align:left\"><div style=\"font-size:14px;font-weight:bold;color:#1d6fa5;margin:0 0 4px 0\">'+lbs[i]+' &nbsp;'+it.eq+' &mdash; '+it.lbl+'</div><div style=\"font-size:12.5px;line-height:1.55;margin:0 0 8px 0\">'+it.sh+'</div>'+grid('s',it.inf,'a_'+i)+'</div>';}).join('');return{question_html:'<div style=\"width:100%;display:flex;flex-wrap:wrap;justify-content:space-between;gap:40px;margin:6px 0 0 0;padding:0;align-items:flex-start\">'+qc+'</div>',answer_html:'<div style=\"width:100%;display:flex;flex-wrap:wrap;justify-content:space-between;gap:32px;margin:0;padding:0;align-items:flex-start\">'+ac+'</div>'};})()"
+    },
+    "question_html": {
+      "formula": "data.question_html"
+    },
+    "answer_html": {
+      "formula": "data.answer_html"
+    }
+  },
+  "question": "Use the parent exponential graph provided on each coordinate grid to sketch the reflected and transformed function:<br>{question_html}",
+  "answer": "{answer_html}"
+},
 
 
 
-      {
-        "id": "ALG1-9.2-I1",
-        "type": "template",
-        "objective": "Transformations of Exponential Functions",
-        "difficulty": "intermediate",
-        "variables": {
-          "a": {
-            "min": -2,
-            "max": 2,
-            "exclude": [
-              0
-            ]
-          },
-          "b": {
-            "min": 2,
-            "max": 5
-          },
-          "c": {
-            "min": -1,
-            "max": 1,
-            "exclude": [
-              0
-            ]
-          },
-          "h": {
-            "min": -5,
-            "max": 5,
-            "exclude": [
-              0
-            ]
-          },
-          "k": {
-            "min": -5,
-            "max": 5,
-            "exclude": [
-              0
-            ]
-          },
-          "parentP1x": {
-            "formula": "0"
-          },
-          "parentP1y": {
-            "formula": "1"
-          },
-          "parentP2x": {
-            "formula": "1"
-          },
-          "parentP2y": {
-            "formula": "b"
-          },
-          "transP1x": {
-            "formula": "-h"
-          },
-          "transP1y": {
-            "formula": "a + k"
-          },
-          "transP2x": {
-            "formula": "-h + c"
-          },
-          "transP2y": {
-            "formula": "a*b + k"
-          }
-        },
-        "draw": {
-          "window": {
-            "xMin": -15,
-            "xMax": 15,
-            "yMin": -12,
-            "yMax": 12
-          },
-          "eq1": {
-            "relation": "y = a*b^(c*(x + h)) + k",
-            "showInQuestion": false,
-            "showInAnswer": true
-          },
-          "eq2": {
-            "relation": "y = b^x",
-            "showInQuestion": true,
-            "showInAnswer": true,
-            "style": {
-              "color": "gray"
-            }
-          },
-          "points": [
-            {
-              "x": "parentP1x",
-              "y": "parentP1y",
-              "label": "({parentP1x}, {parentP1y})",
-              "showInQuestion": true,
-              "showInAnswer": true
-            },
-            {
-              "x": "parentP2x",
-              "y": "parentP2y",
-              "label": "({parentP2x}, {parentP2y})",
-              "showInQuestion": true,
-              "showInAnswer": true
-            },
-            {
-              "x": "transP1x",
-              "y": "transP1y",
-              "label": "({transP1x}, {transP1y})",
-              "showInQuestion": false,
-              "showInAnswer": true
-            },
-            {
-              "x": "transP2x",
-              "y": "transP2y",
-              "label": "({transP2x}, {transP2y})",
-              "showInQuestion": false,
-              "showInAnswer": true
-            }
-          ]
-        },
-        "question": "\\(f(x) = ({b})^x \\) has been graphed below. List the transformations and sketch the graph of \\(g(x) = {a|coef}({b})^{{c|coef}(x {h|sign})} {k|sign}\\).",
-        "answer": "See graph."
-      },
+
       {
         "id": "ALG1-9.2-A1",
         "type": "template",
