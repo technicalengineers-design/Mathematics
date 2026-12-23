@@ -10674,7 +10674,7 @@
   "id": "ALG 9.3 b",
   "type": "template",
   "objective": "Writing Exponential Equations from Two Points",
-  "difficulty": "intermediate",
+  "difficulty": "basic",
   "variables": {
     "data": {
       "formula": "(function(){function gcd(x,y){x=Math.abs(x);y=Math.abs(y);while(y){var t=y;y=x%y;x=t;}return x;}function rc(a){return a[Math.floor(Math.random()*a.length)];}function fTex(n,d){if(d<0){n=-n;d=-d;}var g=gcd(n,d);n/=g;d/=g;if(d===1)return String(n);return(n<0?'-':'')+'\\\\frac{'+Math.abs(n)+'}{'+d+'}';}function fPln(n,d){if(d<0){n=-n;d=-d;}var g=gcd(n,d);n/=g;d/=g;return d===1?String(n):(n+'/'+d);}function ptValTex(a,b,x){return x>=0?String(a*Math.pow(b,x)):fTex(a,Math.pow(b,-x));}function ptValPln(a,b,x){return x>=0?String(a*Math.pow(b,x)):fPln(a,Math.pow(b,-x));}var a=rc([-6,-5,-4,-3,-2,2,3,4,5,6]),b=rc([2,3,4]),x1=rc([-2,-1,1]),x2=rc([-1,1,2].filter(function(v){return v!==x1&&v!==0&&Math.abs(v-x1)<=2;}));if(x2<x1){var tmp=x1;x1=x2;x2=tmp;}var y1V=a*Math.pow(b,x1),y2V=a*Math.pow(b,x2),y1T=ptValTex(a,b,x1),y2T=ptValTex(a,b,x2),y1P=ptValPln(a,b,x1),y2P=ptValPln(a,b,x2),dx=x2-x1,bPow=Math.pow(b,dx),x1Sub=x1<0?'('+x1+')':String(x1),y1Par=y1T.indexOf('\\\\frac')!==-1?'\\\\left('+y1T+'\\\\right)':y1T;var maxAbsY=Math.max(10,Math.abs(y1V),Math.abs(y2V),Math.abs(a))+2,yMax=Math.ceil(maxAbsY/2)*2,yMin=-yMax;function grid(u){var s=260,p=12,tot=284,sx=s/8,sy=s/(yMax-yMin),cx=p+4*sx,cy=p+yMax*sy;function tx(x){return(cx+x*sx).toFixed(1);}function ty(y){return(cy-y*sy).toFixed(1);}var o='<svg width=\"'+tot+'\" height=\"'+tot+'\" viewBox=\"0 0 '+tot+' '+tot+'\" style=\"display:block;margin:0;padding:0;background:#fff\"><defs><clipPath id=\"c_'+u+'\"><rect x=\"'+p+'\" y=\"'+p+'\" width=\"'+s+'\" height=\"'+s+'\"/></clipPath></defs>';for(var i=-4;i<=4;i++){var gx=tx(i),ax=i===0;o+='<line x1=\"'+gx+'\" y1=\"'+p+'\" x2=\"'+gx+'\" y2=\"'+(p+s)+'\" stroke=\"'+(ax?'#202b36':'#d8e0e8')+'\" stroke-width=\"'+(ax?'1.8':'0.9')+'\"/>';}var yStep=yMax>24?4:(yMax>12?2:1);for(var j=yMin;j<=yMax;j+=yStep){var gy=ty(j),ay=j===0;o+='<line x1=\"'+p+'\" y1=\"'+gy+'\" x2=\"'+(p+s)+'\" y2=\"'+gy+'\" stroke=\"'+(ay?'#202b36':'#d8e0e8')+'\" stroke-width=\"'+(ay?'1.8':'0.9')+'\"/>';}o+='<polygon points=\"'+cx+','+(p-5)+' '+(cx-3.5)+','+(p+3)+' '+(cx+3.5)+','+(p+3)+'\" fill=\"#202b36\"/><polygon points=\"'+cx+','+(p+s+5)+' '+(cx-3.5)+','+(p+s-3)+' '+(cx+3.5)+','+(p+s-3)+'\" fill=\"#202b36\"/><polygon points=\"'+(p+s+5)+','+cy+' '+(p+s-3)+','+(cy-3.5)+' '+(p+s-3)+','+(cy+3.5)+'\" fill=\"#202b36\"/><polygon points=\"'+(p-5)+','+cy+' '+(p+3)+','+(cy-3.5)+' '+(p+3)+','+(cy+3.5)+'\" fill=\"#202b36\"/><g clip-path=\"url(#c_'+u+')\">';o+='<line x1=\"'+p+'\" y1=\"'+cy+'\" x2=\"'+(p+s)+'\" y2=\"'+cy+'\" stroke=\"#15803d\" stroke-width=\"1.6\" stroke-dasharray=\"5,4\"/>';var pts=[];for(var x=-4;x<=4;x+=0.08){var y=a*Math.pow(b,x);if(y>=yMin-4&&y<=yMax+4)pts.push(tx(x)+','+ty(y));}o+='<polyline fill=\"none\" stroke=\"#1d6fa5\" stroke-width=\"2.5\" points=\"'+pts.join(' ')+'\"/>';o+='<circle cx=\"'+tx(0)+'\" cy=\"'+ty(a)+'\" r=\"3.8\" fill=\"#15803d\" stroke=\"#fff\" stroke-width=\"1.1\"/><circle cx=\"'+tx(x1)+'\" cy=\"'+ty(y1V)+'\" r=\"4.3\" fill=\"#d9383a\" stroke=\"#fff\" stroke-width=\"1.2\"/><circle cx=\"'+tx(x2)+'\" cy=\"'+ty(y2V)+'\" r=\"4.3\" fill=\"#d9383a\" stroke=\"#fff\" stroke-width=\"1.2\"/></g>';var l0y=Number(ty(a))+(a>0?-7:13),l1x=Number(tx(x1))+(x1<0?-52:6),l1y=Number(ty(y1V))+(a>0?-7:13),l2x=Number(tx(x2))+(x2>=2?-54:6),l2y=Number(ty(y2V))+4;o+='<text x=\"'+(Number(tx(0))+6)+'\" y=\"'+l0y+'\" font-family=\"Arial,sans-serif\" font-size=\"9.5\" font-weight=\"bold\" fill=\"#15803d\">(0, '+a+')</text><text x=\"'+l1x+'\" y=\"'+l1y+'\" font-family=\"Arial,sans-serif\" font-size=\"9.5\" font-weight=\"bold\" fill=\"#b82527\">('+x1+', '+y1P+')</text><text x=\"'+l2x+'\" y=\"'+l2y+'\" font-family=\"Arial,sans-serif\" font-size=\"9.5\" font-weight=\"bold\" fill=\"#b82527\">('+x2+', '+y2P+')</text></svg>';return o;}var eqTex='\\\\( y = '+a+'('+b+')^x \\\\)';var s1='<b>Step 1 (Substitute both points into \\\\(y = a(b)^x\\\\)):</b><br>Using \\\\(('+x1+', '+y1T+')\\\\): &nbsp;\\\\('+y1T+' = a(b)^{'+x1+'}\\\\)<br>Using \\\\(('+x2+', '+y2T+')\\\\): &nbsp;\\\\('+y2T+' = a(b)^{'+x2+'}\\\\)';var rootStep=dx===1?'Since the exponent is \\\\(1\\\\), \\\\(b = '+b+'\\\\).':'Take the '+(dx===2?'square':(dx===3?'cube':dx+'th'))+' root of both sides: &nbsp;\\\\(b = \\\\sqrt'+(dx===2?'':'['+dx+']')+'{'+bPow+'} = '+b+'\\\\).';var s2='<b>Step 2 (Divide the second equation by the first to eliminate \\\\(a\\\\) and solve for \\\\(b\\\\)):</b><br>\\\\(\\\\frac{'+y2T+'}{'+y1T+'} = \\\\frac{a(b)^{'+x2+'}}{a(b)^{'+x1+'}} \\\\rightarrow '+bPow+' = b^{'+x2+' - '+x1Sub+'} \\\\rightarrow b^{'+dx+'} = '+bPow+'\\\\)<br>'+rootStep;var bX1Tex=x1>=0?String(Math.pow(b,x1)):fTex(1,Math.pow(b,-x1)),solveAStep=x1>=0?'\\\\(a = \\\\frac{'+y1T+'}{'+bX1Tex+'} = '+a+'\\\\)':'\\\\(a = '+y1Par+' \\\\cdot '+Math.pow(b,-x1)+' = '+a+'\\\\)';var s3='<b>Step 3 (Substitute \\\\(b = '+b+'\\\\) back into the first equation to find \\\\(a\\\\)):</b><br>\\\\('+y1T+' = a('+b+')^{'+x1+'} \\\\rightarrow '+y1T+' = a\\\\left('+bX1Tex+'\\\\right) \\\\rightarrow '+solveAStep+'\\\\)';var s4='<b>Step 4 (Write the final exponential equation):</b><br>Substitute \\\\(a = '+a+'\\\\) and \\\\(b = '+b+'\\\\) into \\\\(y = a(b)^x\\\\): &nbsp;'+eqTex;var aRow='<div style=\"width:100%;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:28px;margin:0;padding:0\"><div style=\"flex:1 1 300px;min-width:270px;font-size:12.5px;line-height:1.65\">'+s1+'<br><br>'+s2+'<br><br>'+s3+'<br><br>'+s4+'</div><div style=\"flex:0 0 284px;min-width:284px;display:flex;justify-content:flex-start\">'+grid('a_93b')+'</div></div>';return{question_html:'<div style=\"margin:6px 0 0 0;padding:0;text-align:left;font-size:15px;line-height:1.5\">Write an exponential equation that passes through the points \\\\(('+x1+', '+y1T+')\\\\) and \\\\(('+x2+', '+y2T+')\\\\).</div>',answer_html:'<div style=\"width:100%;box-sizing:border-box;border:1px solid #d0d7de;border-radius:6px;padding:12px;margin:0;background:#fafbfc;text-align:left\"><div style=\"font-size:14px;font-weight:bold;color:#1d6fa5;margin:0 0 10px 0\">Answer: '+eqTex+'</div>'+aRow+'</div>'};})()"
@@ -10696,7 +10696,7 @@
   "difficulty": "intermediate",
   "variables": {
     "data": {
-      "formula": "(function(){function rc(a){return a[Math.floor(Math.random()*a.length)];}function fmtInt(n){return n.toString().replace(/\\B(?=(\\d{3})+(?!\\d))/g,',');}function fmtMoney(n){var parts=n.toFixed(2).split('.');parts[0]=parts[0].replace(/\\B(?=(\\d{3})+(?!\\d))/g,',');return '$'+parts.join('.');}var cost=rc([1000,1250,1500,1750,2000,2250,2500,2750,3000,3250,3500,3750,4000,4250,4500,5000]),r=rc([2.5,2.6,2.7,2.8,2.9,3.1,3.2,3.3,3.4,3.5,3.6,3.7,3.8]),t=2+Math.floor(Math.random()*6),rDec=Number((r/100).toFixed(4)),qRate=Number((rDec/4).toFixed(6)),base=Number((1+qRate).toFixed(6)),exp4t=4*t,powVal=Math.pow(base,exp4t),A=Math.round(cost*powVal*100)/100,costStr=fmtInt(cost),ansMoney=fmtMoney(A),powDisp=Number(powVal.toFixed(6));var eqTex='\\\\( A(t) = '+costStr+'('+base+')^{4t} \\\\)';var s1='<b>Step 1 (Identify the principal \\\\(P\\\\), annual rate \\\\(r\\\\), and compounding periods \\\\(n\\\\)):</b><br>&bull; Principal: \\\\(P = '+costStr+'\\\\)<br>&bull; Annual interest rate: \\\\(r = '+r+'\\\\% = '+rDec+'\\\\)<br>&bull; Compounded quarterly: \\\\(n = 4\\\\) times per year';var s2='<b>Step 2 (Calculate the quarterly growth factor \\\\(1 + \\\\frac{r}{n}\\\\)):</b><br>\\\\(1 + \\\\frac{'+rDec+'}{4} = 1 + '+qRate+' = '+base+'\\\\)';var s3='<b>Step 3 (Write the compound interest function \\\\(A(t) = P\\\\left(1 + \\\\frac{r}{n}\\\\right)^{nt}\\\\)):</b><br>'+eqTex;var s4='<b>Step 4 (Evaluate the function at \\\\(t = '+t+'\\\\) years):</b><br>\\\\(A('+t+') = '+costStr+'('+base+')^{4('+t+')} = '+costStr+'('+base+')^{'+exp4t+'} \\\\approx '+costStr+'('+powDisp+') \\\\approx \\\\text{'+ansMoney+'}\\\\)';var qHtml='<div style=\"margin:6px 0 0 0;padding:0;text-align:left;font-size:15px;line-height:1.5\">You purchase a certificate of deposit (CD) for $'+costStr+' that pays '+r+'% interest compounded quarterly. Write an exponential function to model the value of the CD after \\\\(t\\\\) years and use it to find the value of the CD after '+t+' years.</div>';var aHtml='<div style=\"display:inline-block;border:1px solid #d0d7de;border-radius:6px;padding:12px;margin:0;background:#fafbfc;text-align:left\"><div style=\"font-size:14px;font-weight:bold;color:#1d6fa5;margin:0 0 8px 0\">Answer: '+eqTex+' &nbsp;|&nbsp; Value after '+t+' years: '+ansMoney+'</div><div style=\"font-size:12.5px;line-height:1.65\">'+s1+'<br><br>'+s2+'<br><br>'+s3+'<br><br>'+s4+'</div></div>';return{question_html:qHtml,answer_html:aHtml};})()"
+      "formula": "(function(){function rc(a){return a[Math.floor(Math.random()*a.length)];}function fmtInt(n){return n.toString().replace(/\\B(?=(\\d{3})+(?!\\d))/g,',');}function fmtMoney(n){var parts=n.toFixed(2).split('.');parts[0]=parts[0].replace(/\\B(?=(\\d{3})+(?!\\d))/g,',');return '\\\\$'+parts.join('.');}var cost=rc([1000,1250,1500,1750,2000,2250,2500,2750,3000,3250,3500,3750,4000,4250,4500,5000]),r=rc([2.5,2.6,2.7,2.8,2.9,3.1,3.2,3.3,3.4,3.5,3.6,3.7,3.8]),t=2+Math.floor(Math.random()*6),rDec=Number((r/100).toFixed(4)),qRate=Number((rDec/4).toFixed(6)),base=Number((1+qRate).toFixed(6)),exp4t=4*t,powVal=Math.pow(base,exp4t),A=Math.round(cost*powVal*100)/100,costStr=fmtInt(cost),ansMoney=fmtMoney(A),powDisp=Number(powVal.toFixed(6));var eqTex='\\\\( A(t) = '+costStr+'('+base+')^{4t} \\\\)';var s1='<b>Step 1 (Identify the principal \\\\(P\\\\), annual rate \\\\(r\\\\), and compounding periods \\\\(n\\\\)):</b><br>&bull; Principal: \\\\(P = '+costStr+'\\\\)<br>&bull; Annual interest rate: \\\\(r = '+r+'\\\\% = '+rDec+'\\\\)<br>&bull; Compounded quarterly: \\\\(n = 4\\\\) times per year';var s2='<b>Step 2 (Calculate the quarterly growth factor \\\\(1 + \\\\frac{r}{n}\\\\)):</b><br>\\\\(1 + \\\\frac{'+rDec+'}{4} = 1 + '+qRate+' = '+base+'\\\\)';var s3='<b>Step 3 (Write the compound interest function \\\\(A(t) = P\\\\left(1 + \\\\frac{r}{n}\\\\right)^{nt}\\\\)):</b><br>'+eqTex;var s4='<b>Step 4 (Evaluate the function at \\\\(t = '+t+'\\\\) years):</b><br>\\\\(A('+t+') = '+costStr+'('+base+')^{4('+t+')} = '+costStr+'('+base+')^{'+exp4t+'} \\\\approx '+costStr+'('+powDisp+') \\\\approx \\\\)'+ansMoney;var qHtml='<div style=\"margin:6px 0 0 0;padding:0;text-align:left;font-size:15px;line-height:1.5\">You purchase a certificate of deposit (CD) for \\\\$'+costStr+' that pays '+r+'% interest compounded quarterly. Write an exponential function to model the value of the CD after \\\\(t\\\\) years and use it to find the value of the CD after '+t+' years.</div>';var aHtml='<div style=\"display:inline-block;border:1px solid #d0d7de;border-radius:6px;padding:12px;margin:0;background:#fafbfc;text-align:left\"><div style=\"font-size:14px;font-weight:bold;color:#1d6fa5;margin:0 0 8px 0\">Answer: '+eqTex+' &nbsp;|&nbsp; Value after '+t+' years: '+ansMoney+'</div><div style=\"font-size:12.5px;line-height:1.65\">'+s1+'<br><br>'+s2+'<br><br>'+s3+'<br><br>'+s4+'</div></div>';return{question_html:qHtml,answer_html:aHtml};})()"
     },
     "question_html": {
       "formula": "data.question_html"
@@ -10715,7 +10715,7 @@
   "difficulty": "intermediate",
   "variables": {
     "data": {
-      "formula": "(function(){function rc(a){return a[Math.floor(Math.random()*a.length)];}function fmtInt(n){return n.toString().replace(/\\B(?=(\\d{3})+(?!\\d))/g,',');}function fmtMoney(n){var parts=n.toFixed(2).split('.');parts[0]=parts[0].replace(/\\B(?=(\\d{3})+(?!\\d))/g,',');return '$'+parts.join('.');}var cost=rc([20000,22000,25000,31000,37000,41000,45000,50000]),r=9+Math.floor(Math.random()*17),t=2+Math.floor(Math.random()*6),rDec=Number((r/100).toFixed(2)),base=Number((1-rDec).toFixed(2)),powVal=Math.pow(base,t),A=Math.round(cost*powVal*100)/100,costStr=fmtInt(cost),ansMoney=fmtMoney(A),powDisp=Number(powVal.toFixed(6));var eqTex='\\\\( A(t) = '+costStr+'('+base+')^t \\\\)';var s1='<b>Step 1 (Identify the initial value \\\\(a\\\\) and decay rate \\\\(r\\\\)):</b><br>&bull; Initial value: \\\\(a = '+costStr+'\\\\)<br>&bull; Annual depreciation rate: \\\\(r = '+r+'\\\\% = '+rDec+'\\\\)';var s2='<b>Step 2 (Calculate the decay factor \\\\(b = 1 - r\\\\)):</b><br>\\\\(b = 1 - '+rDec+' = '+base+'\\\\)';var s3='<b>Step 3 (Write the exponential decay function \\\\(A(t) = a(1 - r)^t\\\\)):</b><br>'+eqTex;var s4='<b>Step 4 (Evaluate the function at \\\\(t = '+t+'\\\\) years):</b><br>\\\\(A('+t+') = '+costStr+'('+base+')^{'+t+'} \\\\approx '+costStr+'('+powDisp+') \\\\approx \\\\text{'+ansMoney+'}\\\\)';var qHtml='<div style=\"margin:6px 0 0 0;padding:0;text-align:left;font-size:15px;line-height:1.5\">You bought a car for $'+costStr+'. The value of the car depreciates by '+r+'% each year. Write an exponential function to model the value of the car after \\\\(t\\\\) years and use it to find the value of the car after '+t+' years.</div>';var aHtml='<div style=\"display:inline-block;border:1px solid #d0d7de;border-radius:6px;padding:12px;margin:0;background:#fafbfc;text-align:left\"><div style=\"font-size:14px;font-weight:bold;color:#1d6fa5;margin:0 0 8px 0\">Answer: '+eqTex+' &nbsp;|&nbsp; Value after '+t+' years: '+ansMoney+'</div><div style=\"font-size:12.5px;line-height:1.65\">'+s1+'<br><br>'+s2+'<br><br>'+s3+'<br><br>'+s4+'</div></div>';return{question_html:qHtml,answer_html:aHtml};})()"
+      "formula": "(function(){function rc(a){return a[Math.floor(Math.random()*a.length)];}function fmtInt(n){return n.toString().replace(/\\B(?=(\\d{3})+(?!\\d))/g,',');}function fmtMoney(n){var parts=n.toFixed(2).split('.');parts[0]=parts[0].replace(/\\B(?=(\\d{3})+(?!\\d))/g,',');return '\\\\$'+parts.join('.');}var cost=rc([20000,22000,25000,31000,37000,41000,45000,50000]),r=9+Math.floor(Math.random()*17),t=2+Math.floor(Math.random()*6),rDec=Number((r/100).toFixed(2)),base=Number((1-rDec).toFixed(2)),powVal=Math.pow(base,t),A=Math.round(cost*powVal*100)/100,costStr=fmtInt(cost),ansMoney=fmtMoney(A),powDisp=Number(powVal.toFixed(6));var eqTex='\\\\( A(t) = '+costStr+'('+base+')^t \\\\)';var s1='<b>Step 1 (Identify the initial value \\\\(a\\\\) and decay rate \\\\(r\\\\)):</b><br>&bull; Initial value: \\\\(a = '+costStr+'\\\\)<br>&bull; Annual depreciation rate: \\\\(r = '+r+'\\\\% = '+rDec+'\\\\)';var s2='<b>Step 2 (Calculate the decay factor \\\\(b = 1 - r\\\\)):</b><br>\\\\(b = 1 - '+rDec+' = '+base+'\\\\)';var s3='<b>Step 3 (Write the exponential decay function \\\\(A(t) = a(1 - r)^t\\\\)):</b><br>'+eqTex;var s4='<b>Step 4 (Evaluate the function at \\\\(t = '+t+'\\\\) years):</b><br>\\\\(A('+t+') = '+costStr+'('+base+')^{'+t+'} \\\\approx '+costStr+'('+powDisp+') \\\\approx \\\\)'+ansMoney;var qHtml='<div style=\"margin:6px 0 0 0;padding:0;text-align:left;font-size:15px;line-height:1.5\">You bought a car for \\\\$'+costStr+'. The value of the car depreciates by '+r+'% each year. Write an exponential function to model the value of the car after \\\\(t\\\\) years and use it to find the value of the car after '+t+' years.</div>';var aHtml='<div style=\"display:inline-block;border:1px solid #d0d7de;border-radius:6px;padding:12px;margin:0;background:#fafbfc;text-align:left\"><div style=\"font-size:14px;font-weight:bold;color:#1d6fa5;margin:0 0 8px 0\">Answer: '+eqTex+' &nbsp;|&nbsp; Value after '+t+' years: '+ansMoney+'</div><div style=\"font-size:12.5px;line-height:1.65\">'+s1+'<br><br>'+s2+'<br><br>'+s3+'<br><br>'+s4+'</div></div>';return{question_html:qHtml,answer_html:aHtml};})()"
     },
     "question_html": {
       "formula": "data.question_html"
@@ -10727,392 +10727,63 @@
   "question": "{question_html}",
   "answer": "{answer_html}"
 },
-
-
-
-
-      {
-        "id": "ALG1-9.5-B1",
-        "type": "template",
-        "objective": "Geometric Sequences",
-        "difficulty": "basic",
-        "variables": {
-          "a1": {
-            "min": 1,
-            "max": 10
-          },
-          "seq_type1": {
-            "values": [
-              0,
-              1
-            ]
-          },
-          "alt1": {
-            "formula": "1 - seq_type1"
-          },
-          "r1": {
-            "values": [
-              -4,
-              -3,
-              -2,
-              2,
-              3,
-              4
-            ]
-          },
-          "k1": {
-            "min": -6,
-            "max": 6,
-            "exclude": [
-              0
-            ]
-          },
-          "a2": {
-            "formula": "seq_type1*(a1*r1) + alt1*(a1 + k1)"
-          },
-          "a3": {
-            "formula": "seq_type1*(a1*r1**2) + alt1*(a1 + 2*k1)"
-          },
-          "a4": {
-            "formula": "seq_type1*(a1*r1**3) + alt1*(a1 + 3*k1)"
-          },
-          "b1": {
-            "min": 1,
-            "max": 10
-          },
-          "seq_type2": {
-            "values": [
-              0,
-              1
-            ]
-          },
-          "alt2": {
-            "formula": "1 - seq_type2"
-          },
-          "r2": {
-            "values": [
-              -4,
-              -3,
-              -2,
-              2,
-              3,
-              4
-            ]
-          },
-          "k2": {
-            "min": -6,
-            "max": 6,
-            "exclude": [
-              0
-            ]
-          },
-          "b2": {
-            "formula": "seq_type2*(b1*r2) + alt2*(b1 + k2)"
-          },
-          "b3": {
-            "formula": "seq_type2*(b1*r2**2) + alt2*(b1 + 2*k2)"
-          },
-          "b4": {
-            "formula": "seq_type2*(b1*r2**3) + alt2*(b1 + 3*k2)"
-          },
-          "c1": {
-            "min": 1,
-            "max": 10
-          },
-          "seq_type3": {
-            "values": [
-              0,
-              1
-            ]
-          },
-          "alt3": {
-            "formula": "1 - seq_type3"
-          },
-          "r3": {
-            "values": [
-              -4,
-              -3,
-              -2,
-              2,
-              3,
-              4
-            ]
-          },
-          "k3": {
-            "min": -6,
-            "max": 6,
-            "exclude": [
-              0
-            ]
-          },
-          "c2": {
-            "formula": "seq_type3*(c1*r3) + alt3*(c1 + k3)"
-          },
-          "c3": {
-            "formula": "seq_type3*(c1*r3**2) + alt3*(c1 + 2*k3)"
-          },
-          "c4": {
-            "formula": "seq_type3*(c1*r3**3) + alt3*(c1 + 3*k3)"
-          }
-        },
-        "question": "Identify each sequence as arithmetic or geometric. <br><br> a) \\( {a1}, {a2}, {a3}, {a4}, ... \\) <br> b) \\( {b1}, {b2}, {b3}, {b4}, ... \\) <br> c) \\( {c1}, {c2}, {c3}, {c4}, ... \\)",
-        "answer": "\\( a) {seq_type1|coef}Geometric{alt1|coef}Arithmetic \\) <br> \\( b) {seq_type2|coef}Geometric{alt2|coef}Arithmetic \\) <br> \\( c) {seq_type3|coef}Geometric{alt3|coef}Arithmetic \\)"
-      },
-      {
-        "id": "ALG1-9.5-I1",
-        "type": "template",
-        "objective": "Geometric Sequences",
-        "difficulty": "intermediate",
-        "variables": {
-          "a1": {
-            "min": -10,
-            "max": 10,
-            "exclude": [
-              0
-            ]
-          },
-          "r1_num": {
-            "min": -5,
-            "max": 5,
-            "exclude": [
-              0
-            ]
-          },
-          "r1_den": {
-            "min": 2,
-            "max": 4,
-            "exclude": [
-              "r1_num"
-            ]
-          },
-          "r1": {
-            "formula": "r1_num/r1_den",
-            "format": "fraction"
-          },
-          "a2": {
-            "formula": "a1*r1_num/r1_den",
-            "format": "fraction"
-          },
-          "a3": {
-            "formula": "a1*r1_num**2/r1_den**2",
-            "format": "fraction"
-          },
-          "a4": {
-            "formula": "a1*r1_num**3/r1_den**3",
-            "format": "fraction"
-          },
-          "a5": {
-            "formula": "a1*r1_num**4/r1_den**4",
-            "format": "fraction"
-          },
-          "a6": {
-            "formula": "a1*r1_num**5/r1_den**5",
-            "format": "fraction"
-          },
-          "b1": {
-            "min": -10,
-            "max": 10,
-            "exclude": [
-              0
-            ]
-          },
-          "r2_num": {
-            "min": -5,
-            "max": 5,
-            "exclude": [
-              0,
-              "r1_num"
-            ]
-          },
-          "r2_den": {
-            "min": 2,
-            "max": 5,
-            "exclude": [
-              "r2_num",
-              "r1_den"
-            ]
-          },
-          "r2": {
-            "formula": "r2_num/r2_den",
-            "format": "fraction"
-          },
-          "b2": {
-            "formula": "b1*r2_num/r2_den",
-            "format": "fraction"
-          },
-          "b3": {
-            "formula": "b1*r2_num**2/r2_den**2",
-            "format": "fraction"
-          },
-          "b4": {
-            "formula": "b1*r2_num**3/r2_den**3",
-            "format": "fraction"
-          },
-          "b5": {
-            "formula": "b1*r2_num**4/r2_den**4",
-            "format": "fraction"
-          },
-          "b6": {
-            "formula": "b1*r2_num**5/r2_den**5",
-            "format": "fraction"
-          },
-          "c1": {
-            "min": -10,
-            "max": 10,
-            "exclude": [
-              0
-            ]
-          },
-          "r3_num": {
-            "min": -5,
-            "max": 5,
-            "exclude": [
-              0,
-              "r1_num",
-              "r2_num"
-            ]
-          },
-          "r3_den": {
-            "min": 2,
-            "max": 5,
-            "exclude": [
-              "r1_den",
-              "r2_den",
-              "r3_num"
-            ]
-          },
-          "r3": {
-            "formula": "r3_num/r3_den",
-            "format": "fraction"
-          },
-          "c2": {
-            "formula": "c1*r3_num/r3_den",
-            "format": "fraction"
-          },
-          "c3": {
-            "formula": "c1*r3_num**2/r3_den**2",
-            "format": "fraction"
-          },
-          "c4": {
-            "formula": "c1*r3_num**3/r3_den**3",
-            "format": "fraction"
-          },
-          "c5": {
-            "formula": "c1*r3_num**4/r3_den**4",
-            "format": "fraction"
-          },
-          "c6": {
-            "formula": "c1*r3_num**5/r3_den**5",
-            "format": "fraction"
-          }
-        },
-        "question": "Identify the common ratio for each geometric sequence and write the next three terms. <br><br> a) \\( {a1}, {a2}, {a3}, ... \\) <br> b) \\( {b1}, {b2}, {b3}, ... \\) <br> c) \\( {c1}, {c2}, {c3}, ... \\)",
-        "answer": "\\( a) r = {r1} ... {a4}, {a5}, {a6}  \\) <br> \\( b) r = {r2} ... {b4}, {b5}, {b6}  \\) <br> \\( c) r = {r3} ... {c4}, {c5}, {c6}  \\)"
-      },
-      {
-        "id": "ALG1-9.5-A1",
-        "type": "template",
-        "objective": "Geometric Sequences",
-        "difficulty": "advanced",
-        "variables": {
-          "a1": {
-            "min": -10,
-            "max": 10,
-            "exclude": [
-              0
-            ]
-          },
-          "r1": {
-            "values": [
-              -3,
-              -2,
-              2,
-              3
-            ]
-          },
-          "a2": {
-            "formula": "a1 * r1",
-            "format": "fraction"
-          },
-          "a3": {
-            "formula": "a2 * r1",
-            "format": "fraction"
-          },
-          "a10": {
-            "formula": "a1 * (r1**9)",
-            "format": "fraction"
-          },
-          "b1": {
-            "min": -10,
-            "max": 10,
-            "exclude": [
-              0
-            ]
-          },
-          "r2_den": {
-            "min": 2,
-            "max": 5
-          },
-          "r2": {
-            "formula": "1/r2_den",
-            "format": "fraction"
-          },
-          "b2": {
-            "formula": "b1/r2_den",
-            "format": "fraction"
-          },
-          "b3": {
-            "formula": "b1/r2_den**2",
-            "format": "fraction"
-          },
-          "b10": {
-            "formula": "b1/r2_den**9",
-            "format": "fraction"
-          },
-          "c1": {
-            "min": -10,
-            "max": 10,
-            "exclude": [
-              0
-            ]
-          },
-          "r3_num": {
-            "min": -5,
-            "max": 5,
-            "exclude": [
-              0,
-              1,
-              -1
-            ]
-          },
-          "r3_den": {
-            "min": 2,
-            "max": 5,
-            "exclude": [
-              "r2_den",
-              "r3_num"
-            ]
-          },
-          "r3": {
-            "formula": "r3_num/r3_den",
-            "format": "fraction"
-          },
-          "c2": {
-            "formula": "c1*r3_num/r3_den",
-            "format": "fraction"
-          },
-          "c3": {
-            "formula": "c1*r3_num**2/r3_den**2",
-            "format": "fraction"
-          },
-          "c10": {
-            "formula": "c1*r3_num**9/r3_den**9",
-            "format": "fraction"
-          }
-        },
-        "question": "For each geometric sequence, write a formula for the nth term and find the 10th term. <br><br> a) \\( {a1}, {a2}, {a3}, ... \\) <br> b) \\( {b1}, {b2}, {b3}, ... \\) <br> c) \\( {c1}, {c2}, {c3}, ... \\)",
-        "answer": " \\( a) a_n = {a1} \\cdot ({r1})^{n-1} \\) and \\( a_{10} = {a10} \\) <br> \\( b) a_n = {b1} \\cdot ({r2})^{n-1} \\) and \\( a_{10} = {b10} \\) <br> \\( c) a_n = {c1} \\cdot ({r3})^{n-1} \\) and \\( a_{10} = {c10} \\)"
-      }
+{
+  "id": "ALG 9.5",
+  "type": "template",
+  "objective": "Identifying Arithmetic and Geometric Sequences",
+  "difficulty": "basic",
+  "variables": {
+    "data": {
+      "formula": "(function(){function rc(a){return a[Math.floor(Math.random()*a.length)];}function subW(n){return n<0?'('+n+')':String(n);}var types=[rc([0,1]),rc([0,1]),rc([0,1])];if(types[0]===types[1]&&types[1]===types[2]){types[Math.floor(Math.random()*3)]=1-types[0];}function mk(t,lbl){var u1=1+Math.floor(Math.random()*10),r=rc([-4,-3,-2,2,3,4]),k=rc([-6,-5,-4,-3,-2,-1,1,2,3,4,5,6]),u2=t===1?u1*r:u1+k,u3=t===1?u1*r*r:u1+2*k,u4=t===1?u1*r*r*r:u1+3*k,seqTex='\\\\( '+u1+', '+u2+', '+u3+', '+u4+', \\\\ldots \\\\)',ansWord=t===1?'Geometric':'Arithmetic',s1,s2;if(t===1){s1='<b>Step 1 (Check consecutive ratios):</b><br>\\\\(\\\\frac{'+u2+'}{'+u1+'} = '+r+'\\\\), &nbsp;\\\\(\\\\frac{'+u3+'}{'+u2+'} = '+r+'\\\\), &nbsp;\\\\(\\\\frac{'+u4+'}{'+u3+'} = '+r+'\\\\)';s2='<b>Step 2 (Conclusion):</b><br>Because consecutive terms have a constant common ratio \\\\(r = '+r+'\\\\), the sequence is <b>Geometric</b>.';}else{s1='<b>Step 1 (Check consecutive differences):</b><br>\\\\('+u2+' - '+u1+' = '+k+'\\\\), &nbsp;\\\\('+u3+' - '+subW(u2)+' = '+k+'\\\\), &nbsp;\\\\('+u4+' - '+subW(u3)+' = '+k+'\\\\)';s2='<b>Step 2 (Conclusion):</b><br>Because consecutive terms have a constant common difference \\\\(d = '+k+'\\\\), the sequence is <b>Arithmetic</b>.';}return{lbl:lbl,seqTex:seqTex,ansWord:ansWord,sh:s1+'<br><br>'+s2};}var its=[mk(types[0],'a)'),mk(types[1],'b)'),mk(types[2],'c)')];var qc=its.map(function(it){return'<div style=\"flex:1 1 210px;min-width:200px;margin:0;padding:0;display:flex;align-items:center;justify-content:flex-start;text-align:left;font-size:15px\"><b>'+it.lbl+'</b>&nbsp;&nbsp;'+it.seqTex+'</div>';}).join('');var ac=its.map(function(it){return'<div style=\"flex:1 1 250px;min-width:240px;border:1px solid #d0d7de;border-radius:6px;padding:12px;margin:0;background:#fafbfc;text-align:left\"><div style=\"font-size:14px;font-weight:bold;color:#1d6fa5;margin:0 0 8px 0\">'+it.lbl+' &nbsp;'+it.ansWord+'</div><div style=\"font-size:12.5px;line-height:1.6\">'+it.sh+'</div></div>';}).join('');return{question_html:'<div style=\"width:100%;display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;margin:8px 0 0 0;padding:0\">'+qc+'</div>',answer_html:'<div style=\"width:100%;display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;margin:0;padding:0;align-items:stretch\">'+ac+'</div>'};})()"
+    },
+    "question_html": {
+      "formula": "data.question_html"
+    },
+    "answer_html": {
+      "formula": "data.answer_html"
+    }
+  },
+  "question": "Identify each sequence as arithmetic or geometric:<br>{question_html}",
+  "answer": "{answer_html}"
+},
+{
+  "id": "ALG 9.5 I",
+  "type": "template",
+  "objective": "Finding Common Ratios and Next Terms of Geometric Sequences",
+  "difficulty": "intermediate",
+  "variables": {
+    "data": {
+      "formula": "(function(){function gcd(x,y){x=Math.abs(x);y=Math.abs(y);while(y){var t=y;y=x%y;x=t;}return x;}function rc(a){return a[Math.floor(Math.random()*a.length)];}function fTex(n,d){if(d<0){n=-n;d=-d;}var g=gcd(n,d);n/=g;d/=g;if(d===1)return String(n);return(n<0?'-':'')+'\\\\frac{'+Math.abs(n)+'}{'+d+'}';}function wrapNeg(s){return s.charAt(0)==='-'?'\\\\left('+s+'\\\\right)':s;}var rPool=[{n:-3,d:2},{n:-2,d:3},{n:-1,d:2},{n:-1,d:3},{n:-3,d:4},{n:-4,d:3},{n:1,d:2},{n:1,d:3},{n:2,d:3},{n:3,d:2},{n:3,d:4},{n:4,d:3}];var usedR=[];function mk(lbl){var rObj=rc(rPool);while(usedR.indexOf(rObj.n+'/'+rObj.d)!==-1){rObj=rc(rPool);}usedR.push(rObj.n+'/'+rObj.d);var u1=rc([-9,-8,-6,-5,-4,-3,-2,2,3,4,5,6,8,9]),p=rObj.n,q=rObj.d,rT=fTex(p,q),t1=fTex(u1,1),t2=fTex(u1*p,q),t3=fTex(u1*p*p,q*q),t4=fTex(u1*Math.pow(p,3),Math.pow(q,3)),t5=fTex(u1*Math.pow(p,4),Math.pow(q,4)),t6=fTex(u1*Math.pow(p,5),Math.pow(q,5));var seqTex='\\\\( '+t1+', '+t2+', '+t3+', \\\\ldots \\\\)';var s1='<b>Step 1 (Find the common ratio \\\\(r\\\\)):</b><br>Divide the second term by the first term:<br>\\\\(r = \\\\frac{'+t2+'}{'+t1+'} = '+rT+'\\\\)';var s2='<b>Step 2 (Multiply repeatedly by \\\\(r = '+rT+'\\\\) to find the next three terms):</b><br>&bull; \\\\(a_4 = '+t3+' \\\\cdot '+wrapNeg(rT)+' = '+t4+'\\\\)<br>&bull; \\\\(a_5 = '+t4+' \\\\cdot '+wrapNeg(rT)+' = '+t5+'\\\\)<br>&bull; \\\\(a_6 = '+t5+' \\\\cdot '+wrapNeg(rT)+' = '+t6+'\\\\)';return{lbl:lbl,seqTex:seqTex,ansHdr:'\\\\(r = '+rT+'\\\\) &nbsp;|&nbsp; Next 3 terms: \\\\('+t4+', '+t5+', '+t6+'\\\\)',sh:s1+'<br><br>'+s2};}var its=[mk('a)'),mk('b)'),mk('c)')];var qc=its.map(function(it){return'<div style=\"flex:1 1 215px;min-width:205px;margin:0;padding:0;display:flex;align-items:center;justify-content:flex-start;text-align:left;font-size:15px\"><b>'+it.lbl+'</b>&nbsp;&nbsp;'+it.seqTex+'</div>';}).join('');var ac=its.map(function(it){return'<div style=\"flex:1 1 255px;min-width:245px;border:1px solid #d0d7de;border-radius:6px;padding:12px;margin:0;background:#fafbfc;text-align:left\"><div style=\"font-size:13.5px;font-weight:bold;color:#1d6fa5;margin:0 0 8px 0\">'+it.lbl+' &nbsp;'+it.ansHdr+'</div><div style=\"font-size:12.5px;line-height:1.6\">'+it.sh+'</div></div>';}).join('');return{question_html:'<div style=\"width:100%;display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;margin:8px 0 0 0;padding:0\">'+qc+'</div>',answer_html:'<div style=\"width:100%;display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;margin:0;padding:0;align-items:stretch\">'+ac+'</div>'};})()"
+    },
+    "question_html": {
+      "formula": "data.question_html"
+    },
+    "answer_html": {
+      "formula": "data.answer_html"
+    }
+  },
+  "question": "Identify the common ratio for each geometric sequence and write the next three terms:<br>{question_html}",
+  "answer": "{answer_html}"
+},
+{
+  "id": "ALG 9.5 A",
+  "type": "template",
+  "objective": "Writing Explicit Formulas and Finding the nth Term of Geometric Sequences",
+  "difficulty": "advanced",
+  "variables": {
+    "data": {
+      "formula": "(function(){function gcd(x,y){x=Math.abs(x);y=Math.abs(y);while(y){var t=y;y=x%y;x=t;}return x;}function rc(a){return a[Math.floor(Math.random()*a.length)];}function fTex(n,d){if(d<0){n=-n;d=-d;}var g=gcd(n,d);n/=g;d/=g;if(d===1)return String(n);return(n<0?'-':'')+'\\\\frac{'+Math.abs(n)+'}{'+d+'}';}function wrapR(s){return(s.charAt(0)==='-'||s.indexOf('\\\\frac')!==-1)?'\\\\left('+s+'\\\\right)':s;}var uPool=[-9,-8,-6,-5,-4,-3,-2,2,3,4,5,6,8,9];function buildCard(lbl,u1,p,q){var rT=fTex(p,q),t1=String(u1),t2=fTex(u1*p,q),t3=fTex(u1*p*p,q*q),t10=fTex(u1*Math.pow(p,9),Math.pow(q,9)),rPar=wrapR(rT),formTex='a_n = '+u1+' \\\\cdot '+rPar+'^{n-1}',seqTex='\\\\( '+t1+', '+t2+', '+t3+', \\\\ldots \\\\)';var s1='<b>Step 1 (Identify \\\\(a_1\\\\) and common ratio \\\\(r\\\\)):</b><br>&bull; First term: \\\\(a_1 = '+u1+'\\\\)<br>&bull; Common ratio: \\\\(r = \\\\frac{'+t2+'}{'+t1+'} = '+rT+'\\\\)';var s2='<b>Step 2 (Write the explicit formula \\\\(a_n = a_1 \\\\cdot r^{n-1}\\\\)):</b><br>\\\\('+formTex+'\\\\)';var s3='<b>Step 3 (Substitute \\\\(n = 10\\\\) to find \\\\(a_{10}\\\\)):</b><br>\\\\(a_{10} = '+u1+' \\\\cdot '+rPar+'^{10-1} = '+u1+' \\\\cdot '+rPar+'^{9} = '+t10+'\\\\)';return{lbl:lbl,seqTex:seqTex,ansHdr:'\\\\('+formTex+'\\\\) &nbsp;|&nbsp; \\\\(a_{10} = '+t10+'\\\\)',sh:s1+'<br><br>'+s2+'<br><br>'+s3};}var r1=rc([-3,-2,2,3]),r2d=rc([2,3,4,5]),r3Pool=[{n:-3,d:2},{n:-2,d:3},{n:-3,d:4},{n:-4,d:3},{n:2,d:3},{n:3,d:2},{n:3,d:4},{n:4,d:3}],r3o=rc(r3Pool);var its=[buildCard('a)',rc(uPool),r1,1),buildCard('b)',rc(uPool),1,r2d),buildCard('c)',rc(uPool),r3o.n,r3o.d)];var qc=its.map(function(it){return'<div style=\"flex:1 1 215px;min-width:205px;margin:0;padding:0;display:flex;align-items:center;justify-content:flex-start;text-align:left;font-size:15px\"><b>'+it.lbl+'</b>&nbsp;&nbsp;'+it.seqTex+'</div>';}).join('');var ac=its.map(function(it){return'<div style=\"flex:1 1 265px;min-width:250px;border:1px solid #d0d7de;border-radius:6px;padding:12px;margin:0;background:#fafbfc;text-align:left\"><div style=\"font-size:13.5px;font-weight:bold;color:#1d6fa5;margin:0 0 8px 0\">'+it.lbl+' &nbsp;'+it.ansHdr+'</div><div style=\"font-size:12.5px;line-height:1.6\">'+it.sh+'</div></div>';}).join('');return{question_html:'<div style=\"width:100%;display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;margin:8px 0 0 0;padding:0\">'+qc+'</div>',answer_html:'<div style=\"width:100%;display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;margin:0;padding:0;align-items:stretch\">'+ac+'</div>'};})()"
+    },
+    "question_html": {
+      "formula": "data.question_html"
+    },
+    "answer_html": {
+      "formula": "data.answer_html"
+    }
+  },
+  "question": "For each geometric sequence, write a formula for the \\(n\\)th term and find the 10th term:<br>{question_html}",
+  "answer": "{answer_html}"
+}
     ],
     "10 Polynomials": [
       {
