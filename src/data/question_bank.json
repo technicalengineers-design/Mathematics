@@ -10652,7 +10652,7 @@
   "answer": "{answer_html}"
 },
 {
-  "id": "ALG 9.3",
+  "id": "ALG 9.3a",
   "type": "template",
   "objective": "Writing and Graphing Exponential Equations from a Table",
   "difficulty": "basic",
@@ -10670,150 +10670,67 @@
   "question": "{question_html}",
   "answer": "{answer_html}"
 },
+{
+  "id": "ALG 9.3 b",
+  "type": "template",
+  "objective": "Writing Exponential Equations from Two Points",
+  "difficulty": "intermediate",
+  "variables": {
+    "data": {
+      "formula": "(function(){function gcd(x,y){x=Math.abs(x);y=Math.abs(y);while(y){var t=y;y=x%y;x=t;}return x;}function rc(a){return a[Math.floor(Math.random()*a.length)];}function fTex(n,d){if(d<0){n=-n;d=-d;}var g=gcd(n,d);n/=g;d/=g;if(d===1)return String(n);return(n<0?'-':'')+'\\\\frac{'+Math.abs(n)+'}{'+d+'}';}function ptValTex(a,b,x){return x>=0?String(a*Math.pow(b,x)):fTex(a,Math.pow(b,-x));}var a=rc([-8,-6,-5,-4,-3,-2,2,3,4,5,6,8]),b=rc([2,3,4,5]),x1=rc([-2,-1,1,2]),x2=rc([-2,-1,1,2,3].filter(function(v){return v!==x1&&v!==0&&Math.abs(v-x1)<=3;}));if(x2<x1){var tmp=x1;x1=x2;x2=tmp;}var y1T=ptValTex(a,b,x1),y2T=ptValTex(a,b,x2),dx=x2-x1,bPow=Math.pow(b,dx),x1Sub=x1<0?'('+x1+')':String(x1),y1Par=y1T.indexOf('\\\\frac')!==-1?'\\\\left('+y1T+'\\\\right)':y1T;var eqTex='\\\\( y = '+a+'('+b+')^x \\\\)';var s1='<b>Step 1 (Substitute both points into \\\\(y = a(b)^x\\\\)):</b><br>Using \\\\(('+x1+', '+y1T+')\\\\): &nbsp;\\\\('+y1T+' = a(b)^{'+x1+'}\\\\)<br>Using \\\\(('+x2+', '+y2T+')\\\\): &nbsp;\\\\('+y2T+' = a(b)^{'+x2+'}\\\\)';var rootStep=dx===1?'Since the exponent is \\\\(1\\\\), \\\\(b = '+b+'\\\\).':'Take the '+(dx===2?'square':(dx===3?'cube':dx+'th'))+' root of both sides: &nbsp;\\\\(b = \\\\sqrt'+(dx===2?'':'['+dx+']')+'{'+bPow+'} = '+b+'\\\\).';var s2='<b>Step 2 (Divide the second equation by the first to eliminate \\\\(a\\\\) and solve for \\\\(b\\\\)):</b><br>\\\\(\\\\frac{'+y2T+'}{'+y1T+'} = \\\\frac{a(b)^{'+x2+'}}{a(b)^{'+x1+'}} \\implies '+bPow+' = b^{'+x2+' - '+x1Sub+'} \\implies b^{'+dx+'} = '+bPow+'\\\\)<br>'+rootStep;var bX1Tex=x1>=0?String(Math.pow(b,x1)):fTex(1,Math.pow(b,-x1)),solveAStep=x1>=0?'\\\\(a = \\\\frac{'+y1T+'}{'+bX1Tex+'} = '+a+'\\\\)':'\\\\(a = '+y1Par+' \\\\cdot '+Math.pow(b,-x1)+' = '+a+'\\\\)';var s3='<b>Step 3 (Substitute \\\\(b = '+b+'\\\\) back into the first equation to find \\\\(a\\\\)):</b><br>\\\\('+y1T+' = a('+b+')^{'+x1+'} \\implies '+y1T+' = a\\\\left('+bX1Tex+'\\\\right) \\implies '+solveAStep+'\\\\)';var s4='<b>Step 4 (Write the final exponential equation):</b><br>Substitute \\\\(a = '+a+'\\\\) and \\\\(b = '+b+'\\\\) into \\\\(y = a(b)^x\\\\): &nbsp;'+eqTex;return{question_html:'<div style=\"margin:6px 0 0 0;padding:0;text-align:left;font-size:15px;line-height:1.5\">Write an exponential equation that passes through the points \\\\(('+x1+', '+y1T+')\\\\) and \\\\(('+x2+', '+y2T+')\\\\).</div>',answer_html:'<div style=\"display:inline-block;border:1px solid #d0d7de;border-radius:6px;padding:12px;margin:0;background:#fafbfc;text-align:left\"><div style=\"font-size:14px;font-weight:bold;color:#1d6fa5;margin:0 0 8px 0\">Answer: '+eqTex+'</div><div style=\"font-size:12.5px;line-height:1.65\">'+s1+'<br><br>'+s2+'<br><br>'+s3+'<br><br>'+s4+'</div></div>'};})()"
+    },
+    "question_html": {
+      "formula": "data.question_html"
+    },
+    "answer_html": {
+      "formula": "data.answer_html"
+    }
+  },
+  "question": "{question_html}",
+  "answer": "{answer_html}"
+},
+{
+  "id": "ALG 9.3 Ia Growth",
+  "type": "template",
+  "objective": "Writing and Evaluating Compound Interest Exponential Models",
+  "difficulty": "intermediate",
+  "variables": {
+    "data": {
+      "formula": "(function(){function rc(a){return a[Math.floor(Math.random()*a.length)];}function fmtInt(n){return n.toString().replace(/\\B(?=(\\d{3})+(?!\\d))/g,',');}function fmtMoney(n){var parts=n.toFixed(2).split('.');parts[0]=parts[0].replace(/\\B(?=(\\d{3})+(?!\\d))/g,',');return '$'+parts.join('.');}var cost=rc([1000,1250,1500,1750,2000,2250,2500,2750,3000,3250,3500,3750,4000,4250,4500,5000]),r=rc([2.5,2.6,2.7,2.8,2.9,3.1,3.2,3.3,3.4,3.5,3.6,3.7,3.8]),t=2+Math.floor(Math.random()*6),rDec=Number((r/100).toFixed(4)),qRate=Number((rDec/4).toFixed(6)),base=Number((1+qRate).toFixed(6)),exp4t=4*t,powVal=Math.pow(base,exp4t),A=Math.round(cost*powVal*100)/100,costStr=fmtInt(cost),ansMoney=fmtMoney(A),powDisp=Number(powVal.toFixed(6));var eqTex='\\\\( A(t) = '+costStr+'('+base+')^{4t} \\\\)';var s1='<b>Step 1 (Identify the principal \\\\(P\\\\), annual rate \\\\(r\\\\), and compounding periods \\\\(n\\\\)):</b><br>&bull; Principal: \\\\(P = '+costStr+'\\\\)<br>&bull; Annual interest rate: \\\\(r = '+r+'\\\\% = '+rDec+'\\\\)<br>&bull; Compounded quarterly: \\\\(n = 4\\\\) times per year';var s2='<b>Step 2 (Calculate the quarterly growth factor \\\\(1 + \\\\frac{r}{n}\\\\)):</b><br>\\\\(1 + \\\\frac{'+rDec+'}{4} = 1 + '+qRate+' = '+base+'\\\\)';var s3='<b>Step 3 (Write the compound interest function \\\\(A(t) = P\\\\left(1 + \\\\frac{r}{n}\\\\right)^{nt}\\\\)):</b><br>'+eqTex;var s4='<b>Step 4 (Evaluate the function at \\\\(t = '+t+'\\\\) years):</b><br>\\\\(A('+t+') = '+costStr+'('+base+')^{4('+t+')} = '+costStr+'('+base+')^{'+exp4t+'} \\\\approx '+costStr+'('+powDisp+') \\\\approx \\\\text{'+ansMoney+'}\\\\)';var qHtml='<div style=\"margin:6px 0 0 0;padding:0;text-align:left;font-size:15px;line-height:1.5\">You purchase a certificate of deposit (CD) for $'+costStr+' that pays '+r+'% interest compounded quarterly. Write an exponential function to model the value of the CD after \\\\(t\\\\) years and use it to find the value of the CD after '+t+' years.</div>';var aHtml='<div style=\"display:inline-block;border:1px solid #d0d7de;border-radius:6px;padding:12px;margin:0;background:#fafbfc;text-align:left\"><div style=\"font-size:14px;font-weight:bold;color:#1d6fa5;margin:0 0 8px 0\">Answer: '+eqTex+' &nbsp;|&nbsp; Value after '+t+' years: '+ansMoney+'</div><div style=\"font-size:12.5px;line-height:1.65\">'+s1+'<br><br>'+s2+'<br><br>'+s3+'<br><br>'+s4+'</div></div>';return{question_html:qHtml,answer_html:aHtml};})()"
+    },
+    "question_html": {
+      "formula": "data.question_html"
+    },
+    "answer_html": {
+      "formula": "data.answer_html"
+    }
+  },
+  "question": "{question_html}",
+  "answer": "{answer_html}"
+},
+{
+  "id": "ALG 9.3 Ib Decay",
+  "type": "template",
+  "objective": "Writing and Evaluating Exponential Decay Models",
+  "difficulty": "intermediate",
+  "variables": {
+    "data": {
+      "formula": "(function(){function rc(a){return a[Math.floor(Math.random()*a.length)];}function fmtInt(n){return n.toString().replace(/\\B(?=(\\d{3})+(?!\\d))/g,',');}function fmtMoney(n){var parts=n.toFixed(2).split('.');parts[0]=parts[0].replace(/\\B(?=(\\d{3})+(?!\\d))/g,',');return '$'+parts.join('.');}var cost=rc([20000,22000,25000,31000,37000,41000,45000,50000]),r=9+Math.floor(Math.random()*17),t=2+Math.floor(Math.random()*6),rDec=Number((r/100).toFixed(2)),base=Number((1-rDec).toFixed(2)),powVal=Math.pow(base,t),A=Math.round(cost*powVal*100)/100,costStr=fmtInt(cost),ansMoney=fmtMoney(A),powDisp=Number(powVal.toFixed(6));var eqTex='\\\\( A(t) = '+costStr+'('+base+')^t \\\\)';var s1='<b>Step 1 (Identify the initial value \\\\(a\\\\) and decay rate \\\\(r\\\\)):</b><br>&bull; Initial value: \\\\(a = '+costStr+'\\\\)<br>&bull; Annual depreciation rate: \\\\(r = '+r+'\\\\% = '+rDec+'\\\\)';var s2='<b>Step 2 (Calculate the decay factor \\\\(b = 1 - r\\\\)):</b><br>\\\\(b = 1 - '+rDec+' = '+base+'\\\\)';var s3='<b>Step 3 (Write the exponential decay function \\\\(A(t) = a(1 - r)^t\\\\)):</b><br>'+eqTex;var s4='<b>Step 4 (Evaluate the function at \\\\(t = '+t+'\\\\) years):</b><br>\\\\(A('+t+') = '+costStr+'('+base+')^{'+t+'} \\\\approx '+costStr+'('+powDisp+') \\\\approx \\\\text{'+ansMoney+'}\\\\)';var qHtml='<div style=\"margin:6px 0 0 0;padding:0;text-align:left;font-size:15px;line-height:1.5\">You bought a car for $'+costStr+'. The value of the car depreciates by '+r+'% each year. Write an exponential function to model the value of the car after \\\\(t\\\\) years and use it to find the value of the car after '+t+' years.</div>';var aHtml='<div style=\"display:inline-block;border:1px solid #d0d7de;border-radius:6px;padding:12px;margin:0;background:#fafbfc;text-align:left\"><div style=\"font-size:14px;font-weight:bold;color:#1d6fa5;margin:0 0 8px 0\">Answer: '+eqTex+' &nbsp;|&nbsp; Value after '+t+' years: '+ansMoney+'</div><div style=\"font-size:12.5px;line-height:1.65\">'+s1+'<br><br>'+s2+'<br><br>'+s3+'<br><br>'+s4+'</div></div>';return{question_html:qHtml,answer_html:aHtml};})()"
+    },
+    "question_html": {
+      "formula": "data.question_html"
+    },
+    "answer_html": {
+      "formula": "data.answer_html"
+    }
+  },
+  "question": "{question_html}",
+  "answer": "{answer_html}"
+},
 
 
 
-      {
-        "id": "ALG1-9.3-I1",
-        "type": "template",
-        "objective": "Writing Exponential Equations",
-        "difficulty": "intermediate",
-        "variables": {
-          "a": {
-            "min": -10,
-            "max": 10,
-            "exclude": [
-              0,
-              1,
-              -1
-            ]
-          },
-          "b": {
-            "min": 2,
-            "max": 7
-          },
-          "x1": {
-            "min": -2,
-            "max": 2,
-            "exclude": [
-              0
-            ]
-          },
-          "x2": {
-            "min": -3,
-            "max": 3,
-            "exclude": [
-              "x1"
-            ]
-          },
-          "y1": {
-            "formula": "a*b**(x1)",
-            "format": "fraction"
-          },
-          "y2": {
-            "formula": "a*b**(x2)",
-            "format": "fraction"
-          }
-        },
-        "question": "Write an exponential equation that passes through the points \\( ({x1}, {y1}) \\) and \\( ({x2}, {y2}) \\).",
-        "answer": "\\( y = {a}\\cdot{b}^x \\)"
-      },
-      {
-        "id": "ALG1-9.3-I2",
-        "type": "template",
-        "objective": "Writing Exponential Equations",
-        "difficulty": "intermediate",
-        "variables": {
-          "cost": {
-            "values": [
-              20000,
-              22000,
-              25000,
-              31000,
-              37000,
-              41000,
-              45000,
-              50000
-            ]
-          },
-          "r": {
-            "min": 9,
-            "max": 25
-          },
-          "t": {
-            "min": 2,
-            "max": 7
-          },
-          "base": {
-            "formula": "1 - r/100"
-          },
-          "A": {
-            "formula": "Math.round(cost*(base)**t * 100)/100",
-            "format": "decimal"
-          }
-        },
-        "question": "You bought a car for ${cost}. The value of the car depreciates by {r}% each year. Write an exponential function to model the value of the car after t years and use it to find the value of the car after {t} years.",
-        "answer": "\\( A(t) = {cost}({base})^t \\) and \\( A({t}) = ${A} \\)"
-      },
-      {
-        "id": "ALG1-9.3-I3",
-        "type": "template",
-        "objective": "Writing Exponential Equations",
-        "difficulty": "intermediate",
-        "variables": {
-          "cost": {
-            "values": [
-              1000,
-              1250,
-              1500,
-              1750,
-              2000,
-              2250,
-              2500,
-              2750,
-              3000,
-              3250,
-              3500,
-              3750,
-              4000,
-              4250,
-              4500,
-              5000
-            ]
-          },
-          "r": {
-            "values": [
-              2.5,
-              2.6,
-              2.7,
-              2.8,
-              2.9,
-              3.1,
-              3.2,
-              3.3,
-              3.4,
-              3.5,
-              3.6,
-              3.7,
-              3.8
-            ],
-            "format": "decimal"
-          },
-          "t": {
-            "min": 2,
-            "max": 7
-          },
-          "base": {
-            "formula": "1 + r/(400)"
-          },
-          "A": {
-            "formula": "Math.round(cost*(base)**(4*t) * 100)/100",
-            "format": "decimal"
-          }
-        },
-        "question": "You purchace a certificate of deposit (CD) for ${cost} that pays {r}% interest compounded quarterly. Write an exponential function to model the value of the CD after t years and use it to find the value of the CD after {t} years.",
-        "answer": "\\( A(t) = {cost}({base})^t \\) and \\( A({t}) = ${A} \\)"
-      },
+
       {
         "id": "ALG1-9.5-B1",
         "type": "template",
