@@ -10651,53 +10651,28 @@
   "question": "{question_html}",
   "answer": "{answer_html}"
 },
+{
+  "id": "ALG 9.3",
+  "type": "template",
+  "objective": "Writing and Graphing Exponential Equations from a Table",
+  "difficulty": "basic",
+  "variables": {
+    "data": {
+      "formula": "(function(){function gcd(x,y){x=Math.abs(x);y=Math.abs(y);while(y){var t=y;y=x%y;x=t;}return x;}function rc(a){return a[Math.floor(Math.random()*a.length)];}function fTex(n,d){if(d<0){n=-n;d=-d;}var g=gcd(n,d);n/=g;d/=g;if(d===1)return String(n);return(n<0?'-':'')+'\\\\frac{'+Math.abs(n)+'}{'+d+'}';}var a=rc([-5,-4,-3,-2,2,3,4,5]),b=rc([2,3,4]),y1T=fTex(a,b*b),y2T=fTex(a,b),y3T=String(a),y4T=String(a*b),y5T=String(a*b*b);var yMax=Math.max(12,Math.abs(a*b)+2),yMin=-yMax;function grid(m,u){var s=260,p=12,tot=284,sx=s/8,sy=s/(yMax-yMin),cx=p+4*sx,cy=p+yMax*sy;function tx(x){return(cx+x*sx).toFixed(1);}function ty(y){return(cy-y*sy).toFixed(1);}var o='<svg width=\"'+tot+'\" height=\"'+tot+'\" viewBox=\"0 0 '+tot+' '+tot+'\" style=\"display:block;margin:0;padding:0;background:#fff\"><defs><clipPath id=\"c_'+u+'\"><rect x=\"'+p+'\" y=\"'+p+'\" width=\"'+s+'\" height=\"'+s+'\"/></clipPath></defs>';for(var i=-4;i<=4;i++){var gx=tx(i),ax=i===0;o+='<line x1=\"'+gx+'\" y1=\"'+p+'\" x2=\"'+gx+'\" y2=\"'+(p+s)+'\" stroke=\"'+(ax?'#202b36':'#d8e0e8')+'\" stroke-width=\"'+(ax?'1.8':'0.9')+'\"/>';}var yStep=yMax>14?2:1;for(var j=yMin;j<=yMax;j+=yStep){var gy=ty(j),ay=j===0;o+='<line x1=\"'+p+'\" y1=\"'+gy+'\" x2=\"'+(p+s)+'\" y2=\"'+gy+'\" stroke=\"'+(ay?'#202b36':'#d8e0e8')+'\" stroke-width=\"'+(ay?'1.8':'0.9')+'\"/>';}o+='<polygon points=\"'+cx+','+(p-5)+' '+(cx-3.5)+','+(p+3)+' '+(cx+3.5)+','+(p+3)+'\" fill=\"#202b36\"/><polygon points=\"'+cx+','+(p+s+5)+' '+(cx-3.5)+','+(p+s-3)+' '+(cx+3.5)+','+(p+s-3)+'\" fill=\"#202b36\"/><polygon points=\"'+(p+s+5)+','+cy+' '+(p+s-3)+','+(cy-3.5)+' '+(p+s-3)+','+(cy+3.5)+'\" fill=\"#202b36\"/><polygon points=\"'+(p-5)+','+cy+' '+(p+3)+','+(cy-3.5)+' '+(p+3)+','+(cy+3.5)+'\" fill=\"#202b36\"/>';if(m==='s'){o+='<g clip-path=\"url(#c_'+u+')\">';o+='<line x1=\"'+p+'\" y1=\"'+cy+'\" x2=\"'+(p+s)+'\" y2=\"'+cy+'\" stroke=\"#15803d\" stroke-width=\"1.6\" stroke-dasharray=\"5,4\"/>';var pts=[];for(var x=-4;x<=4;x+=0.08){var y=a*Math.pow(b,x);if(y>=yMin-2&&y<=yMax+2)pts.push(tx(x)+','+ty(y));}o+='<polyline fill=\"none\" stroke=\"#1d6fa5\" stroke-width=\"2.5\" points=\"'+pts.join(' ')+'\"/>';var kPts=[[-1,a/b],[0,a],[1,a*b]];for(var k=0;k<kPts.length;k++){o+='<circle cx=\"'+tx(kPts[k][0])+'\" cy=\"'+ty(kPts[k][1])+'\" r=\"4\" fill=\"#d9383a\" stroke=\"#fff\" stroke-width=\"1.2\"/>';}o+='</g>';var l0y=Number(ty(a))+(a>0?-7:13),l1y=Number(ty(a*b))+4;o+='<text x=\"'+(Number(tx(0))+6)+'\" y=\"'+l0y+'\" font-family=\"Arial,sans-serif\" font-size=\"10\" font-weight=\"bold\" fill=\"#b82527\">(0, '+a+')</text><text x=\"'+(Number(tx(1))+6)+'\" y=\"'+l1y+'\" font-family=\"Arial,sans-serif\" font-size=\"10\" font-weight=\"bold\" fill=\"#b82527\">(1, '+(a*b)+')</text>';}return o+'</svg>';}var tbl='<table border=\"1\" cellpadding=\"6\" style=\"border-collapse:collapse;text-align:center;margin:0 0 10px 0\"><tr><th>\\\\(x\\\\)</th><td>\\\\(-2\\\\)</td><td>\\\\(-1\\\\)</td><td>\\\\(0\\\\)</td><td>\\\\(1\\\\)</td><td>\\\\(2\\\\)</td></tr><tr><th>\\\\(y\\\\)</th><td>\\\\('+y1T+'\\\\)</td><td>\\\\('+y2T+'\\\\)</td><td>\\\\('+y3T+'\\\\)</td><td>\\\\('+y4T+'\\\\)</td><td>\\\\('+y5T+'\\\\)</td></tr></table>';var eqTex='\\\\( y = '+a+'('+b+')^x \\\\)';var s1='<b>Step 1 (Find the initial value \\\\(a\\\\) from the \\\\(y\\\\)-intercept):</b><br>When \\\\(x = 0\\\\), the table gives \\\\(y = '+a+'\\\\), so \\\\(a = '+a+'\\\\).',s2='<b>Step 2 (Find the common ratio \\\\(b\\\\)):</b><br>Divide consecutive \\\\(y\\\\)-values as \\\\(x\\\\) increases by \\\\(1\\\\): &nbsp;\\\\(b = \\\\frac{'+(a*b)+'}{'+a+'} = '+b+'\\\\).',s3='<b>Step 3 (Write the equation &amp; sketch the graph):</b><br>Substitute \\\\(a = '+a+'\\\\) and \\\\(b = '+b+'\\\\) into \\\\(y = a(b)^x\\\\) to get '+eqTex+'. Plot the key points \\\\((-1, '+y2T+')\\\\), \\\\((0, '+a+')\\\\), and \\\\((1, '+(a*b)+')\\\\) along with the horizontal asymptote \\\\(y = 0\\\\).';return{question_html:'<div style=\"margin:6px 0 0 0;padding:0;text-align:left\"><div style=\"font-size:15px;margin:0 0 8px 0;line-height:1.45\">Write an exponential equation for the table given, then sketch its graph on the coordinate grid provided.</div>'+tbl+grid('q','q_93')+'</div>',answer_html:'<div style=\"display:inline-block;border:1px solid #d0d7de;border-radius:6px;padding:12px;margin:0;background:#fafbfc;text-align:left\"><div style=\"font-size:14px;font-weight:bold;color:#1d6fa5;margin:0 0 8px 0\">Answer: '+eqTex+'</div><div style=\"font-size:12.5px;line-height:1.6;margin:0 0 10px 0\">'+s1+'<br><br>'+s2+'<br><br>'+s3+'</div>'+grid('s','a_93')+'</div>'};})()"
+    },
+    "question_html": {
+      "formula": "data.question_html"
+    },
+    "answer_html": {
+      "formula": "data.answer_html"
+    }
+  },
+  "question": "{question_html}",
+  "answer": "{answer_html}"
+},
 
 
 
-
-      {
-        "id": "ALG1-9.3-B1",
-        "type": "template",
-        "objective": "Writing Exponential Equations",
-        "difficulty": "basic",
-        "variables": {
-          "a": {
-            "min": -10,
-            "max": 10,
-            "exclude": [
-              0,
-              1,
-              -1
-            ]
-          },
-          "b": {
-            "min": 2,
-            "max": 6
-          },
-          "y1": {
-            "formula": "a*b**(-2)",
-            "format": "fraction"
-          },
-          "y2": {
-            "formula": "a*b**(-1)",
-            "format": "fraction"
-          },
-          "y3": {
-            "formula": "a*b**(0)",
-            "format": "fraction"
-          },
-          "y4": {
-            "formula": "a*b**(1)",
-            "format": "fraction"
-          },
-          "y5": {
-            "formula": "a*b**(2)",
-            "format": "fraction"
-          }
-        },
-        "question": "Write an exponential equation for the table given. <br> <br><table border='1' style='border-collapse:collapse; text-align:center;'><tr><th>\\( x \\)</th><td>\\(-2\\)</td><td>\\(-1\\)</td><td>\\(0\\)</td><td>\\(1\\)</td><td>\\(2\\)</td></tr><tr><th>\\(y\\)</th><td>\\({y1}\\)</td><td>\\({y2}\\)</td><td>\\({y3}\\)</td><td>\\({y4}\\)</td><td>\\({y5}\\)</td></tr></table>",
-        "answer": "\\( y = {a}\\cdot{b}^x \\)"
-      },
       {
         "id": "ALG1-9.3-I1",
         "type": "template",
