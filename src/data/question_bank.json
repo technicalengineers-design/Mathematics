@@ -10632,93 +10632,29 @@
   "question": "Use the parent exponential graph provided on each coordinate grid to sketch the transformed function:<br>{question_html}",
   "answer": "{answer_html}"
 },
+{
+  "id": "ALG 9.2 A",
+  "type": "template",
+  "objective": "Transformations of Exponential Functions",
+  "difficulty": "advanced",
+  "variables": {
+    "data": {
+      "formula": "(function(){function rc(a){return a[Math.floor(Math.random()*a.length)];}function subW(n){return n<0?'('+n+')':String(n);}var a=rc([-2,-1,1,2]),b=rc([2,3,4]),c=rc([-1,1]),h=rc([-5,-4,-3,-2,-1,1,2,3,4,5]),k=rc([-4,-3,-2,-1,1,2,3,4]);while(a+k<-9||a+k>9||a*b+k<-10||a*b+k>10){k=rc([-4,-3,-2,-1,1,2,3,4]);}var p1x=-h,p1y=a+k,p2x=-h+c,p2y=a*b+k;function grid(u){var s=260,p=12,tot=284,sx=s/16,sy=s/24,cx=p+8*sx,cy=p+12*sy;function tx(x){return(cx+x*sx).toFixed(1);}function ty(y){return(cy-y*sy).toFixed(1);}var o='<svg width=\"'+tot+'\" height=\"'+tot+'\" viewBox=\"0 0 '+tot+' '+tot+'\" style=\"display:block;margin:0;padding:0;background:#fff\"><defs><clipPath id=\"c_'+u+'\"><rect x=\"'+p+'\" y=\"'+p+'\" width=\"'+s+'\" height=\"'+s+'\"/></clipPath></defs>';for(var i=-8;i<=8;i++){var gx=tx(i),ax=i===0;o+='<line x1=\"'+gx+'\" y1=\"'+p+'\" x2=\"'+gx+'\" y2=\"'+(p+s)+'\" stroke=\"'+(ax?'#202b36':'#d8e0e8')+'\" stroke-width=\"'+(ax?'1.8':'0.9')+'\"/>';}for(var j=-12;j<=12;j++){var gy=ty(j),ay=j===0;o+='<line x1=\"'+p+'\" y1=\"'+gy+'\" x2=\"'+(p+s)+'\" y2=\"'+gy+'\" stroke=\"'+(ay?'#202b36':'#d8e0e8')+'\" stroke-width=\"'+(ay?'1.8':'0.9')+'\"/>';}o+='<polygon points=\"'+cx+','+(p-5)+' '+(cx-3.5)+','+(p+3)+' '+(cx+3.5)+','+(p+3)+'\" fill=\"#202b36\"/><polygon points=\"'+cx+','+(p+s+5)+' '+(cx-3.5)+','+(p+s-3)+' '+(cx+3.5)+','+(p+s-3)+'\" fill=\"#202b36\"/><polygon points=\"'+(p+s+5)+','+cy+' '+(p+s-3)+','+(cy-3.5)+' '+(p+s-3)+','+(cy+3.5)+'\" fill=\"#202b36\"/><polygon points=\"'+(p-5)+','+cy+' '+(p+3)+','+(cy-3.5)+' '+(p+3)+','+(cy+3.5)+'\" fill=\"#202b36\"/><g clip-path=\"url(#c_'+u+')\">';o+='<line x1=\"'+p+'\" y1=\"'+ty(k)+'\" x2=\"'+(p+s)+'\" y2=\"'+ty(k)+'\" stroke=\"#15803d\" stroke-width=\"1.6\" stroke-dasharray=\"5,4\"/>';var pts=[];for(var x=-8;x<=8;x+=0.1){var y=a*Math.pow(b,c*(x+h))+k;if(y>=-14&&y<=14)pts.push(tx(x)+','+ty(y));}o+='<polyline fill=\"none\" stroke=\"#1d6fa5\" stroke-width=\"2.5\" points=\"'+pts.join(' ')+'\"/><circle cx=\"'+tx(p1x)+'\" cy=\"'+ty(p1y)+'\" r=\"4.2\" fill=\"#d9383a\" stroke=\"#fff\" stroke-width=\"1.2\"/><circle cx=\"'+tx(p2x)+'\" cy=\"'+ty(p2y)+'\" r=\"4.2\" fill=\"#d9383a\" stroke=\"#fff\" stroke-width=\"1.2\"/></g>';var l1x=Number(tx(p1x))+(p1x>=5?-48:6),l1y=Number(ty(p1y))+(a<0?13:-7),l2x=Number(tx(p2x))+(p2x>=5?-48:6),l2y=Number(ty(p2y))+4;o+='<text x=\"'+l1x+'\" y=\"'+l1y+'\" font-family=\"Arial,sans-serif\" font-size=\"10\" font-weight=\"bold\" fill=\"#b82527\">('+p1x+', '+p1y+')</text><text x=\"'+l2x+'\" y=\"'+l2y+'\" font-family=\"Arial,sans-serif\" font-size=\"10\" font-weight=\"bold\" fill=\"#b82527\">('+p2x+', '+p2y+')</text><text x=\"'+(p+6)+'\" y=\"'+(Number(ty(k))+(k>=10?12:-5))+'\" font-family=\"Arial,sans-serif\" font-size=\"10\" font-weight=\"bold\" fill=\"#15803d\">y = '+k+'</text></svg>';return o;}var aStr=a===1?'':(a===-1?'-':String(a)),hStr=h>0?(' + '+h):(' - '+Math.abs(h)),kStr=k>0?(' + '+k):(' - '+Math.abs(k)),expStr=c===1?('x'+hStr):('-(x'+hStr+')'),eqTex='\\\\( g(x) = '+aStr+'('+b+')^{'+expStr+'}'+kStr+' \\\\)';var tList=['&bull; <b>Parent function:</b> \\\\(f(x) = '+b+'^x\\\\)'];if(a<0)tList.push('&bull; <b>Reflection:</b> Reflected across the \\\\(x\\\\)-axis (\\\\(a = '+a+' < 0\\\\))');if(Math.abs(a)>1)tList.push('&bull; <b>Dilation:</b> Vertical stretch by a factor of \\\\('+Math.abs(a)+'\\\\)');if(c===-1)tList.push('&bull; <b>Reflection:</b> Reflected across the \\\\(y\\\\)-axis (\\\\(c = -1\\\\))');tList.push('&bull; <b>Horizontal shift:</b> '+(h>0?'Left ':'Right ')+Math.abs(h)+' units');tList.push('&bull; <b>Vertical shift:</b> '+(k>0?'Up ':'Down ')+Math.abs(k)+' units');var s1='<b>Step 1 (Identify \\\\(k\\\\) from the horizontal asymptote):</b><br>The horizontal asymptote is \\\\(y = '+k+'\\\\), so \\\\(k = '+k+'\\\\).',s2='<b>Step 2 (Find \\\\(a\\\\) using the anchor point \\\\(('+p1x+', '+p1y+')\\\\) where the exponent equals \\\\(0\\\\)):</b><br>At \\\\(x = '+p1x+'\\\\), \\\\(g('+p1x+') = a('+b+')^0 + '+subW(k)+' = a + '+subW(k)+' = '+p1y+' \\\\implies a = '+p1y+' - '+subW(k)+' = '+a+'\\\\).',s3='<b>Step 3 (Find \\\\(b\\\\), \\\\(c\\\\), and \\\\(h\\\\) using the second point \\\\(('+p2x+', '+p2y+')\\\\)):</b><br>Since the exponent is \\\\(0\\\\) at \\\\(x = '+p1x+'\\\\), the horizontal shift gives \\\\(x '+hStr+' = 0\\\\). Moving \\\\(1\\\\) unit '+(c===1?'right':'left')+' to \\\\(x = '+p2x+'\\\\) gives exponent \\\\(1\\\\) (so \\\\(c = '+c+'\\\\)):<br>\\\\('+a+'('+b+')^1 + '+subW(k)+' = '+p2y+' \\\\implies '+a+'b = '+(p2y-k)+' \\\\implies b = '+b+'\\\\).',s4='<b>Step 4 (Summary of transformations &amp; final equation):</b><br>'+tList.join('<br>')+'<br>Equation: '+eqTex;return{question_html:'<div style=\"margin:6px 0 0 0;padding:0;text-align:left\"><div style=\"font-size:15px;margin:0 0 8px 0;line-height:1.45\">Use key points from the graph to determine the transformations from the parent function and write the equation for the graph given.</div>'+grid('q_a1')+'</div>',answer_html:'<div style=\"display:inline-block;border:1px solid #d0d7de;border-radius:6px;padding:12px;margin:0;background:#fafbfc;text-align:left\"><div style=\"font-size:14px;font-weight:bold;color:#1d6fa5;margin:0 0 8px 0\">Answer: '+eqTex+'</div><div style=\"font-size:12.5px;line-height:1.6\">'+s1+'<br><br>'+s2+'<br><br>'+s3+'<br><br>'+s4+'</div></div>'};})()"
+    },
+    "question_html": {
+      "formula": "data.question_html"
+    },
+    "answer_html": {
+      "formula": "data.answer_html"
+    }
+  },
+  "question": "{question_html}",
+  "answer": "{answer_html}"
+},
 
 
 
 
-      {
-        "id": "ALG1-9.2-A1",
-        "type": "template",
-        "objective": "Transformations of Exponential Functions",
-        "difficulty": "advanced",
-        "variables": {
-          "a": {
-            "min": -2,
-            "max": 2,
-            "exclude": [
-              0
-            ]
-          },
-          "b": {
-            "min": 2,
-            "max": 4
-          },
-          "c": {
-            "min": -1,
-            "max": 1,
-            "exclude": [
-              0
-            ]
-          },
-          "h": {
-            "min": -5,
-            "max": 5,
-            "exclude": [
-              0
-            ]
-          },
-          "k": {
-            "min": -5,
-            "max": 5,
-            "exclude": [
-              0
-            ]
-          },
-          "p1x": {
-            "formula": "-h"
-          },
-          "p1y": {
-            "formula": "a + k"
-          },
-          "p2x": {
-            "formula": "-h + c"
-          },
-          "p2y": {
-            "formula": "a*b + k"
-          }
-        },
-        "draw": {
-          "window": {
-            "xMin": -15,
-            "xMax": 15,
-            "yMin": -12,
-            "yMax": 12
-          },
-          "eq1": {
-            "relation": "y = a*b^(c*(x + h)) + k",
-            "showInQuestion": true,
-            "showInAnswer": true
-          },
-          "points": [
-            {
-              "x": "p1x",
-              "y": "p1y",
-              "label": "({p1x}, {p1y})",
-              "showInQuestion": true,
-              "showInAnswer": true
-            },
-            {
-              "x": "p2x",
-              "y": "p2y",
-              "label": "({p2x}, {p2y})",
-              "showInQuestion": true,
-              "showInAnswer": true
-            }
-          ]
-        },
-        "question": "Use key points from the graph to determine the transformations from the parent function and write the equation for the graph given.",
-        "answer": "\\(g(x) = {a|coef}({b})^{{c|coef}(x {h|sign})} {k|sign}\\)"
-      },
       {
         "id": "ALG1-9.3-B1",
         "type": "template",
