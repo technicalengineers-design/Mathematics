@@ -10522,7 +10522,7 @@
   "id": "ALG 9.1 Ia",
   "type": "template",
   "objective": "Exponential Equations",
-  "difficulty": "basic",
+  "difficulty": "intermediate",
   "variables": {
     "data": {
       "formula": "(function(){\n\nfunction gcd(x, y){\n  x = Math.abs(x); y = Math.abs(y);\n  while(y){ var t = y; y = x % y; x = t; }\n  return x;\n}\n\nfunction randChoice(arr){\n  return arr[Math.floor(Math.random() * arr.length)];\n}\n\nfunction fmtFracTex(num, den){\n  var g = gcd(num, den);\n  num /= g; den /= g;\n  if(den === 1) return String(num);\n  return '\\\\frac{' + num + '}{' + den + '}';\n}\n\nfunction fmtPlainFrac(num, den){\n  var g = gcd(num, den);\n  num /= g; den /= g;\n  if(den === 1) return String(num);\n  return num + '/' + den;\n}\n\n// Positive a values (integers and simple fractions)\nvar aPool = [\n  { num: 1, den: 2 },\n  { num: 1, den: 3 },\n  { num: 3, den: 2 },\n  { num: 2, den: 1 },\n  { num: 3, den: 1 },\n  { num: 4, den: 1 }\n];\n\nvar aObj = randChoice(aPool);\nvar b = randChoice([2, 3, 4]);\n// Keep a * b <= 12 so (1, a*b) fits cleanly inside the [-12, 12] grid\nwhile((aObj.num * b) / aObj.den > 12){\n  b = randChoice([2, 3, 4]);\n}\n\nvar aVal = aObj.num / aObj.den;\nvar p1x = 0, p1y = aVal;\nvar p2x = 1, p2y = (aObj.num * b) / aObj.den;\n\nvar aTex = fmtFracTex(aObj.num, aObj.den);\nvar p1yTex = aTex;\nvar p2yTex = fmtFracTex(aObj.num * b, aObj.den);\nvar p3yTex = fmtFracTex(aObj.num, aObj.den * b);\n\nvar p1yPlain = fmtPlainFrac(aObj.num, aObj.den);\nvar p2yPlain = fmtPlainFrac(aObj.num * b, aObj.den);\n\nfunction drawGrid(mode, uid){\n  var size = 260, pad = 12, total = 284;\n  var xMin = -6, xMax = 6, yMin = -12, yMax = 12;\n  var stepX = size / (xMax - xMin);\n  var stepY = size / (yMax - yMin);\n  var cx = pad + (0 - xMin) * stepX;\n  var cy = pad + (yMax - 0) * stepY;\n  function toX(x){ return cx + x * stepX; }\n  function toY(y){ return cy - y * stepY; }\n\n  var svg = '<svg width=\"' + total + '\" height=\"' + total + '\" viewBox=\"0 0 ' + total + ' ' + total + '\" style=\"display:block;margin:0;padding:0;background:#ffffff\">';\n  svg += '<defs><clipPath id=\"clip_' + uid + '\"><rect x=\"' + pad + '\" y=\"' + pad + '\" width=\"' + size + '\" height=\"' + size + '\"/></clipPath></defs>';\n\n  for(var gxVal = xMin; gxVal <= xMax; gxVal++){\n    var gx = toX(gxVal);\n    var isYAxis = (gxVal === 0);\n    svg += '<line x1=\"' + gx.toFixed(1) + '\" y1=\"' + pad + '\" x2=\"' + gx.toFixed(1) + '\" y2=\"' + (pad + size) + '\" stroke=\"' + (isYAxis ? '#202b36' : '#d8e0e8') + '\" stroke-width=\"' + (isYAxis ? '1.8' : '0.9') + '\"/>';\n  }\n  for(var gyVal = yMin; gyVal <= yMax; gyVal++){\n    var gy = toY(gyVal);\n    var isXAxis = (gyVal === 0);\n    svg += '<line x1=\"' + pad + '\" y1=\"' + gy.toFixed(1) + '\" x2=\"' + (pad + size) + '\" y2=\"' + gy.toFixed(1) + '\" stroke=\"' + (isXAxis ? '#202b36' : '#d8e0e8') + '\" stroke-width=\"' + (isXAxis ? '1.8' : '0.9') + '\"/>';\n  }\n\n  svg += '<polygon points=\"' + cx + ',' + (pad - 5) + ' ' + (cx - 3.5) + ',' + (pad + 3) + ' ' + (cx + 3.5) + ',' + (pad + 3) + '\" fill=\"#202b36\"/>';\n  svg += '<polygon points=\"' + cx + ',' + (pad + size + 5) + ' ' + (cx - 3.5) + ',' + (pad + size - 3) + ' ' + (cx + 3.5) + ',' + (pad + size - 3) + '\" fill=\"#202b36\"/>';\n  svg += '<polygon points=\"' + (pad + size + 5) + ',' + cy + ' ' + (pad + size - 3) + ',' + (cy - 3.5) + ' ' + (pad + size - 3) + ',' + (cy + 3.5) + '\" fill=\"#202b36\"/>';\n  svg += '<polygon points=\"' + (pad - 5) + ',' + cy + ' ' + (pad + 3) + ',' + (cy - 3.5) + ' ' + (pad + 3) + ',' + (cy + 3.5) + '\" fill=\"#202b36\"/>';\n\n  if(mode === 'solved'){\n    svg += '<g clip-path=\"url(#clip_' + uid + ')\">';\n    svg += '<line x1=\"' + pad + '\" y1=\"' + cy + '\" x2=\"' + (pad + size) + '\" y2=\"' + cy + '\" stroke=\"#15803d\" stroke-width=\"1.6\" stroke-dasharray=\"5,4\"/>';\n    var pts = [];\n    for(var sx = -6; sx <= 6; sx += 0.1){\n      var sy = aVal * Math.pow(b, sx);\n      if(sy >= -15 && sy <= 15){\n        pts.push(toX(sx).toFixed(1) + ',' + toY(sy).toFixed(1));\n      }\n    }\n    if(pts.length > 1){\n      svg += '<polyline fill=\"none\" stroke=\"#1d6fa5\" stroke-width=\"2.4\" points=\"' + pts.join(' ') + '\"/>';\n    }\n    svg += '<circle cx=\"' + toX(p1x).toFixed(1) + '\" cy=\"' + toY(p1y).toFixed(1) + '\" r=\"4\" fill=\"#d9383a\" stroke=\"#ffffff\" stroke-width=\"1.2\"/>';\n    svg += '<circle cx=\"' + toX(p2x).toFixed(1) + '\" cy=\"' + toY(p2y).toFixed(1) + '\" r=\"4\" fill=\"#d9383a\" stroke=\"#ffffff\" stroke-width=\"1.2\"/>';\n    svg += '</g>';\n\n    svg += '<text x=\"' + (toX(p1x) + 6).toFixed(1) + '\" y=\"' + (toY(p1y) - 7).toFixed(1) + '\" font-family=\"Arial,sans-serif\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#b82527\">(0, ' + p1yPlain + ')</text>';\n    svg += '<text x=\"' + (toX(p2x) + 7).toFixed(1) + '\" y=\"' + (toY(p2y) + 4).toFixed(1) + '\" font-family=\"Arial,sans-serif\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#b82527\">(1, ' + p2yPlain + ')</text>';\n  }\n\n  svg += '</svg>';\n  return svg;\n}\n\nvar eqTex = '\\\\( y = ' + aTex + '(' + b + ')^x \\\\)';\n\nvar stepsHtml = '<b>Step 1 (Find the \\\\(y\\\\)-intercept at \\\\(x = 0\\\\)):</b><br>'\n  + '\\\\(y = ' + aTex + '(' + b + ')^0 = ' + aTex + '(1) = ' + p1yTex + ' \\\\implies \\\\left(0, ' + p1yTex + '\\\\right)\\\\)<br><br>'\n  + '<b>Step 2 (Find additional key points at \\\\(x = 1\\\\) and \\\\(x = -1\\\\)):</b><br>'\n  + 'At \\\\(x = 1\\\\): &nbsp;\\\\(y = ' + aTex + '(' + b + ')^1 = ' + p2yTex + ' \\\\implies \\\\left(1, ' + p2yTex + '\\\\right)\\\\)<br>'\n  + 'At \\\\(x = -1\\\\): &nbsp;\\\\(y = ' + aTex + '(' + b + ')^{-1} = ' + aTex + ' \\\\cdot \\\\frac{1}{' + b + '} = ' + p3yTex + ' \\\\implies \\\\left(-1, ' + p3yTex + '\\\\right)\\\\)<br><br>'\n  + '<b>Step 3 (Identify the asymptote, domain, and range):</b><br>'\n  + 'Horizontal asymptote: \\\\(y = 0\\\\)<br>'\n  + 'Domain: All real numbers (\\\\(x \\\\in \\\\mathbb{R}\\\\))<br>'\n  + 'Range: \\\\(y > 0\\\\) (Since \\\\(a = ' + aTex + ' > 0\\\\) and \\\\(' + b + '^x > 0\\\\) for all \\\\(x\\\\), the curve remains strictly above the asymptote \\\\(y = 0\\\\)).';\n\nvar qHtml = '<div style=\"margin-top:6px;text-align:left\">'\n  + '<div style=\"font-size:15px;margin-bottom:10px\">Graph the function ' + eqTex + ' and state its domain and range.</div>'\n  + drawGrid('empty', 'q_exp')\n  + '</div>';\n\nvar aHtml = '<div style=\"display:inline-block;border:1px solid #d0d7de;border-radius:6px;padding:12px;background:#fafbfc;text-align:left\">'\n  + '<div style=\"font-size:14px;font-weight:bold;color:#1d6fa5;margin-bottom:8px\">Domain: All real numbers (\\\\(x \\\\in \\\\mathbb{R}\\\\)) &nbsp;|&nbsp; Range: \\\\(y > 0\\\\)</div>'\n  + '<div style=\"font-size:13px;line-height:1.6;margin-bottom:10px\">' + stepsHtml + '</div>'\n  + drawGrid('solved', 'a_exp')\n  + '</div>';\n\nreturn {\n  question_html: qHtml,\n  answer_html: aHtml\n};\n})()"
@@ -10537,136 +10537,27 @@
   "question": "{question_html}",
   "answer": "{answer_html}"
 },
+{
+  "id": "ALG 9.1 Ib",
+  "type": "template",
+  "objective": "Exponential Decay Equations",
+  "difficulty": "intermediate",
+  "variables": {
+    "data": {
+      "formula": "(function(){\n\nfunction gcd(x, y){\n  x = Math.abs(x); y = Math.abs(y);\n  while(y){ var t = y; y = x % y; x = t; }\n  return x;\n}\n\nfunction randChoice(arr){\n  return arr[Math.floor(Math.random() * arr.length)];\n}\n\nfunction fmtFracTex(num, den){\n  var g = gcd(num, den);\n  num /= g; den /= g;\n  if(den === 1) return String(num);\n  return '\\\\frac{' + num + '}{' + den + '}';\n}\n\nfunction fmtPlainFrac(num, den){\n  var g = gcd(num, den);\n  num /= g; den /= g;\n  if(den === 1) return String(num);\n  return num + '/' + den;\n}\n\n// Positive a values (integers and simple fractions)\nvar aPool = [\n  { num: 1, den: 2 },\n  { num: 3, den: 2 },\n  { num: 2, den: 1 },\n  { num: 3, den: 1 },\n  { num: 4, den: 1 }\n];\n\n// Exponential decay base b where 0 < b < 1\nvar bPool = [\n  { num: 1, den: 2 },\n  { num: 1, den: 3 },\n  { num: 1, den: 4 },\n  { num: 2, den: 3 }\n];\n\nvar aObj = randChoice(aPool);\nvar bObj = randChoice(bPool);\n\n// Ensure (-1, a / b) fits cleanly inside the [-12, 12] grid\nwhile((aObj.num * bObj.den) / (aObj.den * bObj.num) > 12){\n  bObj = randChoice(bPool);\n}\n\nvar aVal = aObj.num / aObj.den;\nvar bVal = bObj.num / bObj.den;\n\n// Key points: (-1, a/b), (0, a), and (1, a*b)\nvar pNegX = -1, pNegY = (aObj.num * bObj.den) / (aObj.den * bObj.num);\nvar p0X = 0, p0Y = aVal;\nvar p1X = 1, p1Y = (aObj.num * bObj.num) / (aObj.den * bObj.den);\n\nvar aTex = fmtFracTex(aObj.num, aObj.den);\nvar bTex = fmtFracTex(bObj.num, bObj.den);\nvar bRecipTex = fmtFracTex(bObj.den, bObj.num);\n\nvar pNegYTex = fmtFracTex(aObj.num * bObj.den, aObj.den * bObj.num);\nvar p0YTex = aTex;\nvar p1YTex = fmtFracTex(aObj.num * bObj.num, aObj.den * bObj.den);\n\nvar pNegYPlain = fmtPlainFrac(aObj.num * bObj.den, aObj.den * bObj.num);\nvar p0YPlain = fmtPlainFrac(aObj.num, aObj.den);\n\nfunction drawGrid(mode, uid){\n  var size = 260, pad = 12, total = 284;\n  var xMin = -6, xMax = 6, yMin = -12, yMax = 12;\n  var stepX = size / (xMax - xMin);\n  var stepY = size / (yMax - yMin);\n  var cx = pad + (0 - xMin) * stepX;\n  var cy = pad + (yMax - 0) * stepY;\n  function toX(x){ return cx + x * stepX; }\n  function toY(y){ return cy - y * stepY; }\n\n  var svg = '<svg width=\"' + total + '\" height=\"' + total + '\" viewBox=\"0 0 ' + total + ' ' + total + '\" style=\"display:block;margin:0;padding:0;background:#ffffff\">';\n  svg += '<defs><clipPath id=\"clip_' + uid + '\"><rect x=\"' + pad + '\" y=\"' + pad + '\" width=\"' + size + '\" height=\"' + size + '\"/></clipPath></defs>';\n\n  for(var gxVal = xMin; gxVal <= xMax; gxVal++){\n    var gx = toX(gxVal);\n    var isYAxis = (gxVal === 0);\n    svg += '<line x1=\"' + gx.toFixed(1) + '\" y1=\"' + pad + '\" x2=\"' + gx.toFixed(1) + '\" y2=\"' + (pad + size) + '\" stroke=\"' + (isYAxis ? '#202b36' : '#d8e0e8') + '\" stroke-width=\"' + (isYAxis ? '1.8' : '0.9') + '\"/>';\n  }\n  for(var gyVal = yMin; gyVal <= yMax; gyVal++){\n    var gy = toY(gyVal);\n    var isXAxis = (gyVal === 0);\n    svg += '<line x1=\"' + pad + '\" y1=\"' + gy.toFixed(1) + '\" x2=\"' + (pad + size) + '\" y2=\"' + gy.toFixed(1) + '\" stroke=\"' + (isXAxis ? '#202b36' : '#d8e0e8') + '\" stroke-width=\"' + (isXAxis ? '1.8' : '0.9') + '\"/>';\n  }\n\n  svg += '<polygon points=\"' + cx + ',' + (pad - 5) + ' ' + (cx - 3.5) + ',' + (pad + 3) + ' ' + (cx + 3.5) + ',' + (pad + 3) + '\" fill=\"#202b36\"/>';\n  svg += '<polygon points=\"' + cx + ',' + (pad + size + 5) + ' ' + (cx - 3.5) + ',' + (pad + size - 3) + ' ' + (cx + 3.5) + ',' + (pad + size - 3) + '\" fill=\"#202b36\"/>';\n  svg += '<polygon points=\"' + (pad + size + 5) + ',' + cy + ' ' + (pad + size - 3) + ',' + (cy - 3.5) + ' ' + (pad + size - 3) + ',' + (cy + 3.5) + '\" fill=\"#202b36\"/>';\n  svg += '<polygon points=\"' + (pad - 5) + ',' + cy + ' ' + (pad + 3) + ',' + (cy - 3.5) + ' ' + (pad + 3) + ',' + (cy + 3.5) + '\" fill=\"#202b36\"/>';\n\n  if(mode === 'solved'){\n    svg += '<g clip-path=\"url(#clip_' + uid + ')\">';\n    svg += '<line x1=\"' + pad + '\" y1=\"' + cy + '\" x2=\"' + (pad + size) + '\" y2=\"' + cy + '\" stroke=\"#15803d\" stroke-width=\"1.6\" stroke-dasharray=\"5,4\"/>';\n    var pts = [];\n    for(var sx = -6; sx <= 6; sx += 0.1){\n      var sy = aVal * Math.pow(bVal, sx);\n      if(sy >= -15 && sy <= 15){\n        pts.push(toX(sx).toFixed(1) + ',' + toY(sy).toFixed(1));\n      }\n    }\n    if(pts.length > 1){\n      svg += '<polyline fill=\"none\" stroke=\"#1d6fa5\" stroke-width=\"2.4\" points=\"' + pts.join(' ') + '\"/>';\n    }\n    // Plot (-1, a/b) and (0, a)\n    svg += '<circle cx=\"' + toX(pNegX).toFixed(1) + '\" cy=\"' + toY(pNegY).toFixed(1) + '\" r=\"4\" fill=\"#d9383a\" stroke=\"#ffffff\" stroke-width=\"1.2\"/>';\n    svg += '<circle cx=\"' + toX(p0X).toFixed(1) + '\" cy=\"' + toY(p0Y).toFixed(1) + '\" r=\"4\" fill=\"#d9383a\" stroke=\"#ffffff\" stroke-width=\"1.2\"/>';\n    svg += '</g>';\n\n    // Label (-1, a/b) to the left and (0, a) to the right\n    svg += '<text x=\"' + (toX(pNegX) - 6).toFixed(1) + '\" y=\"' + (toY(pNegY) + 4).toFixed(1) + '\" text-anchor=\"end\" font-family=\"Arial,sans-serif\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#b82527\">(-1, ' + pNegYPlain + ')</text>';\n    svg += '<text x=\"' + (toX(p0X) + 6).toFixed(1) + '\" y=\"' + (toY(p0Y) - 7).toFixed(1) + '\" font-family=\"Arial,sans-serif\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#b82527\">(0, ' + p0YPlain + ')</text>';\n  }\n\n  svg += '</svg>';\n  return svg;\n}\n\nvar eqTex = '\\\\( y = ' + aTex + '\\\\left(' + bTex + '\\\\right)^x \\\\)';\n\nvar stepsHtml = '<b>Step 1 (Find the \\\\(y\\\\)-intercept at \\\\(x = 0\\\\)):</b><br>'\n  + '\\\\(y = ' + aTex + '\\\\left(' + bTex + '\\\\right)^0 = ' + aTex + '(1) = ' + p0YTex + ' \\\\implies \\\\left(0, ' + p0YTex + '\\\\right)\\\\)<br><br>'\n  + '<b>Step 2 (Find additional key points at \\\\(x = -1\\\\) and \\\\(x = 1\\\\)):</b><br>'\n  + 'At \\\\(x = -1\\\\): &nbsp;\\\\(y = ' + aTex + '\\\\left(' + bTex + '\\\\right)^{-1} = ' + aTex + ' \\\\cdot ' + bRecipTex + ' = ' + pNegYTex + ' \\\\implies \\\\left(-1, ' + pNegYTex + '\\\\right)\\\\)<br>'\n  + 'At \\\\(x = 1\\\\): &nbsp;\\\\(y = ' + aTex + '\\\\left(' + bTex + '\\\\right)^1 = ' + p1YTex + ' \\\\implies \\\\left(1, ' + p1YTex + '\\\\right)\\\\)<br><br>'\n  + '<b>Step 3 (Identify the asymptote, domain, and range):</b><br>'\n  + 'Horizontal asymptote: \\\\(y = 0\\\\)<br>'\n  + 'Domain: All real numbers (\\\\(x \\\\in \\\\mathbb{R}\\\\))<br>'\n  + 'Range: \\\\(y > 0\\\\) (Since \\\\(a = ' + aTex + ' > 0\\\\) and \\\\(0 < b = ' + bTex + ' < 1\\\\), the graph decays downward toward \\\\(y = 0\\\\) as \\\\(x\\\\) increases while remaining strictly above \\\\(y = 0\\\\)).';\n\nvar qHtml = '<div style=\"margin-top:6px;text-align:left\">'\n  + '<div style=\"font-size:15px;margin-bottom:10px\">Graph the function ' + eqTex + ' and state its domain and range.</div>'\n  + drawGrid('empty', 'q_decay')\n  + '</div>';\n\nvar aHtml = '<div style=\"display:inline-block;border:1px solid #d0d7de;border-radius:6px;padding:12px;background:#fafbfc;text-align:left\">'\n  + '<div style=\"font-size:14px;font-weight:bold;color:#1d6fa5;margin-bottom:8px\">Domain: All real numbers (\\\\(x \\\\in \\\\mathbb{R}\\\\)) &nbsp;|&nbsp; Range: \\\\(y > 0\\\\)</div>'\n  + '<div style=\"font-size:13px;line-height:1.6;margin-bottom:10px\">' + stepsHtml + '</div>'\n  + drawGrid('solved', 'a_decay')\n  + '</div>';\n\nreturn {\n  question_html: qHtml,\n  answer_html: aHtml\n};\n})()"
+    },
+    "question_html": {
+      "formula": "data.question_html"
+    },
+    "answer_html": {
+      "formula": "data.answer_html"
+    }
+  },
+  "question": "{question_html}",
+  "answer": "{answer_html}"
+},
 
 
-      {
-        "id": "ALG1-9.1-I2",
-        "type": "template",
-        "objective": "Exponential Equations",
-        "difficulty": "intermediate",
-        "variables": {
-          "a": {
-            "min": -5,
-            "max": 5,
-            "exclude": [
-              0
-            ]
-          },
-          "b_den": {
-            "min": 2,
-            "max": 5
-          },
-          "b": {
-            "formula": "1/b_den",
-            "format": "fraction"
-          },
-          "p1x": {
-            "formula": "-1"
-          },
-          "p1y": {
-            "formula": "b_den + a"
-          },
-          "p2x": {
-            "formula": "0"
-          },
-          "p2y": {
-            "formula": "a + 1"
-          }
-        },
-        "draw": {
-          "window": {
-            "xMin": -15,
-            "xMax": 15,
-            "yMin": -12,
-            "yMax": 12
-          },
-          "eq1": {
-            "relation": "y = (b)^x + a",
-            "showInQuestion": false,
-            "showInAnswer": true
-          },
-          "points": [
-            {
-              "x": "p1x",
-              "y": "p1y",
-              "label": "({p1x}, {p1y})",
-              "showInQuestion": false,
-              "showInAnswer": true
-            },
-            {
-              "x": "p2x",
-              "y": "p2y",
-              "label": "({p2x}, {p2y})",
-              "showInQuestion": false,
-              "showInAnswer": true
-            }
-          ]
-        },
-        "question": "Graph the function \\( y = ({b})^x {a|sign}\\) and state its domain and range.",
-        "answer": "Domain: all real numbers or \\( x \\in \\mathbb{R} \\), Range: \\( y > {a} \\)"
-      },
-      {
-        "id": "ALG1-9.1-I3",
-        "type": "template",
-        "objective": "Exponential Equations",
-        "difficulty": "intermediate",
-        "variables": {
-          "a": {
-            "min": -5,
-            "max": 5,
-            "exclude": [
-              0
-            ]
-          },
-          "b": {
-            "min": 2,
-            "max": 5
-          },
-          "p1x": {
-            "formula": "0"
-          },
-          "p1y": {
-            "formula": "a + 1"
-          },
-          "p2x": {
-            "formula": "1"
-          },
-          "p2y": {
-            "formula": "b + a"
-          }
-        },
-        "draw": {
-          "window": {
-            "xMin": -15,
-            "xMax": 15,
-            "yMin": -12,
-            "yMax": 12
-          },
-          "eq1": {
-            "relation": "y = (b)^x + a",
-            "showInQuestion": false,
-            "showInAnswer": true
-          },
-          "points": [
-            {
-              "x": "p1x",
-              "y": "p1y",
-              "label": "({p1x}, {p1y})",
-              "showInQuestion": false,
-              "showInAnswer": true
-            },
-            {
-              "x": "p2x",
-              "y": "p2y",
-              "label": "({p2x}, {p2y})",
-              "showInQuestion": false,
-              "showInAnswer": true
-            }
-          ]
-        },
-        "question": "Graph the function \\( y = ({b})^x {a|sign}\\) and state its domain and range.",
-        "answer": "Domain: all real numbers or \\( x \\in \\mathbb{R} \\), Range: \\( y > {a} \\)"
-      },
       {
         "id": "ALG1-9.2-B1",
         "type": "template",
