@@ -26458,7 +26458,29 @@
   "answer": "{a_html}"
 }
     ],
-      "Sum 1": [
+    "6 Triangles": [
+{
+  "id": "GEO 6.1a",
+  "type": "template",
+  "objective": "Perpendicular Bisector Theorem",
+  "difficulty": "basic",
+  "variables": {
+    "data": {
+      "formula": "(function(){function rc(a){return a[Math.floor(Math.random()*a.length)];}function expr(m,b){var mStr=m===1?'x':(m+'x');if(b===0)return mStr;return mStr+(b>0?' + '+b:' - '+Math.abs(b));}var x=rc([3,4,5,6,7,8,9]),a1=rc([2,3,4,5]),a2=rc([2,3,4,5,6].filter(function(v){return v!==a1;})),sideLen=rc([14,16,18,20,22,24,26,28,30].filter(function(L){var b1=L-a1*x,b2=L-a2*x;return b1!==0&&b2!==0&&Math.abs(b1)<=25&&Math.abs(b2)<=25;})),b1=sideLen-a1*x,b2=sideLen-a2*x,halfBase=rc([6,7,8,9,10,11,12].filter(function(H){return H!==sideLen;})),c1=rc([1,2,3]),d1=halfBase-c1*x,c2=rc([1,2,3,4].filter(function(v){return v!==c1;})),d2=halfBase-c2*x;while(d1===0||d2===0||Math.abs(d1)>20||Math.abs(d2)>20||(a1===c1&&b1===d1)||(a2===c2&&b2===d2)){c1=rc([1,2,3]);d1=halfBase-c1*x;c2=rc([1,2,3,4].filter(function(v){return v!==c1;}));d2=halfBase-c2*x;}var lblAB=expr(a1,b1),lblBC=expr(a2,b2),lblAD=expr(c1,d1),lblCD=expr(c2,d2),askBC=Math.random()<0.5,targetSide=askBC?'BC':'AB';var svg='<svg width=\"320\" height=\"235\" viewBox=\"0 0 320 235\" style=\"display:block;margin:0;padding:0;background:#fff\">';svg+='<line x1=\"160\" y1=\"14\" x2=\"160\" y2=\"216\" stroke=\"#1d6fa5\" stroke-width=\"1.8\" stroke-dasharray=\"5,4\"/>';svg+='<polygon points=\"160,11 156,19 164,19\" fill=\"#1d6fa5\"/><polygon points=\"160,219 156,211 164,211\" fill=\"#1d6fa5\"/>';svg+='<polygon points=\"52,186 268,186 160,44\" fill=\"rgba(29,111,165,0.06)\" stroke=\"#202b36\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/>';svg+='<polyline points=\"160,174 172,174 172,186\" fill=\"none\" stroke=\"#202b36\" stroke-width=\"1.5\"/>';svg+='<line x1=\"104\" y1=\"181\" x2=\"104\" y2=\"191\" stroke=\"#d9383a\" stroke-width=\"2\"/><line x1=\"108\" y1=\"181\" x2=\"108\" y2=\"191\" stroke=\"#d9383a\" stroke-width=\"2\"/>';svg+='<line x1=\"212\" y1=\"181\" x2=\"212\" y2=\"191\" stroke=\"#d9383a\" stroke-width=\"2\"/><line x1=\"216\" y1=\"181\" x2=\"216\" y2=\"191\" stroke=\"#d9383a\" stroke-width=\"2\"/>';svg+='<circle cx=\"52\" cy=\"186\" r=\"3.5\" fill=\"#202b36\"/><circle cx=\"268\" cy=\"186\" r=\"3.5\" fill=\"#202b36\"/><circle cx=\"160\" cy=\"44\" r=\"3.5\" fill=\"#202b36\"/><circle cx=\"160\" cy=\"186\" r=\"3.5\" fill=\"#1d6fa5\"/>';svg+='<text x=\"38\" y=\"191\" font-family=\"Arial,sans-serif\" font-size=\"13\" font-weight=\"bold\" fill=\"#202b36\">A</text>';svg+='<text x=\"167\" y=\"42\" font-family=\"Arial,sans-serif\" font-size=\"13\" font-weight=\"bold\" fill=\"#202b36\">B</text>';svg+='<text x=\"274\" y=\"191\" font-family=\"Arial,sans-serif\" font-size=\"13\" font-weight=\"bold\" fill=\"#202b36\">C</text>';svg+='<text x=\"146\" y=\"202\" font-family=\"Arial,sans-serif\" font-size=\"13\" font-weight=\"bold\" fill=\"#1d6fa5\">D</text>';svg+='<text x=\"96\" y=\"106\" text-anchor=\"end\" font-family=\"Arial,sans-serif\" font-size=\"12.5\" font-weight=\"bold\" fill=\"#202b36\">'+lblAB+'</text>';svg+='<text x=\"224\" y=\"106\" text-anchor=\"start\" font-family=\"Arial,sans-serif\" font-size=\"12.5\" font-weight=\"bold\" fill=\"#202b36\">'+lblBC+'</text>';svg+='<text x=\"106\" y=\"207\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#b82527\">'+lblAD+'</text>';svg+='<text x=\"214\" y=\"207\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#b82527\">'+lblCD+'</text>';svg+='</svg>';var diffA=a1-a2,diffB=b2-b1,subExpr=askBC?lblBC:lblAB,subA=askBC?a2:a1,subB=askBC?b2:b1,prodAX=subA*x;var s1='<b>Step 1 (Apply the Perpendicular Bisector Theorem):</b><br>Line \\\\(BD\\\\) is the perpendicular bisector of \\\\(\\\\overline{AC}\\\\) (shown by the right-angle symbol at \\\\(D\\\\) and congruent segments \\\\(AD = CD\\\\)). By the Perpendicular Bisector Theorem, point \\\\(B\\\\) is equidistant from endpoints \\\\(A\\\\) and \\\\(C\\\\), so:<br>\\\\(AB = BC\\\\)';var s2='<b>Step 2 (Set up an equation and solve for \\\\(x\\\\)):</b><br>\\\\('+lblAB+' = '+lblBC+'\\\\)<br>\\\\('+diffA+'x = '+diffB+' \\\\rightarrow x = '+x+'\\\\)';var s3='<b>Step 3 (Substitute \\\\(x = '+x+'\\\\) to find \\\\('+targetSide+'\\\\)):</b><br>\\\\('+targetSide+' = '+subExpr+' = '+subA+'('+x+')'+(subB>=0?' + '+subB:' - '+Math.abs(subB))+' = '+prodAX+(subB>=0?' + '+subB:' - '+Math.abs(subB))+' = '+sideLen+'\\\\)';var qRow='<div style=\"width:100%;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:28px;margin:8px 0 0 0;padding:0\"><div style=\"flex:1 1 280px;min-width:260px;font-size:15px;line-height:1.55\">In the diagram, line \\\\(BD\\\\) is the perpendicular bisector of \\\\(\\\\overline{AC}\\\\). Use the algebraic expressions given to find \\\\(x\\\\) and the length of \\\\('+targetSide+'\\\\).</div><div style=\"flex:0 0 320px;min-width:320px;display:flex;justify-content:flex-start\">'+svg+'</div></div>';var aHtml='<div style=\"display:inline-block;border:1px solid #d0d7de;border-radius:6px;padding:12px;margin:0;background:#fafbfc;text-align:left\"><div style=\"font-size:14px;font-weight:bold;color:#1d6fa5;margin:0 0 8px 0\">Answer: \\\\(x = '+x+'\\\\) &nbsp;|&nbsp; \\\\('+targetSide+' = '+sideLen+'\\\\)</div><div style=\"font-size:12.5px;line-height:1.65\">'+s1+'<br><br>'+s2+'<br><br>'+s3+'</div></div>';return{question_html:qRow,answer_html:aHtml};})()"
+    },
+    "question_html": {
+      "formula": "data.question_html"
+    },
+    "answer_html": {
+      "formula": "data.answer_html"
+    }
+  },
+  "question": "{question_html}",
+  "answer": "{answer_html}"
+}
+
+    ],
+      "Sum": [
  {
   "id": "Sum 1 B 1.1a Car Purchase",
   "type": "template",
