@@ -26714,7 +26714,30 @@
   "question": "{question_html}",
   "answer": "{answer_html}"
 }
-
+],
+    "7 Angles of Polygons": [
+{
+  "id": "GEO 7.1a",
+  "type": "template",
+  "objective": "Interior Angles and Number of Sides of Regular Polygons",
+  "difficulty": "basic",
+  "variables": {
+    "part1": {
+      "formula": "(function(){function gcd(x,y){x=Math.abs(x);y=Math.abs(y);while(y){var t=y;y=x%y;x=t;}return x;}var pool=[7,9,10,11,13,14,15].sort(function(){return Math.random()-0.5;});var n1=pool[0],n2=pool[1],flipAB=Math.random()<0.5;function angInfo(n){var tot=(n-2)*180,g=gcd(tot,n),num=tot/g,den=n/g;var whole=Math.floor(num/den),rem=num%den;var exactTex=den===1?(whole+'^\\\\circ'):(whole+'\\\\frac{'+rem+'}{'+den+'}^\\\\circ');var decStr=(tot/n).toFixed(2).replace(/\\.00$/,'');var dispTex=den===1?(whole+'^\\\\circ'):(exactTex+' \\\\text{ (or } '+decStr+'^\\\\circ\\\\text{)}');var extNum=360/g,extWhole=Math.floor(extNum/den),extRem=extNum%den;var extTex=den===1?(extWhole+'^\\\\circ'):(extWhole+'\\\\frac{'+extRem+'}{'+den+'}^\\\\circ');return{n:n,tot:tot,den:den,exactTex:exactTex,dispTex:dispTex,decStr:decStr,extTex:extTex};}function polySvg(n,lblTex){var cx=115,cy=110,r=76,pts=[];for(var i=0;i<n;i++){var a=-Math.PI/2+(2*Math.PI*i)/n;pts.push({x:cx+r*Math.cos(a),y:cy+r*Math.sin(a)});}var pStr=pts.map(function(p){return p.x.toFixed(1)+','+p.y.toFixed(1);}).join(' ');var svg='<svg width=\"230\" height=\"215\" viewBox=\"0 0 230 215\" style=\"display:block;margin:8px 0 0 0;padding:0;background:#fff\">';svg+='<polygon points=\"'+pStr+'\" fill=\"rgba(29,111,165,0.08)\" stroke=\"#202b36\" stroke-width=\"2\" stroke-linejoin=\"round\"/>';for(var k=0;k<n;k++){var pA=pts[k],pB=pts[(k+1)%n],mx=(pA.x+pB.x)/2,my=(pA.y+pB.y)/2,L=Math.hypot(pB.x-pA.x,pB.y-pA.y),nx=-(pB.y-pA.y)/L,ny=(pB.x-pA.x)/L;svg+='<line x1=\"'+(mx-nx*4).toFixed(1)+'\" y1=\"'+(my-ny*4).toFixed(1)+'\" x2=\"'+(mx+nx*4).toFixed(1)+'\" y2=\"'+(my+ny*4).toFixed(1)+'\" stroke=\"#1d6fa5\" stroke-width=\"1.4\"/>';}var v0=pts[0],vL=pts[n-1],vR=pts[1],aL=Math.atan2(vL.y-v0.y,vL.x-v0.x),aR=Math.atan2(vR.y-v0.y,vR.x-v0.x),arcR=20;var sx=v0.x+arcR*Math.cos(aR),sy=v0.y+arcR*Math.sin(aR),ex=v0.x+arcR*Math.cos(aL),ey=v0.y+arcR*Math.sin(aL);svg+='<path d=\"M '+sx.toFixed(1)+' '+sy.toFixed(1)+' A '+arcR+' '+arcR+' 0 0 1 '+ex.toFixed(1)+' '+ey.toFixed(1)+'\" fill=\"none\" stroke=\"#d9383a\" stroke-width=\"1.8\"/>';svg+='<text x=\"'+cx+'\" y=\"'+(v0.y+36).toFixed(1)+'\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"11\" font-weight=\"bold\" fill=\"#b82527\">'+lblTex+'</text>';svg+='<text x=\"'+cx+'\" y=\"205\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1d6fa5\">Regular '+n+'-gon</text>';return svg+'</svg>';}var info1=angInfo(n1),info2=angInfo(n2);var svg1=polySvg(n1,(info1.den===1?info1.decStr:info1.decStr)+'&deg;');var svg2=polySvg(n2,(info2.den===1?info2.decStr:info2.decStr)+'&deg;');return{flipAB:flipAB,info1:info1,info2:info2,svg1:svg1,svg2:svg2};})()"
+    },
+    "part2": {
+      "formula": "(function(){var d=part1,i1=d.info1,i2=d.info2;var q1='Find the measure of each interior angle of a regular <b>'+i1.n+'-gon</b>.'+(i1.den!==1?' (Give the exact value or round to the nearest hundredth.)':'');var e1='<b>Step 1 (Find the sum of the interior angles):</b><br>\\\\(S = (n - 2) \\\\cdot 180^\\\\circ = ('+i1.n+' - 2) \\\\cdot 180^\\\\circ = '+(i1.n-2)+' \\\\cdot 180^\\\\circ = '+i1.tot+'^\\\\circ\\\\)<br><b>Step 2 (Divide by the number of congruent angles \\\\(n = '+i1.n+'\\\\)):</b><br>\\\\(\\\\text{Interior Angle} = \\\\frac{'+i1.tot+'^\\\\circ}{'+i1.n+'} = '+i1.dispTex+'\\\\)'+d.svg1;var item1={prompt:q1,ans:'\\\\('+i1.dispTex+'\\\\)',exp:e1};var q2='Each interior angle of a regular polygon measures \\\\('+i2.exactTex+'\\\\). How many sides does the polygon have?';var e2='<b>Step 1 (Find the measure of each exterior angle):</b><br>Each interior and exterior angle form a linear pair:<br>\\\\(\\\\text{Exterior Angle} = 180^\\\\circ - '+i2.exactTex+' = '+i2.extTex+'\\\\)<br><b>Step 2 (Divide \\\\(360^\\\\circ\\\\) by the exterior angle to find \\\\(n\\\\)):</b><br>\\\\(n = \\\\frac{360^\\\\circ}{'+i2.extTex+'} = '+i2.n+'\\\\)<br><i>(Alternatively: \\\\(\\frac{(n-2)180^\\\\circ}{n} = '+i2.exactTex+' \\\\rightarrow 180n - 360 = '+i2.exactTex.replace('^\\\\circ','')+'n \\\\rightarrow n = '+i2.n+'\\\\))</i>'+d.svg2;var item2={prompt:q2,ans:'<b>'+i2.n+' sides</b> (Regular '+i2.n+'-gon)',exp:e2};var items=d.flipAB?[item2,item1]:[item1,item2],lbs=['A)','B)'];var qCards=items.map(function(it,idx){return'<div style=\"flex:1 1 280px;min-width:260px;margin:0;padding:12px;border:1px solid #e2e8f0;border-radius:6px;background:#fff;text-align:left;font-size:15px;line-height:1.5\"><b>'+lbs[idx]+'</b>&nbsp;&nbsp;'+it.prompt+'</div>';}).join('');var aCards=items.map(function(it,idx){return'<div style=\"flex:1 1 280px;min-width:260px;border:1px solid #d0d7de;border-radius:6px;padding:12px;margin:0;background:#fafbfc;text-align:left\"><div style=\"font-size:14px;font-weight:bold;color:#1d6fa5;margin:0 0 8px 0\">'+lbs[idx]+' &nbsp;Answer: '+it.ans+'</div><div style=\"font-size:12.5px;line-height:1.6\">'+it.exp+'</div></div>';}).join('');return{question_html:'<div style=\"width:100%;display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;margin:8px 0 0 0;padding:0;align-items:stretch\">'+qCards+'</div>',answer_html:'<div style=\"width:100%;display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;margin:0;padding:0;align-items:stretch\">'+aCards+'</div>'};})()"
+    },
+    "question_html": {
+      "formula": "part2.question_html"
+    },
+    "answer_html": {
+      "formula": "part2.answer_html"
+    }
+  },
+  "question": "Use the properties of regular polygons to answer each part:<br>{question_html}",
+  "answer": "{answer_html}"
+}
 
 
 
