@@ -26719,7 +26719,7 @@
 {
   "id": "GEO 7.1a",
   "type": "template",
-  "objective": "Interior Angles and Number of Sides of Regular Polygons",
+  "objective": "Polygon Interior Angles Sum Theorem",
   "difficulty": "basic",
   "variables": {
     "part1": {
@@ -26737,7 +26737,30 @@
   },
   "question": "Use the properties of regular polygons to answer each part:<br>{question_html}",
   "answer": "{answer_html}"
+},
+{
+  "id": "GEO 7.1b",
+  "type": "template",
+  "objective": "Polygon Exterior Angles Sum Theorem",
+  "difficulty": "basic",
+  "variables": {
+    "part1": {
+      "formula": "(function(){function rc(a){return a[Math.floor(Math.random()*a.length)];}var n=rc([5,6,7]),x=rc([4,5,6,7,8,9,10,11,12]);var wList=[],wSum=0;for(var i=0;i<n;i++){var w=0.72+Math.random()*0.56;wList.push(w);wSum+=w;}var extAngs=[],aSum=0;for(var i=0;i<n-1;i++){var a=Math.round(360*wList[i]/wSum);a=Math.max(30,Math.min(92,a));extAngs.push(a);aSum+=a;}var lastA=360-aSum;if(lastA<28||lastA>105){extAngs=n===5?[58,76,68,84,74]:(n===6?[52,66,58,72,62,50]:[46,56,48,60,52,44,54]);}else{extAngs.push(lastA);}var mList=[],bList=[],exprs=[],plainLbls=[];var numConst=rc([0,1]);for(var k=0;k<n;k++){var val=extAngs[k];if(k===0&&numConst===1){mList.push(0);bList.push(val);exprs.push(String(val));plainLbls.push(val+'&deg;');}else{var m=rc([1,2,3,4]),b=val-m*x,mStr=m===1?'x':(m+'x'),eStr=b===0?mStr:(mStr+(b>0?' + '+b:' - '+Math.abs(b)));mList.push(m);bList.push(b);exprs.push(eStr);plainLbls.push(b===0?(mStr+'&deg;'):('('+eStr+')&deg;'));}}var dirs=[0];for(var d=0;d<n-1;d++)dirs.push(dirs[d]+extAngs[d]*Math.PI/180);var lens=[];for(var L=0;L<n;L++)lens.push(58+Math.random()*24);var raw=[{x:0,y:0}];for(var p=0;p<n-1;p++)raw.push({x:raw[p].x+lens[p]*Math.cos(dirs[p]),y:raw[p].y+lens[p]*Math.sin(dirs[p])});var cX=0,cY=0;for(var p=0;p<n;p++){cX+=raw[p].x;cY+=raw[p].y;}cX/=n;cY/=n;var rMax=0;for(var p=0;p<n;p++){var dd=Math.hypot(raw[p].x-cX,raw[p].y-cY);if(dd>rMax)rMax=dd;}var sc=96/rMax;var pts=raw.map(function(pt){return{x:170+(pt.x-cX)*sc,y:155+(pt.y-cY)*sc};});function bdg(tx,ty,txt){var clean=txt.replace('&deg;','o'),w=clean.length*6.4+8,h=15,rx=tx-w/2,ry=ty-10.5;return'<rect x=\"'+rx.toFixed(1)+'\" y=\"'+ry.toFixed(1)+'\" width=\"'+w.toFixed(1)+'\" height=\"'+h+'\" rx=\"3\" fill=\"#ffffff\" fill-opacity=\"0.92\" stroke=\"#cbd5e1\" stroke-width=\"0.7\"/><text x=\"'+tx.toFixed(1)+'\" y=\"'+ty.toFixed(1)+'\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#b82527\">'+txt+'</text>';}var pStr=pts.map(function(pt){return pt.x.toFixed(1)+','+pt.y.toFixed(1);}).join(' ');var svg='<svg width=\"340\" height=\"310\" viewBox=\"0 0 340 310\" style=\"display:block;margin:0;padding:0;background:#fff\">';svg+='<polygon points=\"'+pStr+'\" fill=\"rgba(29,111,165,0.07)\" stroke=\"#202b36\" stroke-width=\"2.1\" stroke-linejoin=\"round\"/>';for(var i=0;i<n;i++){var pPrev=pts[(i+n-1)%n],pCurr=pts[i],pNext=pts[(i+1)%n];var dx1=pCurr.x-pPrev.x,dy1=pCurr.y-pPrev.y,L1=Math.hypot(dx1,dy1),ux1=dx1/L1,uy1=dy1/L1;var ex=pCurr.x+ux1*42,ey=pCurr.y+uy1*42;svg+='<line x1=\"'+pCurr.x.toFixed(1)+'\" y1=\"'+pCurr.y.toFixed(1)+'\" x2=\"'+ex.toFixed(1)+'\" y2=\"'+ey.toFixed(1)+'\" stroke=\"#1d6fa5\" stroke-width=\"1.7\"/>';var ax=ex-ux1*1,ay=ey-uy1*1,px=-uy1,py=ux1;svg+='<polygon points=\"'+ax.toFixed(1)+','+ay.toFixed(1)+' '+(ax-ux1*7+px*3.2).toFixed(1)+','+(ay-uy1*7+py*3.2).toFixed(1)+' '+(ax-ux1*7-px*3.2).toFixed(1)+','+(ay-uy1*7-py*3.2).toFixed(1)+'\" fill=\"#1d6fa5\"/>';var dx2=pNext.x-pCurr.x,dy2=pNext.y-pCurr.y,L2=Math.hypot(dx2,dy2),ux2=dx2/L2,uy2=dy2/L2;var a1=Math.atan2(uy1,ux1),a2=Math.atan2(uy2,ux2),da=a2-a1;while(da>Math.PI)da-=2*Math.PI;while(da<-Math.PI)da+=2*Math.PI;var sw=da>0?1:0,rA=17,sx=pCurr.x+rA*Math.cos(a1),sy=pCurr.y+rA*Math.sin(a1),fx=pCurr.x+rA*Math.cos(a2),fy=pCurr.y+rA*Math.sin(a2);svg+='<path d=\"M '+sx.toFixed(1)+' '+sy.toFixed(1)+' A '+rA+' '+rA+' 0 0 '+sw+' '+fx.toFixed(1)+' '+fy.toFixed(1)+'\" fill=\"none\" stroke=\"#d9383a\" stroke-width=\"1.5\"/>';var midA=a1+da/2,bx=pCurr.x+35*Math.cos(midA),by=pCurr.y+35*Math.sin(midA)+4;svg+=bdg(bx,by,plainLbls[i]);}svg+='</svg>';return{n:n,x:x,mList:mList,bList:bList,exprs:exprs,svg:svg};})()"
+    },
+    "part2": {
+      "formula": "(function(){var d=part1,polyNames={5:'pentagon',6:'hexagon',7:'heptagon'},pName=polyNames[d.n];var sumTerms=d.exprs.map(function(e){return e.indexOf(' ')!==-1?'('+e+')':e;}).join(' + ');var totM=0,totB=0;for(var i=0;i<d.n;i++){totM+=d.mList[i];totB+=d.bList[i];}var combStr=totM+'x'+(totB===0?'':(totB>0?' + '+totB:' - '+Math.abs(totB)));var rhs=360-totB;var s1='<b>Step 1 (Apply the Polygon Exterior Angles Sum Theorem):</b><br>The sum of the measures of the exterior angles of any convex polygon, one at each vertex, is always \\\\(360^\\\\circ\\\\):<br>\\\\('+sumTerms+' = 360\\\\)';var s2='<b>Step 2 (Combine like terms):</b><br>\\\\('+combStr+' = 360\\\\)';var s3='<b>Step 3 (Solve for \\\\(x\\\\)):</b><br>'+(totB===0?'':'\\\\('+totM+'x = '+rhs+'\\\\)<br>')+'\\\\(x = \\\\frac{'+rhs+'}{'+totM+'} = '+d.x+'\\\\)';var qRow='<div style=\"width:100%;display:flex;flex-wrap:wrap;justify-content:flex-start;align-items:flex-start;gap:28px;margin:4px 0 0 0;padding:0\"><div style=\"flex:0 0 340px;min-width:340px;display:flex;justify-content:flex-start\">'+d.svg+'</div><div style=\"flex:1 1 280px;min-width:260px;padding-top:4px;font-size:15px;line-height:1.55;text-align:left\">The diagram shows a convex '+pName+' with one exterior angle marked at each vertex. Use the Polygon Exterior Angles Sum Theorem to solve for \\\\(x\\\\).</div></div>';var aHtml='<div style=\"display:inline-block;border:1px solid #d0d7de;border-radius:6px;padding:12px;margin:0;background:#fafbfc;text-align:left\"><div style=\"font-size:14px;font-weight:bold;color:#1d6fa5;margin:0 0 8px 0\">Answer: \\\\(x = '+d.x+'\\\\)</div><div style=\"font-size:12.5px;line-height:1.65\">'+s1+'<br><br>'+s2+'<br><br>'+s3+'</div></div>';return{question_html:qRow,answer_html:aHtml};})()"
+    },
+    "question_html": {
+      "formula": "part2.question_html"
+    },
+    "answer_html": {
+      "formula": "part2.answer_html"
+    }
+  },
+  "question": "{question_html}",
+  "answer": "{answer_html}"
 }
+
 
 
 
