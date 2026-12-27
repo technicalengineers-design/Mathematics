@@ -27241,6 +27241,33 @@
 
 
     ],
+    "9 Right Triangles and Trigonometry": [
+{
+  "id": "GEO 9.1a",
+  "type": "template",
+  "objective": "Right Triangle Similarity Theorem: Identifying Similar Triangles Formed by the Altitude to the Hypotenuse",
+  "difficulty": "basic",
+  "variables": {
+    "part1": {
+      "formula": "(function(){function rc(a){return a[Math.floor(Math.random()*a.length)];}function shuf(a){return a.slice(0).sort(function(){return Math.random()-0.5;});}var safeLetters=['A','B','C','D','E','F','G','H','J','K','L','M','N','P','Q','R','T','W','X','Y','Z'];var pick=shuf(safeLetters).slice(0,4);var vR=pick[0],vA1=pick[1],vA2=pick[2],vFoot=pick[3];var orient=rc([0,1,2,3]);var pR,p1,p2,pF,offR,off1,off2,offF;if(orient===0){pR={x:135,y:44};p1={x:44,y:178};p2={x:316,y:178};pF={x:135,y:178};offR={x:-4,y:-11};off1={x:-14,y:6};off2={x:7,y:6};offF={x:-4,y:17};}else if(orient===1){pR={x:225,y:44};p1={x:44,y:178};p2={x:316,y:178};pF={x:225,y:178};offR={x:-4,y:-11};off1={x:-14,y:6};off2={x:7,y:6};offF={x:-4,y:17};}else if(orient===2){pR={x:62,y:186};p1={x:62,y:42};p2={x:308,y:186};pF={x:148,y:92};offR={x:-14,y:6};off1={x:-14,y:2};off2={x:7,y:6};offF={x:7,y:-8};}else{pR={x:298,y:186};p1={x:52,y:186};p2={x:298,y:42};pF={x:212,y:92};offR={x:7,y:6};off1={x:-14,y:6};off2={x:7,y:2};offF={x:-15,y:-8};}function rtBox(vx,vy,x1,y1,x2,y2,sz){var L1=Math.hypot(x1-vx,y1-vy)||1,u1x=(x1-vx)/L1,u1y=(y1-vy)/L1,L2=Math.hypot(x2-vx,y2-vy)||1,u2x=(x2-vx)/L2,u2y=(y2-vy)/L2;return'<polyline points=\"'+(vx+u1x*sz).toFixed(1)+','+(vy+u1y*sz).toFixed(1)+' '+(vx+(u1x+u2x)*sz).toFixed(1)+','+(vy+(u1y+u2y)*sz).toFixed(1)+' '+(vx+u2x*sz).toFixed(1)+','+(vy+u2y*sz).toFixed(1)+'\" fill=\"none\" stroke=\"#d9383a\" stroke-width=\"1.6\"/>';}var svg='<svg width=\"365\" height=\"225\" viewBox=\"0 0 365 225\" style=\"display:block;margin:0;padding:0;background:#fff\">';svg+='<polygon points=\"'+pR.x+','+pR.y+' '+p1.x+','+p1.y+' '+p2.x+','+p2.y+'\" fill=\"rgba(29,111,165,0.06)\" stroke=\"#202b36\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/>';svg+='<line x1=\"'+pR.x+'\" y1=\"'+pR.y+'\" x2=\"'+pF.x+'\" y2=\"'+pF.y+'\" stroke=\"#1d6fa5\" stroke-width=\"2\" stroke-dasharray=\"5,3\"/>';svg+=rtBox(pR.x,pR.y,p1.x,p1.y,p2.x,p2.y,11)+rtBox(pF.x,pF.y,pR.x,pR.y,p2.x,p2.y,9);svg+='<circle cx=\"'+pR.x+'\" cy=\"'+pR.y+'\" r=\"3.5\" fill=\"#202b36\"/><circle cx=\"'+p1.x+'\" cy=\"'+p1.y+'\" r=\"3.5\" fill=\"#202b36\"/><circle cx=\"'+p2.x+'\" cy=\"'+p2.y+'\" r=\"3.5\" fill=\"#202b36\"/><circle cx=\"'+pF.x+'\" cy=\"'+pF.y+'\" r=\"3.8\" fill=\"#d9383a\"/>';svg+='<text x=\"'+(pR.x+offR.x)+'\" y=\"'+(pR.y+offR.y)+'\" font-family=\"Arial,sans-serif\" font-size=\"13.5\" font-weight=\"bold\" fill=\"#202b36\">'+vR+'</text>';svg+='<text x=\"'+(p1.x+off1.x)+'\" y=\"'+(p1.y+off1.y)+'\" font-family=\"Arial,sans-serif\" font-size=\"13.5\" font-weight=\"bold\" fill=\"#202b36\">'+vA1+'</text>';svg+='<text x=\"'+(p2.x+off2.x)+'\" y=\"'+(p2.y+off2.y)+'\" font-family=\"Arial,sans-serif\" font-size=\"13.5\" font-weight=\"bold\" fill=\"#202b36\">'+vA2+'</text>';svg+='<text x=\"'+(pF.x+offF.x)+'\" y=\"'+(pF.y+offF.y)+'\" font-family=\"Arial,sans-serif\" font-size=\"13.5\" font-weight=\"bold\" fill=\"#d9383a\">'+vFoot+'</text></svg>';return{vR:vR,vA1:vA1,vA2:vA2,vFoot:vFoot,svg:svg};})()"
+    },
+    "part2": {
+      "formula": "(function(){var d=part1,R=d.vR,A=d.vA1,B=d.vA2,F=d.vFoot;var triMain=A+R+B,triSub1=A+F+R,triSub2=R+F+B;var ansTex='\\\\(\\\\triangle '+triMain+' \\\\sim \\\\triangle '+triSub1+' \\\\sim \\\\triangle '+triSub2+'\\\\)';var s1='<b>Step 1 (Apply the Right Triangle Similarity Theorem):</b><br>When altitude \\\\(\\\\overline{'+R+F+'}\\\\) is drawn to hypotenuse \\\\(\\\\overline{'+A+B+'}\\\\) of right \\\\(\\\\triangle '+triMain+'\\\\), the two smaller right triangles formed (\\\\(\\\\triangle '+triSub1+'\\\\) and \\\\(\\\\triangle '+triSub2+'\\\\)) are similar to the original right triangle and to each other.';var s2='<b>Step 2 (Compare the large triangle \\\\(\\\\triangle '+triMain+'\\\\) with the first smaller triangle \\\\(\\\\triangle '+triSub1+'\\\\)):</b><br>&bull; Right angles: \\\\(\\\\angle '+A+R+B+' \\\\cong \\\\angle '+A+F+R+'\\\\) (both measure \\\\(90^\\\\circ\\\\))<br>&bull; Shared acute angle: \\\\(\\\\angle '+A+' \\\\cong \\\\angle '+A+'\\\\) (Reflexive Property)<br>&bull; By <b>AA Similarity</b>, matching corresponding vertices in order (acute corner \\\\('+A+'\\\\), right angle, remaining acute corner) gives: &nbsp;\\\\(\\\\triangle '+triMain+' \\\\sim \\\\triangle '+triSub1+'\\\\).';var s3='<b>Step 3 (Compare the large triangle \\\\(\\\\triangle '+triMain+'\\\\) with the second smaller triangle \\\\(\\\\triangle '+triSub2+'\\\\)):</b><br>&bull; Right angles: \\\\(\\\\angle '+A+R+B+' \\\\cong \\\\angle '+R+F+B+'\\\\) (both measure \\\\(90^\\\\circ\\\\))<br>&bull; Shared acute angle: \\\\(\\\\angle '+B+' \\\\cong \\\\angle '+B+'\\\\) (Reflexive Property)<br>&bull; By <b>AA Similarity</b>, matching corresponding vertices in order gives: &nbsp;\\\\(\\\\triangle '+triMain+' \\\\sim \\\\triangle '+triSub2+'\\\\).';var s4='<b>Step 4 (Combine all three triangles by the Transitive Property of Similarity):</b><br>'+ansTex+' &nbsp;(Note: Any equivalent vertex order is valid as long as corresponding right angles \\\\('+R+', '+F+', '+F+'\\\\) and congruent acute angles match in the same position.)';var qRow='<div style=\"width:100%;display:flex;flex-wrap:wrap;justify-content:flex-start;align-items:flex-start;gap:28px;margin:4px 0 0 0;padding:0\"><div style=\"flex:0 0 365px;min-width:365px;display:flex;justify-content:flex-start\">'+d.svg+'</div><div style=\"flex:1 1 280px;min-width:260px;padding-top:4px;font-size:15px;line-height:1.55;text-align:left\">In right \\\\(\\\\triangle '+triMain+'\\\\), altitude \\\\(\\\\overline{'+R+F+'}\\\\) is drawn perpendicular to hypotenuse \\\\(\\\\overline{'+A+B+'}\\\\). Write a similarity statement identifying all three similar triangles in the figure, making sure corresponding vertices are listed in the same order.</div></div>';var aHtml='<div style=\"display:inline-block;border:1px solid #d0d7de;border-radius:6px;padding:12px;margin:0;background:#fafbfc;text-align:left\"><div style=\"font-size:14px;font-weight:bold;color:#1d6fa5;margin:0 0 8px 0\">Answer: '+ansTex+'</div><div style=\"font-size:12.5px;line-height:1.6\">'+s1+'<br><br>'+s2+'<br><br>'+s3+'<br><br>'+s4+'</div></div>';return{question_html:qRow,answer_html:aHtml};})()"
+    },
+    "question_html": {
+      "formula": "part2.question_html"
+    },
+    "answer_html": {
+      "formula": "part2.answer_html"
+    }
+  },
+  "question": "{question_html}",
+  "answer": "{answer_html}"
+}
+
+
+
+    ],
     "B-level Problems - Semester 2": [
       {
   "id": "GEO B0901 Pentagon Area",
