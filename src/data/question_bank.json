@@ -41,10 +41,11 @@
           },
           "result": {
             "formula": "(a + b) * c - d"
-          }
+          },
+          "solution_steps": { "formula": "(function(){var sum=a+b, product=sum*c;return '<b>Step 1: Brackets.</b> \\( '+a+' + ('+b+') = '+sum+' \\)<br><b>Step 2: Multiply.</b> \\( '+sum+' \\cdot ('+c+') = '+product+' \\)<br><b>Step 3: Subtract.</b> \\( '+product+' - ('+d+') = '+result+' \\)';})()" }
         },
         "question": "Evaluate: \\( [{a} + ({b})] \\cdot ({c}) - ({d}) \\).",
-        "answer": "\\({result}\\)"
+        "answer": "{solution_steps}"
       },
       {
         "id": "ALG1-1.1-B2",
@@ -85,10 +86,11 @@
           },
           "result": {
             "formula": "a + (b - c)**2 - d * e + f"
-          }
+          },
+          "solution_steps": { "formula": "(function(){var diff=b-c, square=diff*diff, product=d*e;return '<b>Step 1: Parentheses and exponent.</b> \\( ('+b+'-'+c+')^2 = ('+diff+')^2 = '+square+' \\)<br><b>Step 2: Multiply.</b> \\( '+d+'\\cdot'+e+' = '+product+' \\)<br><b>Step 3: Add and subtract.</b> \\( '+a+'+'+square+'-'+product+'+'+f+' = '+result+' \\)';})()" }
         },
         "question": "Evaluate: \\( {a} +({b}-{c})^2 - {d}\\cdot{e} + ({f}) \\).",
-        "answer": "\\({result}\\)"
+        "answer": "{solution_steps}"
       },
       {
         "id": "ALG1-1.1-I1",
@@ -139,10 +141,11 @@
           "result": {
             "formula": "(a/c) + (b/e)**2 - d + f",
             "format": "auto"
-          }
+          },
+          "solution_steps": { "formula": "(function(){var frac1=a/c, frac2=b/e, sq=frac2*frac2;return '<b>Step 1: Evaluate the fractions and exponent.</b> \\( \\frac{'+a+'}{'+c+'} = '+frac1+' \\), and \\( (\\frac{'+b+'}{'+e+'})^2 = '+sq+' \\)<br><b>Step 2: Combine.</b> \\( '+frac1+'+'+sq+'-'+d+'+'+f+' = '+result+' \\)';})()" }
         },
         "question": "Evaluate: \\( \\frac{{{a}}}{{{c}}} + (\\frac{{{b}}}{{{e}}})^2 - {d} + {f} \\).",
-        "answer": "\\({result}\\)"
+        "answer": "{solution_steps}"
       },
       {
         "id": "ALG1-1.1-I2",
@@ -183,10 +186,11 @@
           "result": {
             "formula": "(a/b) - (c + (1/d)) + (e/f)",
             "format": "auto"
-          }
+          },
+          "solution_steps": { "formula": "(function(){var f1=a/b, inside=c+1/d, f3=e/f;return '<b>Step 1: Parentheses.</b> \\( '+c+'+\\frac{1}{'+d+'} = '+inside+' \\)<br><b>Step 2: Fractions.</b> \\( \\frac{'+a+'}{'+b+'} = '+f1+' \\), and \\( \\frac{'+e+'}{'+f+'} = '+f3+' \\)<br><b>Step 3: Combine.</b> \\( '+f1+'-'+inside+'+'+f3+' = '+result+' \\)';})()" }
         },
         "question": "Evaluate: \\( \\frac{{{a}}}{{{b}}} - ({c} + \\frac{1}{{{d}}}) + \\frac{{{e}}}{{{f}}} \\).",
-        "answer": "\\({result}\\)"
+        "answer": "{solution_steps}"
       },
       {
         "id": "ALG1-1.1-A1",
@@ -244,10 +248,11 @@
           "result": {
             "formula": "(a/b) + (c/d)**2 - (e/f) * g",
             "format": "auto"
-          }
+          },
+          "solution_steps": { "formula": "(function(){var f1=a/b, sq=(c/d)*(c/d), f3=e/f, product=f3*g;return '<b>Step 1: Fractions and exponent.</b> \\( \\frac{'+a+'}{'+b+'} = '+f1+' \\), \\( (\\frac{'+c+'}{'+d+'})^2 = '+sq+' \\), and \\( \\frac{'+e+'}{'+f+'} = '+f3+' \\)<br><b>Step 2: Multiply.</b> \\( '+f3+'\\cdot'+g+' = '+product+' \\)<br><b>Step 3: Combine.</b> \\( '+f1+'+'+sq+'-'+product+' = '+result+' \\)';})()" }
         },
         "question": "Evaluate: \\( \\frac{{{a}}}{{{b}}} + (\\frac{{{c}}}{{{d}}})^2 - \\frac{{{e}}}{{{f}}} \\cdot {g} \\).",
-        "answer": "\\({result}\\)"
+        "answer": "{solution_steps}"
       },
       {
         "id": "ALG1-1.1-A2",
@@ -301,10 +306,11 @@
           "result": {
             "formula": "(a/b) - (c/d + 1/e) + (f/g)**2",
             "format": "auto"
-          }
+          },
+          "solution_steps": { "formula": "(function(){var inside=c/d+1/e, sq=(f/g)*(f/g), f1=a/b;return '<b>Step 1: Parentheses and exponent.</b> \\( \\frac{'+c+'}{'+d+'}+\\frac{1}{'+e+'} = '+inside+' \\), and \\( (\\frac{'+f+'}{'+g+'})^2 = '+sq+' \\)<br><b>Step 2: Remaining fraction.</b> \\( \\frac{'+a+'}{'+b+'} = '+f1+' \\)<br><b>Step 3: Combine.</b> \\( '+f1+'-'+inside+'+'+sq+' = '+result+' \\)';})()" }
         },
         "question": "Evaluate: \\( \\frac{{{a}}}{{{b}}} - (\\frac{{{c}}}{{{d}}} + \\frac{1}{{{e}}}) + (\\frac{{{f}}}{{{g}}})^2 \\).",
-        "answer": "\\({result}\\)"
+        "answer": "{solution_steps}"
       },
       {
         "id": "ALG1-1.2-B1",
@@ -5020,7 +5026,7 @@
           }
         },
         "question": "For the function \\( y = {m_text}x {b|sign} \\), choose and fill in five appropriate x-values and graph the function.<br><div style='display:flex;align-items:flex-start;gap:16px;'><table border='1' cellpadding='4' cellspacing='0' style='border-collapse:collapse;font-size:14px;width:420px;'><tr><th style='background:#f2f2f2;padding:12px 4px;'>x</th><th style='background:#f2f2f2;padding:12px 4px;'>Equation</th><th style='background:#f2f2f2;padding:12px 4px;'>y</th></tr><tr><td style='height:37.5px;padding:4px;'></td><td style='height:37.5px;padding:4px;'></td><td style='height:37.5px;padding:4px;'></td></tr><tr><td style='height:37.5px;padding:4px;'></td><td style='height:37.5px;padding:4px;'></td><td style='height:37.5px;padding:4px;'></td></tr><tr><td style='height:37.5px;padding:4px;'></td><td style='height:37.5px;padding:4px;'></td><td style='height:37.5px;padding:4px;'></td></tr><tr><td style='height:37.5px;padding:4px;'></td><td style='height:37.5px;padding:4px;'></td><td style='height:37.5px;padding:4px;'></td></tr><tr><td style='height:37.5px;padding:4px;'></td><td style='height:37.5px;padding:4px;'></td><td style='height:37.5px;padding:4px;'></td></tr></table>{blank_square_graph_svg}</div>",
-        "answer": "<b>Sample answer:</b><br><table border='1' cellpadding='4' cellspacing='0' style='border-collapse:collapse;font-size:14px;width:420px;'><tr><th style='background:#f2f2f2;padding:12px 4px;'>x</th><th style='background:#f2f2f2;padding:12px 4px;'>Equation</th><th style='background:#f2f2f2;padding:12px 4px;'>y</th></tr><tr><td style='height:37.5px;padding:4px;'>{x1}</td><td style='height:37.5px;padding:4px;'>\\( y = {m_text}({x1}) {b|sign} \\)</td><td style='height:37.5px;padding:4px;'>\\( {y1} \\)</td></tr><tr><td style='height:37.5px;padding:4px;'>{x2}</td><td style='height:37.5px;padding:4px;'>\\( y = {m_text}({x2}) {b|sign} \\)</td><td style='height:37.5px;padding:4px;'>\\( {y2} \\)</td></tr><tr><td style='height:37.5px;padding:4px;'>{x3}</td><td style='height:37.5px;padding:4px;'>\\( y = {m_text}({x3}) {b|sign} \\)</td><td style='height:37.5px;padding:4px;'>\\( {y3} \\)</td></tr><tr><td style='height:37.5px;padding:4px;'>{x4}</td><td style='height:37.5px;padding:4px;'>\\( y = {m_text}({x4}) {b|sign} \\)</td><td style='height:37.5px;padding:4px;'>\\( {y4} \\)</td></tr><tr><td style='height:37.5px;padding:4px;'>{x5}</td><td style='height:37.5px;padding:4px;'>\\( y = {m_text}({x5}) {b|sign} \\)</td><td style='height:37.5px;padding:4px;'>\\( {y5} \\)</td></tr></table><br><b>Graph:</b><br>{answer_graph_svg}"
+        "answer": "<b>Sample answer:</b><br>For each row, substitute the chosen x-value into the function, evaluate y, and graph the resulting point \\( (x,y) \\).<br><table border='1' cellpadding='4' cellspacing='0' style='border-collapse:collapse;font-size:14px;width:420px;'><tr><th>x</th><th>Equation</th><th>y</th></tr><tr><td>{x1}</td><td>\\( y = {m_text}({x1}) {b|sign} \\)</td><td>\\( {y1} \\)</td></tr><tr><td>{x2}</td><td>\\( y = {m_text}({x2}) {b|sign} \\)</td><td>\\( {y2} \\)</td></tr><tr><td>{x3}</td><td>\\( y = {m_text}({x3}) {b|sign} \\)</td><td>\\( {y3} \\)</td></tr><tr><td>{x4}</td><td>\\( y = {m_text}({x4}) {b|sign} \\)</td><td>\\( {y4} \\)</td></tr><tr><td>{x5}</td><td>\\( y = {m_text}({x5}) {b|sign} \\)</td><td>\\( {y5} \\)</td></tr></table><br><b>Graph:</b><br>{answer_graph_svg}"
       },
       {
         "id": "ALG 4.1b Intercepts",
@@ -5115,7 +5121,7 @@
           }
         },
         "question": "Find the slope of the line passing through the points \\( ({x1}, {y1}) \\) and \\( ({x2}, {y2}) \\) and graph and label the points and line. Write the equation of the line.<br>{blank_graph_svg}",
-        "answer": "\\( m = \\frac{{y2} - {y1}}{{x2} - {x1}} = {m} \\)<br>Point-Slope Form: \\( y {negative_y1|sign} = {m}(x {negative_x1|sign}) \\)<br>{answer_graph_svg}"
+        "answer": "<b>Step 1: Find the slope using the two points.</b><br>\\( m = \\frac{{y2} - {y1}}{{x2} - {x1}} = {m} \\)<br><b>Step 2: Substitute one point and the slope into point-slope form.</b><br>\\( y {negative_y1|sign} = {m}(x {negative_x1|sign}) \\)<br>{answer_graph_svg}"
       },
       {
         "id": "ALG 4.2 Ib Missing Coordinate",
@@ -5264,7 +5270,7 @@
           }
         },
         "question": "Write the equation of the line passing through \\( ({x}, {y}) \\) with slope \\( m = {m} \\) in point-slope form.<br><br><br>",
-        "answer": "\\( y {negative_y|sign} = {m}(x {negative_x|sign}) \\)"
+        "answer": "Use point-slope form \\( y-y_1=m(x-x_1) \\), substituting the given point \\( ({x}, {y}) \\) and slope \\( m={m} \\):<br>\\( y {negative_y|sign} = {m}(x {negative_x|sign}) \\)"
       },
       {
         "id": "ALG 4.3 Ia Two Lines",
@@ -5320,7 +5326,7 @@
           }
         },
         "question": "Graph the lines \\( y = {slope1|coef}x {intercept1|sign} \\) and \\( y = {slope2|coef}x {intercept2|sign} \\) on the coordinate plane. Then state whether the lines are parallel, perpendicular, or neither.<br>{blank_graph_svg}",
-        "answer": "Line 1 (red): \\( y = {slope1|coef}x {intercept1|sign} \\)<br>Line 2 (blue): \\( y = {slope2|coef}x {intercept2|sign} \\)<br>The lines are <b>{relationship}</b>.<br>{answer_graph_svg}"
+        "answer": "Line 1 (red): \\( y = {slope1|coef}x {intercept1|sign} \\)<br>Line 2 (blue): \\( y = {slope2|coef}x {intercept2|sign} \\)<br>The lines are <b>{relationship}</b>.<br><b>Why:</b> Perpendicular lines have slopes that are negative reciprocals. Compare the displayed slopes to check this relationship.<br>{answer_graph_svg}"
       },
       {
         "id": "ALG 4.3 Ib Lines",
@@ -5375,7 +5381,7 @@
           }
         },
         "question": "Write the equation in point-slope form for the line passing through \\( ({x}, {y}) \\) with slope \\( m = {m} \\). Graph the line and each intercept and label the intercepts with their ordered pair.<br>{blank_graph_svg}",
-        "answer": "Point-slope equation: \\( y {negative_y|sign} = {m}(x {negative_x|sign}) \\)<br>x-intercept: \\( ({xIntercept}, 0) \\)<br>y-intercept: \\( (0, {yIntercept}) \\)<br>{answer_graph_svg}"
+        "answer": "<b>Point-slope form:</b> Substitute the point and slope into \\( y-y_1=m(x-x_1) \\):<br>\\( y {negative_y|sign} = {m}(x {negative_x|sign}) \\)<br><b>Intercepts:</b> Set \\( y=0 \\) to get \\( x={xIntercept} \\); set \\( x=0 \\) to get \\( y={yIntercept} \\).<br>x-intercept: \\( ({xIntercept}, 0) \\)<br>y-intercept: \\( (0, {yIntercept}) \\)<br>{answer_graph_svg}"
       },
       {
         "id": "ALG 5.1 Aa Sales",
@@ -5560,7 +5566,7 @@
           ]
         },
         "question": "Draw the graph of the line \\( y = \\frac{{m_num}}{{m_den}}x {b|sign} \\).",
-        "answer": "\\( y = {m|coef}x {b|sign} \\)"
+        "answer": "The y-intercept is \\( (0, {b}) \\). From there, use slope \\( \\frac{{m_num}}{{m_den}} \\): move right \\( {m_den} \\) and up or down \\( {m_num} \\), then draw the line.<br>\\( y = {m|coef}x {b|sign} \\)"
       },
       {
         "id": "ALG 5.2b",
@@ -5601,7 +5607,7 @@
           }
         },
         "question": "Rewrite the equation \\( {a|coef}x {b|signedCoef}y = {c} \\) in slope-intercept form.",
-        "answer": "\\( y = {m|coef}x {yint|sign} \\)"
+        "answer": "Start with \\( {a|coef}x {b|signedCoef}y = {c} \\). Isolate y: \\( {b|coef}y = -({a})x + {c} \\), then divide by \\( {b} \\):<br>\\( y = {m|coef}x {yint|sign} \\)"
       },
       {
         "id": "ALG 5.2 Ia",
@@ -5677,7 +5683,7 @@
           }
         },
         "question": "Rewrite the equation into standard form and slope-intercept form: <br>\\( y {y1|sign} = {m|coef}(x {x1|sign}) \\) ",
-        "answer": "Standard Form: \\( {std_a|coef}x {std_b|signedCoef}y = {std_c} \\) <br> Slope-Intercept Form: \\( y = {m|coef}x {yint|sign} \\)"
+        "answer": "Distribute the slope, then isolate y for slope-intercept form. Collect x and y terms on one side for standard form.<br>Standard Form: \\( {std_a|coef}x {std_b|signedCoef}y = {std_c} \\)<br>Slope-Intercept Form: \\( y = {m|coef}x {yint|sign} \\)"
       },
       {
         "id": "ALG 5.2 Ib",
@@ -5741,7 +5747,7 @@
           }
         },
         "question": "Write the equation of the line passing through \\( ({x1}, {y1}) \\) and \\( ({x2}, {y2}) \\) in point-slope form.",
-        "answer": "Point-Slope Form: \\( y {negy1|sign} = {slope_display}(x {negx1|sign}) \\)"
+        "answer": "Find the slope first: \\( m=\\frac{{y2}-{y1}}{{x2}-{x1}}={slope_display} \\). Then substitute either point into \\( y-y_1=m(x-x_1) \\):<br>Point-Slope Form: \\( y {negy1|sign} = {slope_display}(x {negx1|sign}) \\)"
       },
       {
         "id": "ALG 5.2 Aa",
@@ -5849,7 +5855,7 @@
           }
         },
         "question": "Write the equation of the line passing through \\( ({x1}, {y1}) \\) and \\( ({x2}, {y2}) \\) in Point-Slope, Slope-Intercept, and Standard Form.",
-        "answer": "Point-Slope Form: \\( y {negy1|sign} = {m|coef}(x {negx1|sign}) \\); Slope-Intercept Form: \\( y = {m|coef}x {b|sign} \\); Standard Form: \\( {std_a|coef}x {std_b|signedCoef}y = {std_c} \\)"
+        "answer": "<b>Step 1:</b> Find the slope from the points: \\( m=\\frac{{y2}-{y1}}{{x2}-{x1}}={m} \\).<br><b>Step 2:</b> Substitute a point in point-slope form, then distribute and isolate y to get slope-intercept form.<br><b>Step 3:</b> Clear any fractions and collect variable terms to get standard form.<br>Point-Slope Form: \\( y {negy1|sign} = {m|coef}(x {negx1|sign}) \\)<br>Slope-Intercept Form: \\( y = {m|coef}x {b|sign} \\)<br>Standard Form: \\( {std_a|coef}x {std_b|signedCoef}y = {std_c} \\)"
       },
       {
         "id": "ALG 5.2 Ab",
@@ -5960,7 +5966,7 @@
           }
         },
         "question": "Write the equation of a line perpendicular to \\( {a|coef}x {b|signedCoef}y = {c} \\) that passes through the point \\( ({x1}, {y1}) \\). Write your answer in all three forms.",
-        "answer": "Point-Slope: \\( y {negy1|sign} = {m2|coef}(x {negx1|sign}) \\) <br> Slope-Intercept: \\( y = {m2|coef}x {b2|sign} \\) <br> Standard Form: \\( {std_a|coef}x {std_b|signedCoef}y = {std_c} \\)"
+        "answer": "The original line has slope \\( -\\frac{{a}}{{b}} \\), so a perpendicular line has slope \\( {m2|coef} \\), the negative reciprocal. Substitute the given point to get point-slope form, then distribute/isolate y and collect terms for the other forms.<br>Point-Slope: \\( y {negy1|sign} = {m2|coef}(x {negx1|sign}) \\)<br>Slope-Intercept: \\( y = {m2|coef}x {b2|sign} \\)<br>Standard Form: \\( {std_a|coef}x {std_b|signedCoef}y = {std_c} \\)"
       }
     ],
     "6 Inequalities": [
@@ -6031,7 +6037,7 @@
     }
   },
   "question": "Solve and graph each inequality on its number line: {question_layout}",
-  "answer": "{answer_layout}"
+  "answer": "<b>Steps:</b><br>A) Start with \\( {ineq_a_tex} \\). Subtract \\( {a1} \\) from both sides to get \\( {ans_a_tex} \\).<br>B) Start with \\( {ineq_b_tex} \\). Subtract \\( {a2} \\) from both sides to get \\( {ans_b_tex} \\).<br>{answer_layout}"
 },
 {
   "id": "ALG 6.1b Multiplication and Division",
@@ -6157,7 +6163,7 @@
     }
   },
   "question": "Solve and graph the inequality:{question_html}",
-  "answer": "{answer_html}"
+  "answer": "{answer_html}<br><b>Steps:</b> Start with \\( {a|coef}x {b|sign} \\leq {c} \\). Subtract \\( {b} \\) from both sides: \\( {a|coef}x \\leq {c}-({b}) \\). Divide by \\( {a} \\); if a is negative, reverse the inequality. The graph shows the resulting solution."
 },
 {
   "id": "ALG 6.2b Write the Inequality",
@@ -17888,7 +17894,7 @@
       "formula": "(function(){\n  var bs = String.fromCharCode(92);\n  return '<div style=\"display:flex;flex-wrap:nowrap;gap:8px;width:100%;font-family:Arial,sans-serif;margin-top:10px\">' +\n    problems.map(function(p){\n      return '<div style=\"flex:1;min-width:0;box-sizing:border-box;padding:8px 6px\">' +\n        '<div style=\"font-size:15px;line-height:1.5;color:#202b36\"><b>' + p.label + '</b> ' + bs + '(' + p.expr + bs + ')</div>' +\n        '<div style=\"height:50px\"></div>' +\n      '</div>';\n    }).join('') +\n  '</div>';\n})()"
     },
     "answer_html": {
-      "formula": "(function(){\n  var bs = String.fromCharCode(92);\n  return '<div style=\"font-family:Arial,sans-serif;font-size:14px;color:#202b36\">' +\n    problems.map(function(p){ return '<div style=\"margin-bottom:6px\"><b>' + p.label + '</b> ' + bs + '(' + p.answer + bs + ')</div>'; }).join('') +\n  '</div>';\n})()"
+      "formula": "(function(){var bs=String.fromCharCode(92);return '<b>Method:</b> Use a common denominator, combine the numerators, and simplify. Write any whole number over that denominator first.<br>'+problems.map(function(p){return '<div style=\"margin:6px 0\"><b>'+p.label+'</b> '+bs+'('+p.expr+bs+') = <b>'+bs+'('+p.answer+bs+')</b></div>';}).join('');})()"
     }
   },
   "question": "Evaluate each expression:{question_html}",
@@ -17907,7 +17913,7 @@
       "formula": "(function(){\n  var bs = String.fromCharCode(92);\n  return '<div style=\"display:flex;flex-wrap:nowrap;gap:8px;width:100%;font-family:Arial,sans-serif;margin-top:10px\">' +\n    problems.map(function(p){\n      return '<div style=\"flex:1;min-width:0;box-sizing:border-box;padding:8px 6px\">' +\n        '<div style=\"font-size:15px;line-height:1.5;color:#202b36\"><b>' + p.label + '</b> ' + bs + '(' + p.expr + bs + ')</div>' +\n        '<div style=\"height:50px\"></div>' +\n      '</div>';\n    }).join('') +\n  '</div>';\n})()"
     },
     "answer_html": {
-      "formula": "(function(){\n  var bs = String.fromCharCode(92);\n  return '<div style=\"font-family:Arial,sans-serif;font-size:14px;color:#202b36\">' +\n    problems.map(function(p){ return '<div style=\"margin-bottom:6px\"><b>' + p.label + '</b> ' + bs + '(' + p.answer + bs + ')</div>'; }).join('') +\n  '</div>';\n})()"
+      "formula": "(function(){var bs=String.fromCharCode(92);return '<b>Method:</b> For multiplication, multiply numerators and denominators. For division, multiply by the reciprocal. Simplify each result.<br>'+problems.map(function(p){return '<div style=\"margin:6px 0\"><b>'+p.label+'</b> '+bs+'('+p.expr+bs+') = <b>'+bs+'('+p.answer+bs+')</b></div>';}).join('');})()"
     }
   },
   "question": "Evaluate each expression:{question_html}",
@@ -18043,7 +18049,7 @@
     }
   },
   "question": "Use a graphing calculator to see and sketch on the grid below the graph of \\(f(x)\\), then state the x-intercepts and y-intercepts: <br> \\( f(x) = x^2 {b|signedCoef}x {c|sign} \\)<br>{blank_graph_svg}",
-  "answer": "x-intercepts: \\( ({p}, 0), ({q}, 0) \\) <br> y-intercept: \\( (0, {c}) \\)<br>{solution_graph_svg}"
+  "answer": "Set \\( f(x)=0 \\) to find the x-intercepts. Here \\( f(x)=x^2+{b}x+{c}=(x-{p})(x-{q}) \\), so the zeros are \\( x={p} \\) and \\( x={q} \\). Set \\( x=0 \\) to find the y-intercept: \\( f(0)={c} \\).<br>x-intercepts: \\( ({p}, 0), ({q}, 0) \\)<br>y-intercept: \\( (0, {c}) \\)<br>{solution_graph_svg}"
 },
 {
   "id": "Key 3.5 I Calculator - sketch and find values of given points",
@@ -18134,7 +18140,7 @@
     }
   },
   "question": "Use a graphing calculator to see and sketch on the grid below the graph of \\(f(x) = {a|coef}x^3 {b|signedCoef}x^2 {c|signedCoef}x {d|sign}\\), then find the missing values: <br> a) \\( f({x1}) = ? \\) <br> b) \\( f({x2}) = ? \\) <br> c) \\( f(?) = {y3} \\) <br> d) \\( f(?) = {y4} \\)<br>{blank_graph_svg}",
-  "answer": "a) \\( f({x1}) = {y1} \\) <br> b) \\( f({x2}) = {y2} \\) <br> c) \\( f({x3}) = {y3} \\) <br> d) \\( f({x4}) = {y4} \\)<br>{solution_graph_svg}"
+  "answer": "Substitute each given x-value into the cubic to evaluate f(x). For a missing x-value, solve the cubic equation f(x)=the given y-value.<br>a) \\( f({x1}) = {a}({x1})^3 + {b}({x1})^2 + {c}({x1}) + {d} = {y1} \\)<br>b) \\( f({x2}) = {a}({x2})^3 + {b}({x2})^2 + {c}({x2}) + {d} = {y2} \\)<br>c) \\( f({x3}) = {y3} \\)<br>d) \\( f({x4}) = {y4} \\)<br>{solution_graph_svg}"
 },
 {
   "id": "Key 3.5 A Calculator - sketch and specify where the function is increasing and positive",
@@ -18179,10 +18185,13 @@
     },
     "solution_graph_svg": {
       "formula": "graph_assets.solution"
-    }
+    },
+          "opens_text": { "formula": "a > 0 ? 'opens upward' : 'opens downward'" },
+          "increasing_interval": { "formula": "a > 0 ? 'x > ' + h : 'x < ' + h" },
+          "positive_interval": { "formula": "a > 0 ? 'x < ' + z1 + ' or x > ' + z2 : z1 + ' < x < ' + z2" }
   },
   "question": "Use a graphing calculator to see and sketch on the grid below the graph of \\(f(x) = {a|coef}x^2 {b|signedCoef}x {c|sign}\\) <br> a) Identify the intervals (if any) where the function is increasing. <br> b) Identify the intervals where the function is positive.<br>{blank_graph_svg}",
-  "answer": "a) It will change from increasing to decreasing at \\( x = {h} \\) <br> b) It will change from positive to negative at \\( x = {z1} \\) and \\( x = {z2} \\).<br>{solution_graph_svg}"
+  "answer": "The vertex is at \\( x={h} \\), and the zeros are \\( x={z1} \\) and \\( x={z2} \\). Since \\( a={a} \\), the parabola {opens_text}.<br>a) Increasing on: \\( {increasing_interval} \\).<br>b) Positive on: \\( {positive_interval} \\).<br>{solution_graph_svg}"
 },
 {
   "id": "Key 6-2 I Rental",
@@ -24260,7 +24269,7 @@
           }
         },
         "question": "Consider the statement: \"{orig_text}\"<br><br>Identify each statement by its letter:<br>A. Converse<br>B. Inverse<br>C. Contrapositive<br><br>1. {text1}<br>2. {text2}<br>3. {text3}",
-        "answer": "1. {ans1}, 2. {ans2}, 3. {ans3}"
+        "answer": "1. {ans1}, 2. {ans2}, 3. {ans3}<br><br><b>How to identify each form:</b><br><b>Converse:</b> switch the hypothesis and conclusion: {conv_txt}<br><b>Inverse:</b> negate both parts: {inv_txt}<br><b>Contrapositive:</b> switch the parts and negate both: {cont_txt}"
       },
       {
         "id": "GEO 3.3a Inductive vs Deductive Reasoning",
@@ -24542,7 +24551,7 @@
         "difficulty": "basic",
         "variables": {},
         "question": "Write the five parts of a proof.",
-        "answer": "1. Given statements<br>2. Prove statement<br>3. Figure<br>4. Statements<br>5. Reasons"
+        "answer": "1. Given statements<br>2. Prove statement<br>3. Figure<br>4. Statements<br>5. Reasons<br><br><b>What each part does:</b> The given statements provide the starting facts. The prove statement names the conclusion to establish. The figure represents the situation. The statements column records each step, and the reasons column explains why each step follows."
       },
       {
         "id": "GEO 3-5 Segment Proofs",
@@ -24687,7 +24696,7 @@
           }
         },
         "question": "Given: {proof_givens}.<br>Prove: {proof_goal}.<br><br>Complete the two-column proof by choosing the two missing reasons.<br><table border=1><tr><th>Statements</th><th>Reasons</th></tr><tr><td>1. {statement1}</td><td>{reason1}</td></tr><tr><td>2. {statement2}</td><td>{reason2}</td></tr><tr><td>3. {statement3}</td><td>{reason3}</td></tr><tr><td>4. {statement4}</td><td>{reason4}</td></tr><tr><td>5. {statement5}</td><td>{reason5}</td></tr><tr><td>6. {statement6}</td><td>{reason6}</td></tr></table><br><b>Options for each blank:</b><br>A. {optA} &nbsp; B. {optB} &nbsp; C. {optC} &nbsp; D. {optD} &nbsp; E. {optE}",
-        "answer": "<b>Proof solution:</b><br>Given: {proof_givens}. Goal: {proof_goal}.<br>Blank {blank1_step}: {blank1_letter} - {blank1_reason}.<br>Blank {blank2_step}: {blank2_letter} - {blank2_reason}. Segment congruence notation uses a bar over the letters."
+        "answer": "<b>Proof solution:</b><br>Given: {proof_givens}. Goal: {proof_goal}.<br>Blank {blank1_step}: {blank1_letter} - {blank1_reason}.<br>Blank {blank2_step}: {blank2_letter} - {blank2_reason}. Segment congruence notation uses a bar over the letters.<br><br><b>Reasoning:</b> The reasons connect each statement to the line before it. The definition of congruence changes congruent segments to equal lengths; segment addition breaks a whole segment into adjacent parts; the addition property adds the same length to both sides; substitution replaces equal quantities; and the transitive property links quantities equal to the same value."
       },
       {
         "id": "GEO 3-6 Angle Proofs",
@@ -24909,7 +24918,7 @@
           }
         },
         "question": "The cube shows eight vertices labeled with capital letters.<br><div style=\"display:grid;grid-template-columns:minmax(0,400px) minmax(180px,1fr);align-items:start;gap:20px\"><div>{cube_svg}</div><div>For \\( \\overleftrightarrow{{{target_line}}} \\):<br>A) List all lines that are skew to it.<br><br>B) List all lines that are perpendicular to it.</div></div>",
-        "answer": "For \\( \\overleftrightarrow{{{target_line}}} \\):<br>A) Skew: {skew_edge_answer}.<br>B) Perpendicular: {perpendicular_edge_answer}."
+        "answer": "For \\( \\overleftrightarrow{{{target_line}}} \\):<br>A) Skew: {skew_edge_answer}.<br>B) Perpendicular: {perpendicular_edge_answer}.<br><br><b>Why:</b> Skew lines do not intersect and are not in the same plane. Perpendicular lines intersect at a right angle."
       },
       {
         "id": "GEO 3-7b Angle Pairs",
@@ -24970,7 +24979,7 @@
           }
         },
         "question": "<div style=\"display:grid;grid-template-columns:minmax(0,360px) minmax(300px,1fr);align-items:center;gap:18px\"><div>{transversal_diagram}</div><div>For each pair of angles, mark the box for its relationship.<br><br><table border=\"1\" cellpadding=\"5\" style=\"border-collapse:collapse;width:100%;text-align:center\"><thead><tr><th>Angles</th><th>Alternate<br>interior</th><th>Alternate<br>exterior</th><th>Corresponding</th><th>Consecutive<br>interior</th></tr></thead><tbody><tr><th>{angle_pair_1}</th><td>&#9744;</td><td>&#9744;</td><td>&#9744;</td><td>&#9744;</td></tr><tr><th>{angle_pair_2}</th><td>&#9744;</td><td>&#9744;</td><td>&#9744;</td><td>&#9744;</td></tr><tr><th>{angle_pair_3}</th><td>&#9744;</td><td>&#9744;</td><td>&#9744;</td><td>&#9744;</td></tr><tr><th>{angle_pair_4}</th><td>&#9744;</td><td>&#9744;</td><td>&#9744;</td><td>&#9744;</td></tr><tr><th>{angle_pair_5}</th><td>&#9744;</td><td>&#9744;</td><td>&#9744;</td><td>&#9744;</td></tr></tbody></table></div></div>",
-        "answer": "<table border=\"1\" cellpadding=\"5\" style=\"border-collapse:collapse;width:100%;text-align:center\"><thead><tr><th>Angles</th>{answer_grid}</tr></thead><tbody>{answer_grid_rows}</tbody></table>"
+        "answer": "<table border=\"1\" cellpadding=\"5\" style=\"border-collapse:collapse;width:100%;text-align:center\"><thead><tr><th>Angles</th>{answer_grid}</tr></thead><tbody>{answer_grid_rows}</tbody></table><br><b>How to classify the pairs:</b> Alternate interior angles lie between the parallel lines on opposite sides of the transversal. Alternate exterior angles lie outside the lines on opposite sides. Corresponding angles occupy matching positions at the two intersections. Consecutive interior angles lie between the lines on the same side of the transversal."
       },
       {
         "id": "GEO 3-7I Solving for x",
@@ -25130,7 +25139,7 @@
           }
         },
         "question": "Four points define two lines: \\(A({a_x},{a_y})\\), \\(B({b_x},{b_y})\\), \\(C({c_x},{c_y})\\), and \\(D({d_x},{d_y})\\). Graph \\(\\overleftrightarrow{AB}\\) and \\(\\overleftrightarrow{CD}\\) on the grid, then determine whether the lines are parallel, perpendicular, or neither.<br>{blank_grid_svg}",
-        "answer": "<b>Classification:</b> The lines are {line_relationship}.<br><b>Slope of \\(AB\\):</b> \\(m_1={slope_one_text}\\). <b>Equation:</b> \\({equation_one}\\).<br><b>Slope of \\(CD\\):</b> \\(m_2={slope_two_text}\\). <b>Equation:</b> \\({equation_two}\\).<br><b>Graph:</b><br>{solution_graph_svg}"
+        "answer": "<b>Classification:</b> The lines are {line_relationship}.<br><b>Slope of \\(AB\\):</b> \\(m_1={slope_one_text}\\). <b>Equation:</b> \\({equation_one}\\).<br><b>Slope of \\(CD\\):</b> \\(m_2={slope_two_text}\\). <b>Equation:</b> \\({equation_two}\\).<br><b>Graph:</b><br>{solution_graph_svg}<br><b>Why:</b> Equal slopes indicate parallel lines; negative reciprocal slopes indicate perpendicular lines; otherwise the lines are neither."
       },
       {
         "id": "GEO 3.8b Perpendicular to a Line",
@@ -26042,7 +26051,7 @@
       "formula": "(function(){\n  var bs = String.fromCharCode(92);\n  return '<div style=\"display:flex;flex-wrap:nowrap;gap:8px;width:100%;font-family:Arial,sans-serif;margin-top:10px\">' +\n    problems.map(function(p){\n      return '<div style=\"flex:1;min-width:0;box-sizing:border-box;padding:8px 6px\">' +\n        '<div style=\"font-size:15px;line-height:1.5;color:#202b36\"><b>' + p.label + '</b> ' + bs + '(' + p.expr + bs + ')</div>' +\n        '<div style=\"height:50px\"></div>' +\n      '</div>';\n    }).join('') +\n  '</div>';\n})()"
     },
     "answer_html": {
-      "formula": "(function(){\n  var bs = String.fromCharCode(92);\n  return '<div style=\"font-family:Arial,sans-serif;font-size:14px;color:#202b36\">' +\n    problems.map(function(p){ return '<div style=\"margin-bottom:6px\"><b>' + p.label + '</b> ' + bs + '(' + p.answer + bs + ')</div>'; }).join('') +\n  '</div>';\n})()"
+      "formula": "(function(){var bs=String.fromCharCode(92);return '<b>Method:</b> Use a common denominator, combine the numerators, and simplify. Write any whole number over that denominator first.<br>'+problems.map(function(p){return '<div style=\"margin:6px 0\"><b>'+p.label+'</b> '+bs+'('+p.expr+bs+') = <b>'+bs+'('+p.answer+bs+')</b></div>';}).join('');})()"
     }
   },
   "question": "Evaluate each expression:{question_html}",
@@ -26061,7 +26070,7 @@
       "formula": "(function(){\n  var bs = String.fromCharCode(92);\n  return '<div style=\"display:flex;flex-wrap:nowrap;gap:8px;width:100%;font-family:Arial,sans-serif;margin-top:10px\">' +\n    problems.map(function(p){\n      return '<div style=\"flex:1;min-width:0;box-sizing:border-box;padding:8px 6px\">' +\n        '<div style=\"font-size:15px;line-height:1.5;color:#202b36\"><b>' + p.label + '</b> ' + bs + '(' + p.expr + bs + ')</div>' +\n        '<div style=\"height:50px\"></div>' +\n      '</div>';\n    }).join('') +\n  '</div>';\n})()"
     },
     "answer_html": {
-      "formula": "(function(){\n  var bs = String.fromCharCode(92);\n  return '<div style=\"font-family:Arial,sans-serif;font-size:14px;color:#202b36\">' +\n    problems.map(function(p){ return '<div style=\"margin-bottom:6px\"><b>' + p.label + '</b> ' + bs + '(' + p.answer + bs + ')</div>'; }).join('') +\n  '</div>';\n})()"
+      "formula": "(function(){var bs=String.fromCharCode(92);return '<b>Method:</b> For multiplication, multiply numerators and denominators. For division, multiply by the reciprocal. Simplify each result.<br>'+problems.map(function(p){return '<div style=\"margin:6px 0\"><b>'+p.label+'</b> '+bs+'('+p.expr+bs+') = <b>'+bs+'('+p.answer+bs+')</b></div>';}).join('');})()"
     }
   },
   "question": "Evaluate each expression:{question_html}",
@@ -26197,7 +26206,7 @@
     }
   },
   "question": "Use a graphing calculator to see and sketch on the grid below the graph of \\(f(x)\\), then state the x-intercepts and y-intercepts: <br> \\( f(x) = x^2 {b|signedCoef}x {c|sign} \\)<br>{blank_graph_svg}",
-  "answer": "x-intercepts: \\( ({p}, 0), ({q}, 0) \\) <br> y-intercept: \\( (0, {c}) \\)<br>{solution_graph_svg}"
+  "answer": "Set \\( f(x)=0 \\) to find the x-intercepts. Here \\( f(x)=x^2+{b}x+{c}=(x-{p})(x-{q}) \\), so the zeros are \\( x={p} \\) and \\( x={q} \\). Set \\( x=0 \\) to find the y-intercept: \\( f(0)={c} \\).<br>x-intercepts: \\( ({p}, 0), ({q}, 0) \\)<br>y-intercept: \\( (0, {c}) \\)<br>{solution_graph_svg}"
 },
 {
   "id": "Key 3.5 I Calculator - sketch and find values of given points",
@@ -26288,7 +26297,7 @@
     }
   },
   "question": "Use a graphing calculator to see and sketch on the grid below the graph of \\(f(x) = {a|coef}x^3 {b|signedCoef}x^2 {c|signedCoef}x {d|sign}\\), then find the missing values: <br> a) \\( f({x1}) = ? \\) <br> b) \\( f({x2}) = ? \\) <br> c) \\( f(?) = {y3} \\) <br> d) \\( f(?) = {y4} \\)<br>{blank_graph_svg}",
-  "answer": "a) \\( f({x1}) = {y1} \\) <br> b) \\( f({x2}) = {y2} \\) <br> c) \\( f({x3}) = {y3} \\) <br> d) \\( f({x4}) = {y4} \\)<br>{solution_graph_svg}"
+  "answer": "Substitute each given x-value into the cubic to evaluate f(x). For a missing x-value, solve the cubic equation f(x)=the given y-value.<br>a) \\( f({x1}) = {a}({x1})^3 + {b}({x1})^2 + {c}({x1}) + {d} = {y1} \\)<br>b) \\( f({x2}) = {a}({x2})^3 + {b}({x2})^2 + {c}({x2}) + {d} = {y2} \\)<br>c) \\( f({x3}) = {y3} \\)<br>d) \\( f({x4}) = {y4} \\)<br>{solution_graph_svg}"
 },
 {
   "id": "Key 3.5 A Calculator - sketch and specify where the function is increasing and positive",
@@ -26333,10 +26342,13 @@
     },
     "solution_graph_svg": {
       "formula": "graph_assets.solution"
-    }
+    },
+          "opens_text": { "formula": "a > 0 ? 'opens upward' : 'opens downward'" },
+          "increasing_interval": { "formula": "a > 0 ? 'x > ' + h : 'x < ' + h" },
+          "positive_interval": { "formula": "a > 0 ? 'x < ' + z1 + ' or x > ' + z2 : z1 + ' < x < ' + z2" }
   },
   "question": "Use a graphing calculator to see and sketch on the grid below the graph of \\(f(x) = {a|coef}x^2 {b|signedCoef}x {c|sign}\\) <br> a) Identify the intervals (if any) where the function is increasing. <br> b) Identify the intervals where the function is positive.<br>{blank_graph_svg}",
-  "answer": "a) It will change from increasing to decreasing at \\( x = {h} \\) <br> b) It will change from positive to negative at \\( x = {z1} \\) and \\( x = {z2} \\).<br>{solution_graph_svg}"
+  "answer": "The vertex is at \\( x={h} \\), and the zeros are \\( x={z1} \\) and \\( x={z2} \\). Since \\( a={a} \\), the parabola {opens_text}.<br>a) Increasing on: \\( {increasing_interval} \\).<br>b) Positive on: \\( {positive_interval} \\).<br>{solution_graph_svg}"
 },
 {
   "id": "Key 6-2 I Rental",
@@ -27285,7 +27297,30 @@
   },
   "question": "{question_html}",
   "answer": "{answer_html}"
+},
+{
+  "id": "GEO 9.2a",
+  "type": "template",
+  "objective": "Pythagorean Theorem: Finding a Missing Side Length (Leg or Hypotenuse)",
+  "difficulty": "basic",
+  "variables": {
+    "part1": {
+      "formula": "(function(){function rc(a){return a[Math.floor(Math.random()*a.length)];}function simpRad(n){var out=1,inn=n;for(var k=Math.floor(Math.sqrt(n));k>=2;k--){if(inn%(k*k)===0){out=k;inn=inn/(k*k);break;}}var tex=inn===1?String(out):(out===1?('\\\\sqrt{'+inn+'}'):(out+'\\\\sqrt{'+inn+'}'));var svgTxt=inn===1?String(out):(out===1?('√'+inn):(out+'√'+inn));var dec=Math.sqrt(n).toFixed(2).replace(/\\.00$/,'');return{n:n,out:out,inn:inn,tex:tex,svgTxt:svgTxt,dec:dec,dispTex:(inn===1?tex:(tex+' \\\\approx '+dec))};}var pairs=[[5,8],[6,9],[5,12],[6,10],[7,10],[8,11],[7,12],[8,15],[9,12],[10,14]];var pr=rc(pairs),a=pr[0],b=pr[1];var hypSq=a*a+b*b,legSq=b*b-a*a;var rHyp=simpRad(hypSq),rLeg=simpRad(legSq);function triSvg(legL,legB,hypL,title){var x0=46,y0=152,x1=46,y1=42,x2=226,y2=152;var o='<svg viewBox=\"0 0 265 182\" style=\"width:100%;max-width:255px;height:auto;display:block;margin:6px auto 0 auto;padding:0;background:#fff\">';o+='<text x=\"132\" y=\"18\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1d6fa5\">'+title+'</text>';o+='<polygon points=\"'+x1+','+y1+' '+x0+','+y0+' '+x2+','+y2+'\" fill=\"rgba(29,111,165,0.06)\" stroke=\"#202b36\" stroke-width=\"2\" stroke-linejoin=\"round\"/>';o+='<polyline points=\"'+(x0+10)+','+y0+' '+(x0+10)+','+(y0-10)+' '+x0+','+(y0-10)+'\" fill=\"none\" stroke=\"#d9383a\" stroke-width=\"1.6\"/>';o+='<text x=\"36\" y=\"102\" text-anchor=\"end\" font-family=\"Arial,sans-serif\" font-size=\"12.5\" font-weight=\"bold\" fill=\"#000\">'+legL+'</text>';o+='<text x=\"136\" y=\"170\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"12.5\" font-weight=\"bold\" fill=\"#000\">'+legB+'</text>';o+='<text x=\"148\" y=\"88\" text-anchor=\"start\" font-family=\"Arial,sans-serif\" font-size=\"12.5\" font-weight=\"bold\" fill=\"#b82527\">'+hypL+'</text></svg>';return o;}var svg1=triSvg(String(a),String(b),rHyp.svgTxt,'Option 1: '+a+' and '+b+' are legs');var svg2=triSvg(String(a),rLeg.svgTxt,String(b),'Option 2: '+b+' is the hypotenuse');return{a:a,b:b,hypSq:hypSq,legSq:legSq,rHyp:rHyp,rLeg:rLeg,svg1:svg1,svg2:svg2};})()"
+    },
+    "part2": {
+      "formula": "(function(){var d=part1,a=d.a,b=d.b,rh=d.rHyp,rl=d.rLeg;var c1='<b>Option 1 (Both \\\\('+a+'\\\\) and \\\\('+b+'\\\\) are legs, solving for hypotenuse \\\\(c\\\\)):</b><br>&bull; Set up the Pythagorean Theorem: &nbsp;\\\\(a^2 + b^2 = c^2\\\\)<br>&bull; Substitute \\\\(a = '+a+'\\\\) and \\\\(b = '+b+'\\\\): &nbsp;\\\\('+a+'^2 + '+b+'^2 = c^2 \\\\rightarrow '+(a*a)+' + '+(b*b)+' = c^2 \\\\rightarrow c^2 = '+d.hypSq+'\\\\)<br>&bull; Take the square root: &nbsp;\\\\(c = \\\\sqrt{'+d.hypSq+'} = '+rh.dispTex+'\\\\)'+d.svg1;var c2='<b>Option 2 (\\\\('+b+'\\\\) is the hypotenuse and \\\\('+a+'\\\\) is a leg, solving for leg \\\\(x\\\\)):</b><br>&bull; Set up the Pythagorean Theorem: &nbsp;\\\\(x^2 + a^2 = b^2\\\\)<br>&bull; Substitute \\\\(a = '+a+'\\\\) and \\\\(b = '+b+'\\\\): &nbsp;\\\\(x^2 + '+a+'^2 = '+b+'^2 \\\\rightarrow x^2 + '+(a*a)+' = '+(b*b)+' \\\\rightarrow x^2 = '+d.legSq+'\\\\)<br>&bull; Take the square root: &nbsp;\\\\(x = \\\\sqrt{'+d.legSq+'} = '+rl.dispTex+'\\\\)'+d.svg2;var ansHdr='\\\\('+rh.tex+'\\\\) &nbsp;or&nbsp; \\\\('+rl.tex+'\\\\)';var aRow='<div style=\"width:100%;display:flex;flex-wrap:nowrap;justify-content:space-between;gap:16px;margin:0;padding:0;box-sizing:border-box;align-items:stretch\"><div style=\"flex:1 1 50%;width:50%;min-width:0;box-sizing:border-box;break-inside:avoid;border:1px solid #d0d7de;border-radius:6px;padding:10px;background:#fafbfc;text-align:left;font-size:12px;line-height:1.55\">'+c1+'</div><div style=\"flex:1 1 50%;width:50%;min-width:0;box-sizing:border-box;break-inside:avoid;border:1px solid #d0d7de;border-radius:6px;padding:10px;background:#fafbfc;text-align:left;font-size:12px;line-height:1.55\">'+c2+'</div></div>';var aHtml='<div style=\"width:100%;box-sizing:border-box;text-align:left\"><div style=\"font-size:14px;font-weight:bold;color:#1d6fa5;margin:0 0 8px 0\">Answer (Two Valid Solutions): '+ansHdr+'</div>'+aRow+'</div>';return{question_html:'Two sides of a triangle have lengths \\\\('+a+'\\\\) and \\\\('+b+'\\\\). Find a third side length that makes the triangle a right triangle, and sketch your triangle showing all three side lengths.',answer_html:aHtml};})()"
+    },
+    "question_html": {
+      "formula": "part2.question_html"
+    },
+    "answer_html": {
+      "formula": "part2.answer_html"
+    }
+  },
+  "question": "{question_html}",
+  "answer": "{answer_html}"
 }
+
 
 
 
