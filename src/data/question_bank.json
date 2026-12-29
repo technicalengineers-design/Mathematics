@@ -26327,8 +26327,6 @@
   "question": "{question_html}",
   "answer": "{answer_html}"
 },
-
-
 {
   "id": "GEO 5-5 B Right Triangle Congruency Proof",
   "type": "template",
@@ -26395,13 +26393,6 @@
   "question": "{question_html}",
   "answer": "{answer_html}"
 }
-
-
-
-
-
-
-
     ],
     "6 Triangles": [
 {
@@ -27424,6 +27415,11 @@
 
 
 
+
+
+
+    ],
+    "10 Circles": [
 
 
 
