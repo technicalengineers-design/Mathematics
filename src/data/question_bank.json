@@ -27420,6 +27420,28 @@
 
     ],
     "10 Circles": [
+{
+  "id": "GEO 10.1a Circle Parts",
+  "type": "template",
+  "objective": "Identify and define the center, radius, diameter, and chord of a circle",
+  "difficulty": "basic",
+  "variables": {
+    "part1": {
+      "formula": "(function(){function shuf(a){return a.slice(0).sort(function(){return Math.random()-0.5;});}var safe=['A','B','C','D','E','F','G','H','J','K','L','M','N','P','Q','R','T','W','X','Y','Z'];var pts=shuf(safe).slice(0,5),vO=pts[0],vA=pts[1],vB=pts[2],vC=pts[3],vD=pts[4];var cx=145,cy=125,r=82;var aDeg=195,bDeg=15,cDeg=285,dDeg=115,eDeg=235;function pt(deg){var rad=deg*Math.PI/180;return{x:cx+r*Math.cos(rad),y:cy-r*Math.sin(rad)};}var pA=pt(aDeg),pB=pt(bDeg),pC=pt(cDeg),pD=pt(dDeg),pE=pt(eDeg);var svg='<svg viewBox=\"0 0 295 250\" style=\"width:100%;max-width:295px;height:auto;display:block;margin:0;padding:0;background:#fff\">';svg+='<circle cx=\"'+cx+'\" cy=\"'+cy+'\" r=\"'+r+'\" fill=\"rgba(29,111,165,0.04)\" stroke=\"#202b36\" stroke-width=\"2.2\"/>';svg+='<line x1=\"'+pA.x.toFixed(1)+'\" y1=\"'+pA.y.toFixed(1)+'\" x2=\"'+pB.x.toFixed(1)+'\" y2=\"'+pB.y.toFixed(1)+'\" stroke=\"#1d6fa5\" stroke-width=\"2.2\"/>';svg+='<line x1=\"'+cx+'\" y1=\"'+cy+'\" x2=\"'+pC.x.toFixed(1)+'\" y2=\"'+pC.y.toFixed(1)+'\" stroke=\"#d9383a\" stroke-width=\"2.2\"/>';svg+='<line x1=\"'+pD.x.toFixed(1)+'\" y1=\"'+pD.y.toFixed(1)+'\" x2=\"'+pE.x.toFixed(1)+'\" y2=\"'+pE.y.toFixed(1)+'\" stroke=\"#16a34a\" stroke-width=\"2.2\"/>';function dot(x,y,col){return'<circle cx=\"'+x.toFixed(1)+'\" cy=\"'+y.toFixed(1)+'\" r=\"3.8\" fill=\"'+col+'\" stroke=\"#fff\" stroke-width=\"1\"/>';}svg+=dot(cx,cy,'#202b36')+dot(pA.x,pA.y,'#1d6fa5')+dot(pB.x,pB.y,'#1d6fa5')+dot(pC.x,pC.y,'#d9383a')+dot(pD.x,pD.y,'#16a34a')+dot(pE.x,pE.y,'#16a34a');function vLbl(p,txt,col){var dx=p.x-cx,dy=p.y-cy,L=Math.hypot(dx,dy)||1;return'<text x=\"'+(p.x+(dx/L)*14).toFixed(1)+'\" y=\"'+(p.y+(dy/L)*14+4).toFixed(1)+'\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"'+col+'\">'+txt+'</text>';}svg+='<text x=\"'+(cx-6)+'\" y=\"'+(cy-9)+'\" text-anchor=\"end\" font-family=\"Arial,sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#202b36\">'+vO+'</text>';svg+=vLbl(pA,vA,'#1d6fa5')+vLbl(pB,vB,'#1d6fa5')+vLbl(pC,vC,'#d9383a')+vLbl(pD,vD,'#16a34a')+vLbl(pE,vE,'#16a34a');svg+='<text x=\"186\" y=\"108\" font-family=\"Arial,sans-serif\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#1d6fa5\">diameter</text>';svg+='<text x=\"162\" y=\"174\" font-family=\"Arial,sans-serif\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#d9383a\">radius</text>';svg+='<text x=\"74\" y=\"88\" text-anchor=\"end\" font-family=\"Arial,sans-serif\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#16a34a\">chord</text>';svg+='</svg>';return{vO:vO,vA:vA,vB:vB,vC:vC,vD:vD,vE:vE,svg:svg};})()"
+    },
+    "part2": {
+      "formula": "(function(){var d=part1,O=d.vO,A=d.vA,B=d.vB,C=d.vC,D=d.vD,E=d.vE;function ov(s){return'<span style=\"text-decoration:overline\">'+s+'</span>';}var qHtml='<div style=\"width:100%;display:flex;flex-wrap:nowrap;justify-content:space-between;align-items:stretch;gap:18px;margin:4px 0 0 0;padding:0;box-sizing:border-box\"><div style=\"flex:0 0 33.33%;width:33.33%;min-width:0;box-sizing:border-box;font-size:14.5px;line-height:1.55;text-align:left\">Draw a circle and label points on it to identify and specify each of the following parts:<br><b>1.</b> Center<br><b>2.</b> Radius<br><b>3.</b> Diameter<br><b>4.</b> Chord</div><div style=\"flex:1 1 66.67%;width:66.67%;min-width:0;min-height:220px;box-sizing:border-box;border:1px dashed #cbd5e1;border-radius:6px;background:#fcfcfd\"></div></div>';var defs='<div style=\"font-size:13px;line-height:1.65\"><b>Sample Sample Labeling (Circle '+O+'):</b><br>&bull; <b>Center:</b> Point <b>'+O+'</b> (the fixed point equidistant from every point on the circle).<br>&bull; <b>Radius:</b> Segment <b>'+ov(O+C)+'</b> (also '+ov(O+A)+' or '+ov(O+B)+') &mdash; a segment connecting the center '+O+' to a point on the circle.<br>&bull; <b>Diameter:</b> Segment <b>'+ov(A+B)+'</b> &mdash; a chord that passes directly through the center '+O+' with endpoints '+A+' and '+B+' on the circle.<br>&bull; <b>Chord:</b> Segment <b>'+ov(D+E)+'</b> (note: diameter '+ov(A+B)+' is also a special chord) &mdash; a segment whose endpoints '+D+' and '+E+' both lie on the circle.</div>';var aHtml='<div style=\"width:100%;box-sizing:border-box;border:1px solid #d0d7de;border-radius:6px;padding:12px;margin:0;background:#fafbfc;text-align:left\"><div style=\"font-size:14.5px;font-weight:bold;color:#1d6fa5;margin:0 0 8px 0\">Answer (Example Using Circle '+O+'):</div><div style=\"display:flex;flex-wrap:nowrap;justify-content:flex-start;align-items:center;gap:22px\"><div style=\"flex:0 0 295px;width:295px\">'+d.svg+'</div><div style=\"flex:1 1 auto;min-width:0\">'+defs+'</div></div></div>';return{question_html:qHtml,answer_html:aHtml};})()"
+    },
+    "question_html": {
+      "formula": "part2.question_html"
+    },
+    "answer_html": {
+      "formula": "part2.answer_html"
+    }
+  },
+  "question": "{question_html}",
+  "answer": "{answer_html}"
+}
 
 
 
