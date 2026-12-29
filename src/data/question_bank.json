@@ -23227,44 +23227,6 @@
         "question": "A circle is drawn on a coordinate plane with coordinates measured in meters. The center of the circle is at point C({h}, {k}), and a point on the outer edge of the circle is located at P({p_x}, {p_y}). <br><br>Find the <b>circumference</b> and the <b>area</b> of the circle.",
         "answer": "1. **Find the radius (r):** Use the distance formula between center C({h}, {k}) and point P({p_x}, {p_y}). <br> r = &radic;<span style='border-top:1px solid;'>( {p_x} - {h} )&sup2; + ( {p_y} - {k} )&sup2;</span> <br> r = &radic;<span style='border-top:1px solid;'>{r_squared}</span> <br> r = {r} m <br><br>2. **Calculate Circumference:** <br> - Exact: C = 2 * pi * r = 2 * pi * {r} = {circumference_coefficient}pi m <br> - Decimal Approximation: {circumference_approx} m (to four significant figures) <br><br>3. **Calculate Area:** <br> - Exact: A = pi * r&sup2; = pi * ({r})&sup2; = {r_squared}pi m&sup2; <br> - Decimal Approximation: {area_approx} m&sup2; (to four significant figures)."
       },
-{
-  "id": "GEO 2.3 B1 Hexagonal Edge Length",
-  "type": "template",
-  "objective": "Calculating the outer perimeter of a compound figure built on a regular hexagon using the Pythagorean theorem and circle circumference",
-  "difficulty": "intermediate",
-  "variables": {
-    "data": {
-      "formula": "(function(){\nvar sides=6;\nvar baseName='hexagon';\nvar units=[\n  {abbr:'mm',name:'millimeters'},\n  {abbr:'cm',name:'centimeters'},\n  {abbr:'in.',name:'inches'},\n  {abbr:'ft',name:'feet'},\n  {abbr:'yd',name:'yards'},\n  {abbr:'m',name:'meters'},\n  {abbr:'km',name:'kilometers'},\n  {abbr:'mi',name:'miles'}\n];\nvar unit=units[Math.floor(Math.random()*units.length)];\nvar halfSide=3+Math.floor(Math.random()*8);\nvar sideLen=halfSide*2;\nvar h=4+Math.floor(Math.random()*9);\nvar slantSq=halfSide*halfSide+h*h;\nvar slantExact=Math.round(Math.sqrt(slantSq));\nvar isSlantInt=(slantExact*slantExact===slantSq);\nvar slantStr=isSlantInt?String(slantExact):'&radic;('+slantSq+')';\nvar slantDec=(Math.sqrt(slantSq)).toFixed(2);\n\nvar edgeTypes=[];\nvar hasTri=false,hasSemi=false;\nwhile(!hasTri||!hasSemi){\n  edgeTypes=[];hasTri=false;hasSemi=false;\n  for(var i=0;i<sides;i++){\n    var r=Math.random();\n    if(r<0.42){edgeTypes.push('tri');hasTri=true;}\n    else if(r<0.82){edgeTypes.push('semi');hasSemi=true;}\n    else{edgeTypes.push('flat');}\n  }\n}\n\nvar nTri=0,nSemi=0,nFlat=0;\nfor(var k=0;k<sides;k++){\n  if(edgeTypes[k]==='tri')nTri++;\n  else if(edgeTypes[k]==='semi')nSemi++;\n  else nFlat++;\n}\n\nvar cx=260,cy=230,R=92;\nvar pts=[];\nfor(var i=0;i<sides;i++){\n  var ang=-Math.PI/2+(2*Math.PI*i)/sides;\n  pts.push({x:cx+R*Math.cos(ang),y:cy+R*Math.sin(ang)});\n}\n\nvar polyStr=pts.map(function(p){return p.x.toFixed(1)+','+p.y.toFixed(1);}).join(' ');\nvar shapesSvg='<polygon points=\"'+polyStr+'\" fill=\"#e8eef3\" stroke=\"#202b36\" stroke-width=\"2.2\"/>';\nvar dashedSvg='';\nvar labels=[];\n\nvar labeledTri=false,labeledSemi=false,labeledFlat=false;\nvar sidePx=2*R*Math.sin(Math.PI/sides);\nvar triPx=Math.min(62,Math.max(38,sidePx*0.65));\n\nfunction addLabel(x,y,txt,color){\n  var w=txt.length*9.6+12;\n  var hBox=22;\n  labels.push('<g><rect x=\"'+(x-w/2).toFixed(1)+'\" y=\"'+(y-hBox/2).toFixed(1)+'\" width=\"'+w.toFixed(1)+'\" height=\"'+hBox+'\" rx=\"4\" fill=\"#ffffff\" fill-opacity=\"0.96\" stroke=\"#d0d7de\" stroke-width=\"0.9\"/><text x=\"'+x.toFixed(1)+'\" y=\"'+(y+5.5).toFixed(1)+'\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"bold\" fill=\"'+color+'\" text-anchor=\"middle\">'+txt+'</text></g>');\n}\n\nfor(var i=0;i<sides;i++){\n  var p1=pts[i];\n  var p2=pts[(i+1)%sides];\n  var mx=(p1.x+p2.x)/2;\n  var my=(p1.y+p2.y)/2;\n  var dx=p2.x-p1.x;\n  var dy=p2.y-p1.y;\n  var len=Math.sqrt(dx*dx+dy*dy);\n  var nx=dy/len;\n  var ny=-dx/len;\n  // Ensure outward normal points away from center\n  if((mx-cx)*nx+(my-cy)*ny<0){nx=-nx;ny=-ny;}\n\n  if(edgeTypes[i]==='tri'){\n    var apexX=mx+nx*triPx;\n    var apexY=my+ny*triPx;\n    var tPts=p1.x.toFixed(1)+','+p1.y.toFixed(1)+' '+apexX.toFixed(1)+','+apexY.toFixed(1)+' '+p2.x.toFixed(1)+','+p2.y.toFixed(1);\n    shapesSvg+='<polygon points=\"'+tPts+'\" fill=\"#dbeafe\" stroke=\"#202b36\" stroke-width=\"2\"/>';\n    if(!labeledTri){\n      labeledTri=true;\n      dashedSvg+='<line x1=\"'+mx.toFixed(1)+'\" y1=\"'+my.toFixed(1)+'\" x2=\"'+apexX.toFixed(1)+'\" y2=\"'+apexY.toFixed(1)+'\" stroke=\"#b91c1c\" stroke-width=\"1.6\" stroke-dasharray=\"4,3\"/>';\n      // Right-angle marker at midpoint\n      var ux=dx/len,uy=dy/len,sz=7;\n      var ra1x=mx+ux*sz,ra1y=my+uy*sz;\n      var ra2x=ra1x+nx*sz,ra2y=ra1y+ny*sz;\n      var ra3x=mx+nx*sz,ra3y=my+ny*sz;\n      dashedSvg+='<polyline points=\"'+ra1x.toFixed(1)+','+ra1y.toFixed(1)+' '+ra2x.toFixed(1)+','+ra2y.toFixed(1)+' '+ra3x.toFixed(1)+','+ra3y.toFixed(1)+'\" fill=\"none\" stroke=\"#b91c1c\" stroke-width=\"1.3\"/>';\n      // Pull height label outward beyond the apex\n      var lblX=apexX+nx*26;\n      var lblY=apexY+ny*26;\n      addLabel(lblX,lblY,'h = '+h+' '+unit.abbr,'#b91c1c');\n    }\n  } else if(edgeTypes[i]==='semi'){\n    var radPx=len/2;\n    var arcPts=[];\n    var steps=36;\n    for(var st=0;st<=steps;st++){\n      var theta=Math.PI*(st/steps);\n      var along=-Math.cos(theta)*radPx;\n      var out=Math.sin(theta)*radPx;\n      var ux2=dx/len,uy2=dy/len;\n      var px=mx+ux2*along+nx*out;\n      var py=my+uy2*along+ny*out;\n      arcPts.push(px.toFixed(1)+','+py.toFixed(1));\n    }\n    shapesSvg+='<polygon points=\"'+arcPts.join(' ')+'\" fill=\"#dcfce7\" stroke=\"#202b36\" stroke-width=\"2\"/>';\n    if(!labeledSemi){\n      labeledSemi=true;\n      dashedSvg+='<line x1=\"'+p1.x.toFixed(1)+'\" y1=\"'+p1.y.toFixed(1)+'\" x2=\"'+p2.x.toFixed(1)+'\" y2=\"'+p2.y.toFixed(1)+'\" stroke=\"#15803d\" stroke-width=\"1.6\" stroke-dasharray=\"4,3\"/>';\n      // Pull diameter label outward past the outer arc crest\n      var dLblX=mx+nx*(radPx+26);\n      var dLblY=my+ny*(radPx+26);\n      addLabel(dLblX,dLblY,'d = '+sideLen+' '+unit.abbr,'#15803d');\n    }\n  } else {\n    if(!labeledFlat){\n      labeledFlat=true;\n      var sLblX=mx+nx*26;\n      var sLblY=my+ny*26;\n      addLabel(sLblX,sLblY,'s = '+sideLen+' '+unit.abbr,'#1e3a8a');\n    }\n  }\n}\n\n// If all edges were covered (no flat edge), place the base side label inside the polygon along the first edge\nif(!labeledFlat){\n  var fp1=pts[0],fp2=pts[1];\n  var fmx=(fp1.x+fp2.x)/2,fmy=(fp1.y+fp2.y)/2;\n  var fdx=fp2.x-fp1.x,fdy=fp2.y-fp1.y,flen=Math.sqrt(fdx*fdx+fdy*fdy);\n  var fnx=fdy/flen,fny=-fdx/flen;\n  if((fmx-cx)*fnx+(fmy-cy)*fny<0){fnx=-fnx;fny=-fny;}\n  dashedSvg+='<line x1=\"'+fp1.x.toFixed(1)+'\" y1=\"'+fp1.y.toFixed(1)+'\" x2=\"'+fp2.x.toFixed(1)+'\" y2=\"'+fp2.y.toFixed(1)+'\" stroke=\"#1e3a8a\" stroke-width=\"1.8\" stroke-dasharray=\"4,3\"/>';\n  addLabel(fmx-fnx*26,fmy-fny*26,'s = '+sideLen+' '+unit.abbr,'#1e3a8a');\n}\n\nvar svg='<div style=\"text-align:center;margin:8px 0\"><svg viewBox=\"0 0 520 460\" style=\"width:100%;max-width:480px;height:auto;display:inline-block\">'+shapesSvg+dashedSvg+labels.join('')+'</svg></div>';\n\nvar totalTriLegs=nTri*2;\nvar flatCoeff=nFlat;\nvar piCoeff=(nSemi*sideLen)/2;\nvar exactTriTerm=isSlantInt?(totalTriLegs*slantExact):0;\nvar constExact=flatCoeff*sideLen+exactTriTerm;\nvar triRadTerm=isSlantInt?'':(' + '+totalTriLegs+'&radic;('+slantSq+')');\nvar exactExpr=(constExact>0?constExact:'')+triRadTerm+(piCoeff>0?((constExact>0||!isSlantInt?' + ':'')+piCoeff+'&pi;'):'');\nvar totalDec=(nFlat*sideLen+totalTriLegs*Math.sqrt(slantSq)+piCoeff*Math.PI).toFixed(2);\n\nvar qHtml='A compound figure is formed from a regular <b>'+baseName+'</b> with side length <b>s = '+sideLen+' '+unit.name+' ('+unit.abbr+')</b>. Around its outer edges are <b>'+nTri+' congruent isosceles triangle'+(nTri===1?'':'s')+'</b> (each with altitude <b>h = '+h+' '+unit.abbr+'</b>), <b>'+nSemi+' semicircle'+(nSemi===1?'':'s')+'</b> (each with diameter <b>d = '+sideLen+' '+unit.abbr+'</b>), and <b>'+nFlat+' uncovered flat edge'+(nFlat===1?'':'s')+'</b>. Use the diagram below to find the total outer perimeter of the compound object.'+svg+'<div style=\"height:120px\"></div>';\n\nvar aHtml='<div style=\"font-family:Arial,sans-serif;font-size:13px;line-height:1.6;color:#202b36\">';\naHtml+='<b>Step 1 &mdash; Count the outer boundary segments:</b><br>';\naHtml+='&bull; Uncovered '+baseName+' edges: <b>'+nFlat+'</b> edge'+(nFlat===1?'':'s')+' of length '+sideLen+' '+unit.abbr+' = <b>'+(nFlat*sideLen)+' '+unit.abbr+'</b><br>';\naHtml+='&bull; Isosceles triangles: <b>'+nTri+'</b> triangle'+(nTri===1?'':'s')+' &times; 2 outer legs = <b>'+totalTriLegs+' slanted outer legs</b><br>';\naHtml+='&bull; Semicircles: <b>'+nSemi+'</b> semicircular arc'+(nSemi===1?'':'s')+' of diameter '+sideLen+' '+unit.abbr+'<br><br>';\n\naHtml+='<b>Step 2 &mdash; Find each triangle&rsquo;s slanted outer leg (Pythagorean Theorem):</b><br>';\naHtml+='Half of the base is '+sideLen+' &divide; 2 = <b>'+halfSide+' '+unit.abbr+'</b>, and the height is <b>'+h+' '+unit.abbr+'</b>.<br>';\naHtml+='l = &radic;('+halfSide+'&sup2; + '+h+'&sup2;) = &radic;('+(halfSide*halfSide)+' + '+(h*h)+') = <b>'+slantStr+' '+unit.abbr+'</b>'+(isSlantInt?'':' (&approx; '+slantDec+' '+unit.abbr+')')+'<br>';\naHtml+='Total triangle edge length = '+totalTriLegs+' &times; '+slantStr+' = <b>'+(isSlantInt?(totalTriLegs*slantExact):totalTriLegs+'&radic;('+slantSq+')')+' '+unit.abbr+'</b> (&approx; '+(totalTriLegs*Math.sqrt(slantSq)).toFixed(2)+' '+unit.abbr+')<br><br>';\n\naHtml+='<b>Step 3 &mdash; Find the semicircular arc lengths (Circumference):</b><br>';\naHtml+='One semicircle arc = &frac12;&pi;d = &frac12;&pi;('+sideLen+') = <b>'+(sideLen/2)+'&pi; '+unit.abbr+'</b><br>';\naHtml+='Total arc length for '+nSemi+' semicircle'+(nSemi===1?'':'s')+' = '+nSemi+' &times; '+(sideLen/2)+'&pi; = <b>'+piCoeff+'&pi; '+unit.abbr+'</b> (&approx; '+(piCoeff*Math.PI).toFixed(2)+' '+unit.abbr+')<br><br>';\n\naHtml+='<b>Step 4 &mdash; Add all outer lengths for the total perimeter:</b><br>';\naHtml+='Exact Perimeter = <b>'+exactExpr+' '+unit.abbr+'</b><br>';\naHtml+='Approximate Perimeter &approx; <b>'+totalDec+' '+unit.abbr+'</b>';\naHtml+='</div>';\n\nreturn {question_html:qHtml,answer_html:aHtml};\n})()"
-    },
-    "question_html": {
-      "formula": "data.question_html"
-    },
-    "answer_html": {
-      "formula": "data.answer_html"
-    }
-  },
-  "question": "{question_html}",
-  "answer": "{answer_html}"
-},
-{
-  "id": "GEO 2.3 B2 Octagonal Edge Length",
-  "type": "template",
-  "objective": "Calculating the outer perimeter of a compound figure built on a regular octagon using the Pythagorean theorem and circle circumference",
-  "difficulty": "intermediate",
-  "variables": {
-    "data": {
-      "formula": "(function(){\nvar sides=8;\nvar baseName='octagon';\nvar units=[\n  {abbr:'mm',name:'millimeters'},\n  {abbr:'cm',name:'centimeters'},\n  {abbr:'in.',name:'inches'},\n  {abbr:'ft',name:'feet'},\n  {abbr:'yd',name:'yards'},\n  {abbr:'m',name:'meters'},\n  {abbr:'km',name:'kilometers'},\n  {abbr:'mi',name:'miles'}\n];\nvar unit=units[Math.floor(Math.random()*units.length)];\nvar halfSide=3+Math.floor(Math.random()*8);\nvar sideLen=halfSide*2;\nvar h=4+Math.floor(Math.random()*9);\nvar slantSq=halfSide*halfSide+h*h;\nvar slantExact=Math.round(Math.sqrt(slantSq));\nvar isSlantInt=(slantExact*slantExact===slantSq);\nvar slantStr=isSlantInt?String(slantExact):'&radic;('+slantSq+')';\nvar slantDec=(Math.sqrt(slantSq)).toFixed(2);\n\nvar edgeTypes=[];\nvar hasTri=false,hasSemi=false;\nwhile(!hasTri||!hasSemi){\n  edgeTypes=[];hasTri=false;hasSemi=false;\n  for(var i=0;i<sides;i++){\n    var r=Math.random();\n    if(r<0.42){edgeTypes.push('tri');hasTri=true;}\n    else if(r<0.82){edgeTypes.push('semi');hasSemi=true;}\n    else{edgeTypes.push('flat');}\n  }\n}\n\nvar nTri=0,nSemi=0,nFlat=0;\nfor(var k=0;k<sides;k++){\n  if(edgeTypes[k]==='tri')nTri++;\n  else if(edgeTypes[k]==='semi')nSemi++;\n  else nFlat++;\n}\n\nvar cx=260,cy=230,R=92;\nvar pts=[];\nfor(var i=0;i<sides;i++){\n  var ang=-Math.PI/2+(2*Math.PI*i)/sides;\n  pts.push({x:cx+R*Math.cos(ang),y:cy+R*Math.sin(ang)});\n}\n\nvar polyStr=pts.map(function(p){return p.x.toFixed(1)+','+p.y.toFixed(1);}).join(' ');\nvar shapesSvg='<polygon points=\"'+polyStr+'\" fill=\"#e8eef3\" stroke=\"#202b36\" stroke-width=\"2.2\"/>';\nvar dashedSvg='';\nvar labels=[];\n\nvar labeledTri=false,labeledSemi=false,labeledFlat=false;\nvar sidePx=2*R*Math.sin(Math.PI/sides);\nvar triPx=Math.min(62,Math.max(38,sidePx*0.65));\n\nfunction addLabel(x,y,txt,color){\n  var w=txt.length*9.6+12;\n  var hBox=22;\n  labels.push('<g><rect x=\"'+(x-w/2).toFixed(1)+'\" y=\"'+(y-hBox/2).toFixed(1)+'\" width=\"'+w.toFixed(1)+'\" height=\"'+hBox+'\" rx=\"4\" fill=\"#ffffff\" fill-opacity=\"0.96\" stroke=\"#d0d7de\" stroke-width=\"0.9\"/><text x=\"'+x.toFixed(1)+'\" y=\"'+(y+5.5).toFixed(1)+'\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"bold\" fill=\"'+color+'\" text-anchor=\"middle\">'+txt+'</text></g>');\n}\n\nfor(var i=0;i<sides;i++){\n  var p1=pts[i];\n  var p2=pts[(i+1)%sides];\n  var mx=(p1.x+p2.x)/2;\n  var my=(p1.y+p2.y)/2;\n  var dx=p2.x-p1.x;\n  var dy=p2.y-p1.y;\n  var len=Math.sqrt(dx*dx+dy*dy);\n  var nx=dy/len;\n  var ny=-dx/len;\n  // Ensure outward normal points away from center\n  if((mx-cx)*nx+(my-cy)*ny<0){nx=-nx;ny=-ny;}\n\n  if(edgeTypes[i]==='tri'){\n    var apexX=mx+nx*triPx;\n    var apexY=my+ny*triPx;\n    var tPts=p1.x.toFixed(1)+','+p1.y.toFixed(1)+' '+apexX.toFixed(1)+','+apexY.toFixed(1)+' '+p2.x.toFixed(1)+','+p2.y.toFixed(1);\n    shapesSvg+='<polygon points=\"'+tPts+'\" fill=\"#dbeafe\" stroke=\"#202b36\" stroke-width=\"2\"/>';\n    if(!labeledTri){\n      labeledTri=true;\n      dashedSvg+='<line x1=\"'+mx.toFixed(1)+'\" y1=\"'+my.toFixed(1)+'\" x2=\"'+apexX.toFixed(1)+'\" y2=\"'+apexY.toFixed(1)+'\" stroke=\"#b91c1c\" stroke-width=\"1.6\" stroke-dasharray=\"4,3\"/>';\n      // Right-angle marker at midpoint\n      var ux=dx/len,uy=dy/len,sz=7;\n      var ra1x=mx+ux*sz,ra1y=my+uy*sz;\n      var ra2x=ra1x+nx*sz,ra2y=ra1y+ny*sz;\n      var ra3x=mx+nx*sz,ra3y=my+ny*sz;\n      dashedSvg+='<polyline points=\"'+ra1x.toFixed(1)+','+ra1y.toFixed(1)+' '+ra2x.toFixed(1)+','+ra2y.toFixed(1)+' '+ra3x.toFixed(1)+','+ra3y.toFixed(1)+'\" fill=\"none\" stroke=\"#b91c1c\" stroke-width=\"1.3\"/>';\n      // Pull height label outward beyond the apex\n      var lblX=apexX+nx*26;\n      var lblY=apexY+ny*26;\n      addLabel(lblX,lblY,'h = '+h+' '+unit.abbr,'#b91c1c');\n    }\n  } else if(edgeTypes[i]==='semi'){\n    var radPx=len/2;\n    var arcPts=[];\n    var steps=36;\n    for(var st=0;st<=steps;st++){\n      var theta=Math.PI*(st/steps);\n      var along=-Math.cos(theta)*radPx;\n      var out=Math.sin(theta)*radPx;\n      var ux2=dx/len,uy2=dy/len;\n      var px=mx+ux2*along+nx*out;\n      var py=my+uy2*along+ny*out;\n      arcPts.push(px.toFixed(1)+','+py.toFixed(1));\n    }\n    shapesSvg+='<polygon points=\"'+arcPts.join(' ')+'\" fill=\"#dcfce7\" stroke=\"#202b36\" stroke-width=\"2\"/>';\n    if(!labeledSemi){\n      labeledSemi=true;\n      dashedSvg+='<line x1=\"'+p1.x.toFixed(1)+'\" y1=\"'+p1.y.toFixed(1)+'\" x2=\"'+p2.x.toFixed(1)+'\" y2=\"'+p2.y.toFixed(1)+'\" stroke=\"#15803d\" stroke-width=\"1.6\" stroke-dasharray=\"4,3\"/>';\n      // Pull diameter label outward past the outer arc crest\n      var dLblX=mx+nx*(radPx+26);\n      var dLblY=my+ny*(radPx+26);\n      addLabel(dLblX,dLblY,'d = '+sideLen+' '+unit.abbr,'#15803d');\n    }\n  } else {\n    if(!labeledFlat){\n      labeledFlat=true;\n      var sLblX=mx+nx*26;\n      var sLblY=my+ny*26;\n      addLabel(sLblX,sLblY,'s = '+sideLen+' '+unit.abbr,'#1e3a8a');\n    }\n  }\n}\n\n// If all edges were covered (no flat edge), place the base side label inside the polygon along the first edge\nif(!labeledFlat){\n  var fp1=pts[0],fp2=pts[1];\n  var fmx=(fp1.x+fp2.x)/2,fmy=(fp1.y+fp2.y)/2;\n  var fdx=fp2.x-fp1.x,fdy=fp2.y-fp1.y,flen=Math.sqrt(fdx*fdx+fdy*fdy);\n  var fnx=fdy/flen,fny=-fdx/flen;\n  if((fmx-cx)*fnx+(fmy-cy)*fny<0){fnx=-fnx;fny=-fny;}\n  dashedSvg+='<line x1=\"'+fp1.x.toFixed(1)+'\" y1=\"'+fp1.y.toFixed(1)+'\" x2=\"'+fp2.x.toFixed(1)+'\" y2=\"'+fp2.y.toFixed(1)+'\" stroke=\"#1e3a8a\" stroke-width=\"1.8\" stroke-dasharray=\"4,3\"/>';\n  addLabel(fmx-fnx*26,fmy-fny*26,'s = '+sideLen+' '+unit.abbr,'#1e3a8a');\n}\n\nvar svg='<div style=\"text-align:center;margin:8px 0\"><svg viewBox=\"0 0 520 460\" style=\"width:100%;max-width:480px;height:auto;display:inline-block\">'+shapesSvg+dashedSvg+labels.join('')+'</svg></div>';\n\nvar totalTriLegs=nTri*2;\nvar flatCoeff=nFlat;\nvar piCoeff=(nSemi*sideLen)/2;\nvar exactTriTerm=isSlantInt?(totalTriLegs*slantExact):0;\nvar constExact=flatCoeff*sideLen+exactTriTerm;\nvar triRadTerm=isSlantInt?'':(' + '+totalTriLegs+'&radic;('+slantSq+')');\nvar exactExpr=(constExact>0?constExact:'')+triRadTerm+(piCoeff>0?((constExact>0||!isSlantInt?' + ':'')+piCoeff+'&pi;'):'');\nvar totalDec=(nFlat*sideLen+totalTriLegs*Math.sqrt(slantSq)+piCoeff*Math.PI).toFixed(2);\n\nvar qHtml='A compound figure is formed from a regular <b>'+baseName+'</b> with side length <b>s = '+sideLen+' '+unit.name+' ('+unit.abbr+')</b>. Around its outer edges are <b>'+nTri+' congruent isosceles triangle'+(nTri===1?'':'s')+'</b> (each with altitude <b>h = '+h+' '+unit.abbr+'</b>), <b>'+nSemi+' semicircle'+(nSemi===1?'':'s')+'</b> (each with diameter <b>d = '+sideLen+' '+unit.abbr+'</b>), and <b>'+nFlat+' uncovered flat edge'+(nFlat===1?'':'s')+'</b>. Use the diagram below to find the total outer perimeter of the compound object.'+svg+'<div style=\"height:120px\"></div>';\n\nvar aHtml='<div style=\"font-family:Arial,sans-serif;font-size:13px;line-height:1.6;color:#202b36\">';\naHtml+='<b>Step 1 &mdash; Count the outer boundary segments:</b><br>';\naHtml+='&bull; Uncovered '+baseName+' edges: <b>'+nFlat+'</b> edge'+(nFlat===1?'':'s')+' of length '+sideLen+' '+unit.abbr+' = <b>'+(nFlat*sideLen)+' '+unit.abbr+'</b><br>';\naHtml+='&bull; Isosceles triangles: <b>'+nTri+'</b> triangle'+(nTri===1?'':'s')+' &times; 2 outer legs = <b>'+totalTriLegs+' slanted outer legs</b><br>';\naHtml+='&bull; Semicircles: <b>'+nSemi+'</b> semicircular arc'+(nSemi===1?'':'s')+' of diameter '+sideLen+' '+unit.abbr+'<br><br>';\n\naHtml+='<b>Step 2 &mdash; Find each triangle&rsquo;s slanted outer leg (Pythagorean Theorem):</b><br>';\naHtml+='Half of the base is '+sideLen+' &divide; 2 = <b>'+halfSide+' '+unit.abbr+'</b>, and the height is <b>'+h+' '+unit.abbr+'</b>.<br>';\naHtml+='l = &radic;('+halfSide+'&sup2; + '+h+'&sup2;) = &radic;('+(halfSide*halfSide)+' + '+(h*h)+') = <b>'+slantStr+' '+unit.abbr+'</b>'+(isSlantInt?'':' (&approx; '+slantDec+' '+unit.abbr+')')+'<br>';\naHtml+='Total triangle edge length = '+totalTriLegs+' &times; '+slantStr+' = <b>'+(isSlantInt?(totalTriLegs*slantExact):totalTriLegs+'&radic;('+slantSq+')')+' '+unit.abbr+'</b> (&approx; '+(totalTriLegs*Math.sqrt(slantSq)).toFixed(2)+' '+unit.abbr+')<br><br>';\n\naHtml+='<b>Step 3 &mdash; Find the semicircular arc lengths (Circumference):</b><br>';\naHtml+='One semicircle arc = &frac12;&pi;d = &frac12;&pi;('+sideLen+') = <b>'+(sideLen/2)+'&pi; '+unit.abbr+'</b><br>';\naHtml+='Total arc length for '+nSemi+' semicircle'+(nSemi===1?'':'s')+' = '+nSemi+' &times; '+(sideLen/2)+'&pi; = <b>'+piCoeff+'&pi; '+unit.abbr+'</b> (&approx; '+(piCoeff*Math.PI).toFixed(2)+' '+unit.abbr+')<br><br>';\n\naHtml+='<b>Step 4 &mdash; Add all outer lengths for the total perimeter:</b><br>';\naHtml+='Exact Perimeter = <b>'+exactExpr+' '+unit.abbr+'</b><br>';\naHtml+='Approximate Perimeter &approx; <b>'+totalDec+' '+unit.abbr+'</b>';\naHtml+='</div>';\n\nreturn {question_html:qHtml,answer_html:aHtml};\n})()"
-    },
-    "question_html": {
-      "formula": "data.question_html"
-    },
-    "answer_html": {
-      "formula": "data.answer_html"
-    }
-  },
-  "question": "{question_html}",
-  "answer": "{answer_html}"
-},
       {
   "id": "GEO 2-4 Rotation",
   "type": "template",
@@ -23407,202 +23369,7 @@
         },
         "question": "<b>Task 1:</b> On a piece of paper, sketch a diagram of the children's play ball described below. Label its radius with the correct dimension.<br><br><b>Task 2:</b> A spherical children's play ball has a radius of <b>\\( {r} \\) cm</b>.<br><br>1. Calculate the total external surface area of the ball.<br>2. Calculate the total internal volume of the ball.",
         "answer": "<b>Expected Student Sketch:</b> The sketch should depict a 3D sphere (a circle with an elliptical contour line passing through the center to give a three-dimensional perspective). A radius line drawn from the center point to the outer edge must be clearly labeled as {r} cm.<br><br><div style='text-align:center;margin:12px 0;'><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 260\" role=\"img\" aria-label=\"Sphere with radius labeled\" style=\"display:block;width:100%;max-width:360px;height:auto;margin:auto;font-family:Arial,sans-serif\"><defs><marker id=\"sphere-radius-arrow\" markerWidth=\"7\" markerHeight=\"7\" refX=\"3.5\" refY=\"3.5\" orient=\"auto-start-reverse\"><path d=\"M0,0 L7,3.5 L0,7 z\" fill=\"#1f5f8b\"/></marker></defs><circle cx=\"160\" cy=\"125\" r=\"82\" fill=\"#eaf2f8\" stroke=\"#333\" stroke-width=\"2\"/><path d=\"M78 125 A82 25 0 0 1 242 125\" fill=\"none\" stroke=\"#666\" stroke-width=\"1.5\" stroke-dasharray=\"5 4\"/><path d=\"M78 125 A82 25 0 0 0 242 125\" fill=\"none\" stroke=\"#666\" stroke-width=\"1.5\"/><circle cx=\"160\" cy=\"125\" r=\"3.5\" fill=\"#1f5f8b\"/><line x1=\"160\" y1=\"125\" x2=\"241\" y2=\"125\" stroke=\"#1f5f8b\" stroke-width=\"2\" marker-end=\"url(#sphere-radius-arrow)\"/><text x=\"194\" y=\"113\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1f5f8b\">Radius: {r} cm</text></svg><br><i>Sphere diagram with radius labeled</i></div><br><br><b>Mathematical Steps & Calculations:</b><br><br><b>1. Total External Surface Area:</b><br>&bull; Formula: A = 4 &times; &pi; &times; r&sup2;<br>&bull; Surface Area Calculation: 4 &times; &pi; &times; {r}&sup2; = {area_coeff}&pi;<br>&bull; Total Surface Area (Exact): <b>{area_coeff}&pi; cm&sup2;</b><br>&bull; Total Surface Area (Decimal): <b>{dec_area} cm&sup2;</b><br><br><b>2. Total Internal Volume:</b><br>&bull; Formula: V = \\(\\frac{4}{3}\\) &times; &pi; &times; r&sup3;<br>&bull; Volume Calculation: \\(\\frac{4}{3}\\) &times; &pi; &times; {r}&sup3; = {vol_coeff}&pi;<br>&bull; Total Volume (Exact): <b>{vol_coeff}&pi; cm&sup3;</b><br>&bull; Total Volume (Decimal): <b>{dec_vol} cm&sup3;</b>"
-      },
-      {
-        "id": "GEO 2.5 B1 Silo Cone",
-        "type": "template",
-        "objective": "Surface Area and Volume of Composite Solids with Sketching",
-        "difficulty": "intermediate",
-        "variables": {
-          "r": {
-            "min": 3,
-            "max": 12
-          },
-          "h_cyl": {
-            "min": 15,
-            "max": 40
-          },
-          "h_cone": {
-            "min": 4,
-            "max": 10
-          },
-          "slant_sq": {
-            "formula": "r * r + h_cone * h_cone"
-          },
-          "slant_height_raw": {
-            "formula": "Math.sqrt(slant_sq)"
-          },
-          "slant_str": {
-            "formula": "Math.sqrt(r * r + h_cone * h_cone).toFixed(1)"
-          },
-          "cyl_area_coeff": {
-            "formula": "2 * r * h_cyl"
-          },
-          "cone_area_coeff": {
-            "formula": "(r * Math.sqrt(r * r + h_cone * h_cone)).toFixed(1)"
-          },
-          "cyl_vol_coeff": {
-            "formula": "r * r * h_cyl"
-          },
-          "cone_vol_coeff": {
-            "formula": "((1/3) * r * r * h_cone).toFixed(1)"
-          },
-          "pi_area_coeff": {
-            "formula": "(2 * r * h_cyl + Math.sqrt(r * r + h_cone * h_cone) * r).toFixed(1)"
-          },
-          "pi_vol_coeff": {
-            "formula": "(r * r * h_cyl + (1/3) * r * r * h_cone).toFixed(1)"
-          },
-          "dec_area": {
-            "formula": "(Math.PI * (2 * r * h_cyl + Math.sqrt(r * r + h_cone * h_cone) * r)).toFixed(1)"
-          },
-          "dec_vol": {
-            "formula": "(Math.PI * (r * r * h_cyl + (1/3) * r * r * h_cone)).toFixed(1)"
-          }
-        },
-        "question": "<b>Task 1:</b> On a piece of paper, sketch a diagram of the silo described below. Label the radius, the cylinder height, and the cone height with their respective dimensions.<br><br><b>Task 2:</b> A farm silo is shaped like a composite solid consisting of a cylinder topped by a cone. The silo has a radius of <b>{r} m</b>. The cylindrical section has a height of <b>{h_cyl} m</b>, and the conical roof section has a height of <b>{h_cone} m</b>.<br><br>1. Calculate the total external surface area that needs to be painted (excluding the ground base and the shared internal boundary).<br>2. Calculate the total internal volume of the silo.<br><br><i>Provide your answers in both exact terms of \\(\\pi\\) and as a decimal approximation rounded to the nearest tenth.</i>",
-        "answer": "<b>Expected Student Sketch Reference:</b><br><br><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 520 410\" role=\"img\" aria-labelledby=\"silo-title silo-description\" style=\"display:block;width:100%;max-width:520px;height:auto;margin:12px auto;font-family:Arial,sans-serif;color:#222\"><title id=\"silo-title\">Farm silo dimensions</title><desc id=\"silo-description\">A cone roof on a cylinder, labeled with radius {r} meters, cylinder height {h_cyl} meters, cone height {h_cone} meters, and slant height {slant_str} meters.</desc><defs><marker id=\"silo-dimension-arrow\" markerWidth=\"7\" markerHeight=\"7\" refX=\"3.5\" refY=\"3.5\" orient=\"auto-start-reverse\"><path d=\"M0,0 L7,3.5 L0,7 z\" fill=\"#333\"/></marker></defs><rect x=\"130\" y=\"190\" width=\"220\" height=\"140\" fill=\"#eaf2f8\" stroke=\"#333\" stroke-width=\"2\"/><path d=\"M130 330 A110 26 0 0 0 350 330\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\"/><path d=\"M130 330 A110 26 0 0 1 350 330\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\"/><path d=\"M130 190 L240 45 L350 190 Z\" fill=\"#f7e8c8\" stroke=\"#333\" stroke-width=\"2\"/><path d=\"M130 190 A110 26 0 0 0 350 190\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\"/><path d=\"M130 190 A110 26 0 0 1 350 190\" fill=\"none\" stroke=\"#666\" stroke-width=\"1.5\" stroke-dasharray=\"5 4\"/><line x1=\"92\" y1=\"193\" x2=\"92\" y2=\"327\" stroke=\"#333\" stroke-width=\"1.5\" marker-start=\"url(#silo-dimension-arrow)\" marker-end=\"url(#silo-dimension-arrow)\"/><line x1=\"96\" y1=\"190\" x2=\"126\" y2=\"190\" stroke=\"#555\"/><line x1=\"96\" y1=\"330\" x2=\"126\" y2=\"330\" stroke=\"#555\"/><text x=\"15\" y=\"260\" font-size=\"14\">Cylinder height: {h_cyl} m</text><line x1=\"390\" y1=\"49\" x2=\"390\" y2=\"187\" stroke=\"#333\" stroke-width=\"1.5\" marker-start=\"url(#silo-dimension-arrow)\" marker-end=\"url(#silo-dimension-arrow)\"/><line x1=\"244\" y1=\"45\" x2=\"386\" y2=\"45\" stroke=\"#555\"/><line x1=\"354\" y1=\"190\" x2=\"386\" y2=\"190\" stroke=\"#555\"/><text x=\"400\" y=\"120\" font-size=\"14\">Cone height: {h_cone} m</text><line x1=\"240\" y1=\"190\" x2=\"345\" y2=\"190\" stroke=\"#1f5f8b\" stroke-width=\"2\" marker-start=\"url(#silo-dimension-arrow)\" marker-end=\"url(#silo-dimension-arrow)\"/><text x=\"293\" y=\"218\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1f5f8b\">Radius: {r} m</text><text x=\"119\" y=\"117\" transform=\"rotate(-53 119 117)\" text-anchor=\"middle\" font-size=\"13\">Slant: {slant_str} m</text></svg><br><br><b>Step-by-Step Solution Breakdown:</b><br><br><b>Step 1: Find the Cone Slant Height (\\(\\ell\\))</b><br>Using the Pythagorean theorem: \\(\\ell = \\sqrt{r^2 + h_{\\text{cone}}^2}\\)<br>\\(\\ell = \\sqrt{{r}^2 + {h_cone}^2} = \\sqrt{{slant_sq}} \\approx {slant_str}\\text{ m}\\)<br><br><b>Step 2: Calculate the Painted Surface Area (Lateral Areas Only)</b><br>&bull; Cylinder Lateral Area: \\(2\\pi rh_{\\text{cyl}} = 2\\pi({r})({h_cyl}) = {cyl_area_coeff}\\pi\\)<br>&bull; Cone Lateral Area: \\(\\pi r\\ell = \\pi({r})({slant_str}) = {cone_area_coeff}\\pi\\)<br>&bull; Total Area (Exact): \\(({cyl_area_coeff} + {cone_area_coeff})\\pi = {pi_area_coeff}\\pi\\text{ m}^2\\)<br>&bull; Total Area (Decimal): \\({pi_area_coeff} \\times 3.14159... = \\mathbf{{dec_area}\\text{ m}^2}\\)<br><br><b>Step 3: Calculate the Total Volume</b><br>&bull; Cylinder Volume: \\(\\pi r^2 h_{\\text{cyl}} = \\pi({r}^2)({h_cyl}) = {cyl_vol_coeff}\\pi\\)<br>&bull; Cone Volume: \\(\\frac{1}{3}\\pi r^2 h_{\\text{cone}} = \\frac{1}{3}\\pi({r}^2)({h_cone}) = {cone_vol_coeff}\\pi\\)<br>&bull; Total Volume (Exact): \\(({cyl_vol_coeff} + {cone_vol_coeff})\\pi = {pi_vol_coeff}\\pi\\text{ m}^3\\)<br>&bull; Total Volume (Decimal): \\({pi_vol_coeff} \\times 3.14159... = \\mathbf{{dec_vol}\\text{ m}^3}\\)"
-      },
-      {
-        "id": "GEO 2.5 B2 Silo Dome",
-        "type": "template",
-        "objective": "Surface Area and Volume of Composite Solids with Sketching",
-        "difficulty": "intermediate",
-        "variables": {
-          "r": {
-            "min": 3,
-            "max": 12
-          },
-          "h_cyl": {
-            "min": 15,
-            "max": 40
-          },
-          "cyl_area_coeff": {
-            "formula": "2 * r * h_cyl"
-          },
-          "hemi_area_coeff": {
-            "formula": "2 * r * r"
-          },
-          "cyl_vol_coeff": {
-            "formula": "r * r * h_cyl"
-          },
-          "hemi_vol_coeff": {
-            "formula": "((2/3) * r * r * r).toFixed(1)"
-          },
-          "pi_area_coeff": {
-            "formula": "(2 * r * h_cyl + 2 * r * r).toFixed(1)"
-          },
-          "pi_vol_coeff": {
-            "formula": "(r * r * h_cyl + (2/3) * r * r * r).toFixed(1)"
-          },
-          "dec_area": {
-            "formula": "(Math.PI * (2 * r * h_cyl + 2 * r * r)).toFixed(1)"
-          },
-          "dec_vol": {
-            "formula": "(Math.PI * (r * r * h_cyl + (2/3) * r * r * r)).toFixed(1)"
-          }
-        },
-        "question": "<b>Task 1:</b> On a piece of paper, sketch a diagram of the silo described below. Label the radius and the cylinder height with their respective dimensions.<br><br><b>Task 2:</b> A farm silo is shaped like a composite solid consisting of a cylinder topped by a hemisphere dome. The silo has a radius of <b>{r} m</b>. The cylindrical section has a height of <b>{h_cyl} m</b>.<br><br>1. Calculate the total external surface area that needs to be painted (excluding the ground base and the shared internal boundary).<br>2. Calculate the total internal volume of the silo.<br><br><i>Provide your answers in both exact terms of \\(\\pi\\) and as a decimal approximation rounded to the nearest tenth.</i>",
-        "answer": "<b>Expected Student Sketch Reference:</b><br><br><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 520 410\" role=\"img\" aria-labelledby=\"silo-title silo-description\" style=\"display:block;width:100%;max-width:520px;height:auto;margin:12px auto;font-family:Arial,sans-serif;color:#222\"><title id=\"silo-title\">Farm silo dimensions (Hemisphere Dome)</title><desc id=\"silo-description\">A hemisphere roof on a cylinder, labeled with radius {r} meters and cylinder height {h_cyl} meters.</desc><defs><marker id=\"silo-dimension-arrow\" markerWidth=\"7\" markerHeight=\"7\" refX=\"3.5\" refY=\"3.5\" orient=\"auto-start-reverse\"><path d=\"M0,0 L7,3.5 L0,7 z\" fill=\"#333\"/></marker></defs><rect x=\"130\" y=\"190\" width=\"220\" height=\"140\" fill=\"#eaf2f8\" stroke=\"#333\" stroke-width=\"2\"/><path d=\"M130 330 A110 26 0 0 0 350 330\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\"/><path d=\"M130 330 A110 26 0 0 1 350 330\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\"/><path d=\"M130 190 A110 110 0 0 1 350 190\" fill=\"#f7e8c8\" stroke=\"#333\" stroke-width=\"2\"/><path d=\"M130 190 A110 26 0 0 0 350 190\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\"/><path d=\"M130 190 A110 26 0 0 1 350 190\" fill=\"none\" stroke=\"#666\" stroke-width=\"1.5\" stroke-dasharray=\"5 4\"/><line x1=\"92\" y1=\"193\" x2=\"92\" y2=\"327\" stroke=\"#333\" stroke-width=\"1.5\" marker-start=\"url(#silo-dimension-arrow)\" marker-end=\"url(#silo-dimension-arrow)\"/><line x1=\"96\" y1=\"190\" x2=\"126\" y2=\"190\" stroke=\"#555\"/><line x1=\"96\" y1=\"330\" x2=\"126\" y2=\"330\" stroke=\"#555\"/><text x=\"15\" y=\"260\" font-size=\"14\">Cylinder height: {h_cyl} m</text><line x1=\"240\" y1=\"190\" x2=\"345\" y2=\"190\" stroke=\"#1f5f8b\" stroke-width=\"2\" marker-start=\"url(#silo-dimension-arrow)\" marker-end=\"url(#silo-dimension-arrow)\"/><text x=\"293\" y=\"218\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1f5f8b\">Radius: {r} m</text></svg><br><br><b>Step-by-Step Solution Breakdown:</b><br><br><b>Step 1: Calculate the Painted Surface Area (Lateral / Exposed Areas Only)</b><br>&bull; Cylinder Lateral Area: \\(2\\pi rh_{\\text{cyl}} = 2\\pi({r})({h_cyl}) = {cyl_area_coeff}\\pi\\)<br>&bull; Hemisphere Curved Area: \\(2\\pi r^2 = 2\\pi({r}^2) = {hemi_area_coeff}\\pi\\)<br>&bull; Total Area (Exact): \\(({cyl_area_coeff} + {hemi_area_coeff})\\pi = {pi_area_coeff}\\pi\\text{ m}^2\\)<br>&bull; Total Area (Decimal): \\({pi_area_coeff} \\times 3.14159... = \\mathbf{{dec_area}\\text{ m}^2}\\)<br><br><b>Step 2: Calculate the Total Volume</b><br>&bull; Cylinder Volume: \\(\\pi r^2 h_{\\text{cyl}} = \\pi({r}^2)({h_cyl}) = {cyl_vol_coeff}\\pi\\)<br>&bull; Hemisphere Volume: \\(\\frac{2}{3}\\pi r^3 = \\frac{2}{3}\\pi({r}^3) = {hemi_vol_coeff}\\pi\\)<br>&bull; Total Volume (Exact): \\(({cyl_vol_coeff} + {hemi_vol_coeff})\\pi = {pi_vol_coeff}\\pi\\text{ m}^3\\)<br>&bull; Total Volume (Decimal): \\({pi_vol_coeff} \\times 3.14159... = \\mathbf{{dec_vol}\\text{ m}^3}\\)"
-      },
-      {
-        "id": "GEO 2.5 B3 Fence Post Pyramid",
-        "type": "template",
-        "objective": "Surface Area and Volume of Composite Solids with Sketching",
-        "difficulty": "intermediate",
-        "variables": {
-          "w": {
-            "min": 10,
-            "max": 20
-          },
-          "h_prism": {
-            "min": 100,
-            "max": 180
-          },
-          "h_pyramid": {
-            "min": 4,
-            "max": 12
-          },
-          "half_w": {
-            "formula": "w / 2"
-          },
-          "slant_sq": {
-            "formula": "(w / 2) * (w / 2) + h_pyramid * h_pyramid"
-          },
-          "slant_str": {
-            "formula": "Math.sqrt((w / 2) * (w / 2) + h_pyramid * h_pyramid).toFixed(1)"
-          },
-          "prism_area": {
-            "formula": "4 * w * h_prism"
-          },
-          "pyramid_area": {
-            "formula": "(2 * w * Math.sqrt((w / 2) * (w / 2) + h_pyramid * h_pyramid)).toFixed(1)"
-          },
-          "prism_vol": {
-            "formula": "w * w * h_prism"
-          },
-          "pyramid_vol": {
-            "formula": "((1/3) * w * w * h_pyramid).toFixed(1)"
-          },
-          "total_area": {
-            "formula": "(4 * w * h_prism + 2 * w * Math.sqrt((w / 2) * (w / 2) + h_pyramid * h_pyramid)).toFixed(1)"
-          },
-          "total_vol": {
-            "formula": "(w * w * h_prism + (1/3) * w * w * h_pyramid).toFixed(1)"
-          }
-        },
-        "question": "<b>Task 1:</b> On a piece of paper, sketch a diagram of the decorative wooden fence post described below. Label the base width, the main prism height, and the top pyramid height with their respective dimensions.<br><br><b>Task 2:</b> A wooden fence post is shaped like a composite solid consisting of a square prism topped by a square-based pyramid cap. The post has a square base side width of <b>{w} cm</b>. The main square-based-prism section has a height of <b>{h_prism} cm</b>, and the decorative pyramid roof cap has a height of <b>{h_pyramid} cm</b>.<br><br>1. Calculate the total external surface area that needs to be painted or stained (excluding the bottom base flat on the ground and the shared internal boundary interface).<br>2. Calculate the total volume of wood required to construct the fence post.<br><br><i>Provide your answers as decimal values rounded to the nearest tenth.</i>",
-        "answer": "<b>Expected Student Sketch Reference:</b><br><br><svg xmlns=\"http://w3.org\" viewBox=\"0 0 520 410\" role=\"img\" aria-labelledby=\"post-title post-description\" style=\"display:block;width:100%;max-width:520px;height:auto;margin:12px auto;font-family:Arial,sans-serif;color:#222\"><title id=\"post-title\">Fence post dimensions</title><desc id=\"post-description\">A square pyramid cap sitting on a tall square prism, labeled with base width {w} cm, prism height {h_prism} cm, pyramid height {h_pyramid} cm, and slant height {slant_str} cm.</desc><defs><marker id=\"post-dimension-arrow\" markerWidth=\"7\" markerHeight=\"7\" refX=\"3.5\" refY=\"3.5\" orient=\"auto-start-reverse\"><path d=\"M0,0 L7,3.5 L0,7 z\" fill=\"#333\"/></marker></defs><rect x=\"180\" y=\"150\" width=\"140\" height=\"200\" fill=\"#f5ebd6\" stroke=\"#333\" stroke-width=\"2\"/><path d=\"M180 150 L250 60 L320 150 Z\" fill=\"#e5d3b3\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"250\" y1=\"60\" x2=\"250\" y2=\"150\" stroke=\"#666\" stroke-width=\"1.5\" stroke-dasharray=\"4 4\"/><line x1=\"132\" y1=\"153\" x2=\"132\" y2=\"347\" stroke=\"#333\" stroke-width=\"1.5\" marker-start=\"url(#post-dimension-arrow)\" marker-end=\"url(#post-dimension-arrow)\"/><line x1=\"136\" y1=\"150\" x2=\"176\" y2=\"150\" stroke=\"#555\"/><line x1=\"136\" y1=\"350\" x2=\"176\" y2=\"350\" stroke=\"#555\"/><text x=\"15\" y=\"255\" font-size=\"14\">Prism height: {h_prism} cm</text><line x1=\"370\" y1=\"63\" x2=\"370\" y2=\"147\" stroke=\"#333\" stroke-width=\"1.5\" marker-start=\"url(#post-dimension-arrow)\" marker-end=\"url(#post-dimension-arrow)\"/><line x1=\"254\" y1=\"60\" x2=\"366\" y2=\"60\" stroke=\"#555\"/><line x1=\"324\" y1=\"150\" x2=\"366\" y2=\"150\" stroke=\"#555\"/><text x=\"380\" y=\"110\" font-size=\"14\">Cap height: {h_pyramid} cm</text><line x1=\"180\" y1=\"375\" x2=\"320\" y2=\"375\" stroke=\"#1f5f8b\" stroke-width=\"2\" marker-start=\"url(#post-dimension-arrow)\" marker-end=\"url(#post-dimension-arrow)\"/><text x=\"250\" y=\"395\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1f5f8b\">Base Width: {w} cm</text><text x=\"198\" y=\"102\" transform=\"rotate(-52 198 102)\" text-anchor=\"middle\" font-size=\"13\">Slant: {slant_str} cm</text></svg><br><br><b>Step-by-Step Solution Breakdown:</b><br><br><b>Step 1: Find the Face Slant Height (\\(\\ell\\)) of the Pyramid</b><br>The distance from the center of the base to the edge is half the width: \\({w} / 2 = {half_w}\\text{ cm}\\).<br>Using the Pythagorean theorem: \\(\\ell = \\sqrt{(\\frac{w}{2})^2 + h_{\\text{pyramid}}^2}\\)<br>\\(\\ell = \\sqrt{{half_w}^2 + {h_pyramid}^2} = \\sqrt{{slant_sq}} \\approx {slant_str}\\text{ cm}\\)<br><br><b>Step 2: Calculate the Painted Surface Area (Exposed Faces Only)</b><br>&bull; Prism Lateral Area (4 vertical rectangular faces): \\(4 \\times w \\times h_{\\text{prism}} = 4 \\times {w} \\times {h_prism} = {prism_area}\\text{ cm}^2\\)<br>&bull; Pyramid Lateral Area (4 triangular faces): \\(4 \\times (\\frac{1}{2} \\times w \\times \\ell) = 2 \\times {w} \\times {slant_str} \\approx {pyramid_area}\\text{ cm}^2\\)<br>&bull; Total Painted Area: \\({prism_area} + {pyramid_area} = \\mathbf{{total_area}\\text{ cm}^2}\\br><br><b>Step 3: Calculate the Total Wood Volume</b><br>&bull; Prism Volume: \\(w^2 \\times h_{\\text{prism}} = {w}^2 \\times {h_prism} = {prism_vol}\\text{ cm}^3\\)<br>&bull; Pyramid Volume: \\(\\frac{1}{3} \\times w^2 \\times h_{\\text{pyramid}} = \\frac{1}{3} \\times {w}^2 \\times {h_pyramid} \\approx {pyramid_vol}\\text{ cm}^3\\)<br>&bull; Total Volume: \\({prism_vol} + {pyramid_vol} = \\mathbf{{total_vol}\\text{ cm}^3}\\)"
-      },
-      {
-        "id": "GEO 2.5 B4 Weeble Wobble",
-        "type": "template",
-        "objective": "Surface Area and Volume of Composite Solids with Sketching",
-        "difficulty": "intermediate",
-        "variables": {
-          "r": {
-            "min": 3,
-            "max": 6
-          },
-          "h_cone": {
-            "min": 5,
-            "max": 12
-          },
-          "slant_sq": {
-            "formula": "r * r + h_cone * h_cone"
-          },
-          "slant_str": {
-            "formula": "Math.sqrt(r * r + h_cone * h_cone).toFixed(1)"
-          },
-          "hemi_area_coeff": {
-            "formula": "2 * r * r"
-          },
-          "cone_area_coeff": {
-            "formula": "(r * Math.sqrt(r * r + h_cone * h_cone)).toFixed(1)"
-          },
-          "hemi_vol_coeff": {
-            "formula": "((2/3) * r * r * r).toFixed(1)"
-          },
-          "cone_vol_coeff": {
-            "formula": "((1/3) * r * r * h_cone).toFixed(1)"
-          },
-          "pi_area_coeff": {
-            "formula": "(2 * r * r + Math.sqrt(r * r + h_cone * h_cone) * r).toFixed(1)"
-          },
-          "pi_vol_coeff": {
-            "formula": "((2/3) * r * r * r + (1/3) * r * r * h_cone).toFixed(1)"
-          },
-          "dec_area": {
-            "formula": "(Math.PI * (2 * r * r + Math.sqrt(r * r + h_cone * h_cone) * r)).toFixed(1)"
-          },
-          "dec_vol": {
-            "formula": "(Math.PI * ((2/3) * r * r * r + (1/3) * r * r * h_cone)).toFixed(1)"
-          }
-        },
-        "question": "<b>Task 1:</b> On a piece of paper, sketch a diagram of the child's egg-shaped toy described below. Label the radius and the cone height with their respective dimensions.<br><br><b>Task 2:</b> A 'Weeble Wobble' child's toy is shaped like a composite solid consisting of a hemisphere bottom section topped by a cone section. The toy has a shared radius of <b>{r} cm</b>. The upper conical body section has a height of <b>{h_cone} cm</b>.<br><br>1. Calculate the total external surface area of the toy plastic shell (excluding the hidden shared internal boundary interface).<br>2. Calculate the total internal volume of the toy container.<br><br><i>Provide your answers in both exact terms of \\(\\pi\\) and as a decimal approximation rounded to the nearest tenth.</i>",
-        "answer": "<b>Expected Student Sketch Reference:</b><br><br><svg xmlns=\"http://w3.org\" viewBox=\"0 0 520 410\" role=\"img\" aria-labelledby=\"toy-title toy-description\" style=\"display:block;width:100%;max-width:520px;height:auto;margin:12px auto;font-family:Arial,sans-serif;color:#222\"><title id=\"toy-title\">Weeble Wobble Toy dimensions</title><desc id=\"toy-description\">A conical top sitting directly over a round hemisphere base, labeled with radius {r} cm, cone height {h_cone} cm, and slant height {slant_str} cm.</desc><defs><marker id=\"toy-dimension-arrow\" markerWidth=\"7\" markerHeight=\"7\" refX=\"3.5\" refY=\"3.5\" orient=\"auto-start-reverse\"><path d=\"M0,0 L7,3.5 L0,7 z\" fill=\"#333\"/></marker></defs><path d=\"M130 190 A110 110 0 0 0 350 190\" fill=\"#eaf2f8\" stroke=\"#333\" stroke-width=\"2\"/><path d=\"M130 190 L240 45 L350 190 Z\" fill=\"#f7e8c8\" stroke=\"#333\" stroke-width=\"2\"/><path d=\"M130 190 A110 26 0 0 0 350 190\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\"/><path d=\"M130 190 A110 26 0 0 1 350 190\" fill=\"none\" stroke=\"#666\" stroke-width=\"1.5\" stroke-dasharray=\"5 4\"/><line x1=\"390\" y1=\"49\" x2=\"390\" y2=\"187\" stroke=\"#333\" stroke-width=\"1.5\" marker=\"url(#toy-dimension-arrow)\" marker-end=\"url(#toy-dimension-arrow)\"/><line x1=\"244\" y1=\"45\" x2=\"386\" y2=\"45\" stroke=\"#555\"/><line x1=\"354\" y1=\"190\" x2=\"386\" y2=\"190\" stroke=\"#555\"/><text x=\"400\" y=\"120\" font-size=\"14\">Cone height: {h_cone} cm</text><line x1=\"240\" y1=\"190\" x2=\"345\" y2=\"190\" stroke=\"#1f5f8b\" stroke-width=\"2\" marker-start=\"url(#toy-dimension-arrow)\" marker-end=\"url(#toy-dimension-arrow)\"/><text x=\"293\" y=\"218\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1f5f8b\">Radius: {r} cm</text><text x=\"119\" y=\"117\" transform=\"rotate(-53 119 117)\" text-anchor=\"middle\" font-size=\"13\">Slant: {slant_str} cm</text></svg><br><br><b>Step-by-Step Solution Breakdown:</b><br><br><b>Step 1: Find the Cone Slant Height (\\(\\ell\\))</b><br>Using the Pythagorean theorem: \\(\\ell = \\sqrt{r^2 + h_{\\text{cone}}^2}\\)<br>\\(\\ell = \\sqrt{{r}^2 + {h_cone}^2} = \\sqrt{{slant_sq}} \\approx {slant_str}\\text{ cm}\\)<br><br><b>Step 2: Calculate the Plastic Surface Area (Exposed Outer Shell)</b><br>&bull; Hemisphere Curved Area: \\(2\\pi r^2 = 2\\pi({r}^2) = {hemi_area_coeff}\\pi\\)<br>&bull; Cone Lateral Area: \\(\\pi r\\ell = \\pi({r})({slant_str}) = {cone_area_coeff}\\pi\\)<br>&bull; Total Area (Exact): \\(({hemi_area_coeff} + {cone_area_coeff})\\pi = {pi_area_coeff}\\pi\\text{ cm}^2\\)<br>&bull; Total Area (Decimal): \\({pi_area_coeff} \\times 3.14159... = \\mathbf{{dec_area}\\text{ cm}^2}\\)<br><br><b>Step 3: Calculate the Total Toy Volume</b><br>&bull; Hemisphere Volume: \\(\\frac{2}{3}\\pi r^3 = \\frac{2}{3}\\pi({r}^3) = {hemi_vol_coeff}\\pi\\)<br>&bull; Cone Volume: \\(\\frac{1}{3}\\pi r^2 h_{\\text{cone}} = \\frac{1}{3}\\pi({r}^2)({h_cone}) = {cone_vol_coeff}\\pi\\)<br>&bull; Total Volume (Exact): \\(({hemi_vol_coeff} + {cone_vol_coeff})\\pi = {pi_vol_coeff}\\pi\\text{ m}^3\\)<br>&bull; Total Volume (Decimal): \\({pi_vol_coeff} \\times 3.14159... = \\mathbf{{dec_vol}\\text{ cm}^3}\\)"
-      }
-    ],
+      }],
     "3 Logical Arguments and Line Relationships": [
       {
         "id": "GEO 3-1a Conjecture",
@@ -26278,7 +26045,7 @@
   "question": "{question_html}",
   "answer": "{answer_html}"
 },
-      {
+{
   "id": "GEO 1-7c B",
   "type": "template",
   "objective": "Find an Endpoint Using the Midpoint",
@@ -26299,12 +26066,239 @@
   },
   "question": "{question_html}",
   "answer": "{answer_html}"
-}
-
-
-
-
-
+},
+{
+  "id": "GEO 2.3 B1 Hexagonal Edge Length",
+  "type": "template",
+  "objective": "Calculating the outer perimeter of a compound figure built on a regular hexagon using the Pythagorean theorem and circle circumference",
+  "difficulty": "intermediate",
+  "variables": {
+    "data": {
+      "formula": "(function(){\nvar sides=6;\nvar baseName='hexagon';\nvar units=[\n  {abbr:'mm',name:'millimeters'},\n  {abbr:'cm',name:'centimeters'},\n  {abbr:'in.',name:'inches'},\n  {abbr:'ft',name:'feet'},\n  {abbr:'yd',name:'yards'},\n  {abbr:'m',name:'meters'},\n  {abbr:'km',name:'kilometers'},\n  {abbr:'mi',name:'miles'}\n];\nvar unit=units[Math.floor(Math.random()*units.length)];\nvar halfSide=3+Math.floor(Math.random()*8);\nvar sideLen=halfSide*2;\nvar h=4+Math.floor(Math.random()*9);\nvar slantSq=halfSide*halfSide+h*h;\nvar slantExact=Math.round(Math.sqrt(slantSq));\nvar isSlantInt=(slantExact*slantExact===slantSq);\nvar slantStr=isSlantInt?String(slantExact):'&radic;('+slantSq+')';\nvar slantDec=(Math.sqrt(slantSq)).toFixed(2);\n\nvar edgeTypes=[];\nvar hasTri=false,hasSemi=false;\nwhile(!hasTri||!hasSemi){\n  edgeTypes=[];hasTri=false;hasSemi=false;\n  for(var i=0;i<sides;i++){\n    var r=Math.random();\n    if(r<0.42){edgeTypes.push('tri');hasTri=true;}\n    else if(r<0.82){edgeTypes.push('semi');hasSemi=true;}\n    else{edgeTypes.push('flat');}\n  }\n}\n\nvar nTri=0,nSemi=0,nFlat=0;\nfor(var k=0;k<sides;k++){\n  if(edgeTypes[k]==='tri')nTri++;\n  else if(edgeTypes[k]==='semi')nSemi++;\n  else nFlat++;\n}\n\nvar cx=260,cy=230,R=92;\nvar pts=[];\nfor(var i=0;i<sides;i++){\n  var ang=-Math.PI/2+(2*Math.PI*i)/sides;\n  pts.push({x:cx+R*Math.cos(ang),y:cy+R*Math.sin(ang)});\n}\n\nvar polyStr=pts.map(function(p){return p.x.toFixed(1)+','+p.y.toFixed(1);}).join(' ');\nvar shapesSvg='<polygon points=\"'+polyStr+'\" fill=\"#e8eef3\" stroke=\"#202b36\" stroke-width=\"2.2\"/>';\nvar dashedSvg='';\nvar labels=[];\n\nvar labeledTri=false,labeledSemi=false,labeledFlat=false;\nvar sidePx=2*R*Math.sin(Math.PI/sides);\nvar triPx=Math.min(62,Math.max(38,sidePx*0.65));\n\nfunction addLabel(x,y,txt,color){\n  var w=txt.length*9.6+12;\n  var hBox=22;\n  labels.push('<g><rect x=\"'+(x-w/2).toFixed(1)+'\" y=\"'+(y-hBox/2).toFixed(1)+'\" width=\"'+w.toFixed(1)+'\" height=\"'+hBox+'\" rx=\"4\" fill=\"#ffffff\" fill-opacity=\"0.96\" stroke=\"#d0d7de\" stroke-width=\"0.9\"/><text x=\"'+x.toFixed(1)+'\" y=\"'+(y+5.5).toFixed(1)+'\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"bold\" fill=\"'+color+'\" text-anchor=\"middle\">'+txt+'</text></g>');\n}\n\nfor(var i=0;i<sides;i++){\n  var p1=pts[i];\n  var p2=pts[(i+1)%sides];\n  var mx=(p1.x+p2.x)/2;\n  var my=(p1.y+p2.y)/2;\n  var dx=p2.x-p1.x;\n  var dy=p2.y-p1.y;\n  var len=Math.sqrt(dx*dx+dy*dy);\n  var nx=dy/len;\n  var ny=-dx/len;\n  // Ensure outward normal points away from center\n  if((mx-cx)*nx+(my-cy)*ny<0){nx=-nx;ny=-ny;}\n\n  if(edgeTypes[i]==='tri'){\n    var apexX=mx+nx*triPx;\n    var apexY=my+ny*triPx;\n    var tPts=p1.x.toFixed(1)+','+p1.y.toFixed(1)+' '+apexX.toFixed(1)+','+apexY.toFixed(1)+' '+p2.x.toFixed(1)+','+p2.y.toFixed(1);\n    shapesSvg+='<polygon points=\"'+tPts+'\" fill=\"#dbeafe\" stroke=\"#202b36\" stroke-width=\"2\"/>';\n    if(!labeledTri){\n      labeledTri=true;\n      dashedSvg+='<line x1=\"'+mx.toFixed(1)+'\" y1=\"'+my.toFixed(1)+'\" x2=\"'+apexX.toFixed(1)+'\" y2=\"'+apexY.toFixed(1)+'\" stroke=\"#b91c1c\" stroke-width=\"1.6\" stroke-dasharray=\"4,3\"/>';\n      // Right-angle marker at midpoint\n      var ux=dx/len,uy=dy/len,sz=7;\n      var ra1x=mx+ux*sz,ra1y=my+uy*sz;\n      var ra2x=ra1x+nx*sz,ra2y=ra1y+ny*sz;\n      var ra3x=mx+nx*sz,ra3y=my+ny*sz;\n      dashedSvg+='<polyline points=\"'+ra1x.toFixed(1)+','+ra1y.toFixed(1)+' '+ra2x.toFixed(1)+','+ra2y.toFixed(1)+' '+ra3x.toFixed(1)+','+ra3y.toFixed(1)+'\" fill=\"none\" stroke=\"#b91c1c\" stroke-width=\"1.3\"/>';\n      // Pull height label outward beyond the apex\n      var lblX=apexX+nx*26;\n      var lblY=apexY+ny*26;\n      addLabel(lblX,lblY,'h = '+h+' '+unit.abbr,'#b91c1c');\n    }\n  } else if(edgeTypes[i]==='semi'){\n    var radPx=len/2;\n    var arcPts=[];\n    var steps=36;\n    for(var st=0;st<=steps;st++){\n      var theta=Math.PI*(st/steps);\n      var along=-Math.cos(theta)*radPx;\n      var out=Math.sin(theta)*radPx;\n      var ux2=dx/len,uy2=dy/len;\n      var px=mx+ux2*along+nx*out;\n      var py=my+uy2*along+ny*out;\n      arcPts.push(px.toFixed(1)+','+py.toFixed(1));\n    }\n    shapesSvg+='<polygon points=\"'+arcPts.join(' ')+'\" fill=\"#dcfce7\" stroke=\"#202b36\" stroke-width=\"2\"/>';\n    if(!labeledSemi){\n      labeledSemi=true;\n      dashedSvg+='<line x1=\"'+p1.x.toFixed(1)+'\" y1=\"'+p1.y.toFixed(1)+'\" x2=\"'+p2.x.toFixed(1)+'\" y2=\"'+p2.y.toFixed(1)+'\" stroke=\"#15803d\" stroke-width=\"1.6\" stroke-dasharray=\"4,3\"/>';\n      // Pull diameter label outward past the outer arc crest\n      var dLblX=mx+nx*(radPx+26);\n      var dLblY=my+ny*(radPx+26);\n      addLabel(dLblX,dLblY,'d = '+sideLen+' '+unit.abbr,'#15803d');\n    }\n  } else {\n    if(!labeledFlat){\n      labeledFlat=true;\n      var sLblX=mx+nx*26;\n      var sLblY=my+ny*26;\n      addLabel(sLblX,sLblY,'s = '+sideLen+' '+unit.abbr,'#1e3a8a');\n    }\n  }\n}\n\n// If all edges were covered (no flat edge), place the base side label inside the polygon along the first edge\nif(!labeledFlat){\n  var fp1=pts[0],fp2=pts[1];\n  var fmx=(fp1.x+fp2.x)/2,fmy=(fp1.y+fp2.y)/2;\n  var fdx=fp2.x-fp1.x,fdy=fp2.y-fp1.y,flen=Math.sqrt(fdx*fdx+fdy*fdy);\n  var fnx=fdy/flen,fny=-fdx/flen;\n  if((fmx-cx)*fnx+(fmy-cy)*fny<0){fnx=-fnx;fny=-fny;}\n  dashedSvg+='<line x1=\"'+fp1.x.toFixed(1)+'\" y1=\"'+fp1.y.toFixed(1)+'\" x2=\"'+fp2.x.toFixed(1)+'\" y2=\"'+fp2.y.toFixed(1)+'\" stroke=\"#1e3a8a\" stroke-width=\"1.8\" stroke-dasharray=\"4,3\"/>';\n  addLabel(fmx-fnx*26,fmy-fny*26,'s = '+sideLen+' '+unit.abbr,'#1e3a8a');\n}\n\nvar svg='<div style=\"text-align:center;margin:8px 0\"><svg viewBox=\"0 0 520 460\" style=\"width:100%;max-width:480px;height:auto;display:inline-block\">'+shapesSvg+dashedSvg+labels.join('')+'</svg></div>';\n\nvar totalTriLegs=nTri*2;\nvar flatCoeff=nFlat;\nvar piCoeff=(nSemi*sideLen)/2;\nvar exactTriTerm=isSlantInt?(totalTriLegs*slantExact):0;\nvar constExact=flatCoeff*sideLen+exactTriTerm;\nvar triRadTerm=isSlantInt?'':(' + '+totalTriLegs+'&radic;('+slantSq+')');\nvar exactExpr=(constExact>0?constExact:'')+triRadTerm+(piCoeff>0?((constExact>0||!isSlantInt?' + ':'')+piCoeff+'&pi;'):'');\nvar totalDec=(nFlat*sideLen+totalTriLegs*Math.sqrt(slantSq)+piCoeff*Math.PI).toFixed(2);\n\nvar qHtml='A compound figure is formed from a regular <b>'+baseName+'</b> with side length <b>s = '+sideLen+' '+unit.name+' ('+unit.abbr+')</b>. Around its outer edges are <b>'+nTri+' congruent isosceles triangle'+(nTri===1?'':'s')+'</b> (each with altitude <b>h = '+h+' '+unit.abbr+'</b>), <b>'+nSemi+' semicircle'+(nSemi===1?'':'s')+'</b> (each with diameter <b>d = '+sideLen+' '+unit.abbr+'</b>), and <b>'+nFlat+' uncovered flat edge'+(nFlat===1?'':'s')+'</b>. Use the diagram below to find the total outer perimeter of the compound object.'+svg+'<div style=\"height:120px\"></div>';\n\nvar aHtml='<div style=\"font-family:Arial,sans-serif;font-size:13px;line-height:1.6;color:#202b36\">';\naHtml+='<b>Step 1 &mdash; Count the outer boundary segments:</b><br>';\naHtml+='&bull; Uncovered '+baseName+' edges: <b>'+nFlat+'</b> edge'+(nFlat===1?'':'s')+' of length '+sideLen+' '+unit.abbr+' = <b>'+(nFlat*sideLen)+' '+unit.abbr+'</b><br>';\naHtml+='&bull; Isosceles triangles: <b>'+nTri+'</b> triangle'+(nTri===1?'':'s')+' &times; 2 outer legs = <b>'+totalTriLegs+' slanted outer legs</b><br>';\naHtml+='&bull; Semicircles: <b>'+nSemi+'</b> semicircular arc'+(nSemi===1?'':'s')+' of diameter '+sideLen+' '+unit.abbr+'<br><br>';\n\naHtml+='<b>Step 2 &mdash; Find each triangle&rsquo;s slanted outer leg (Pythagorean Theorem):</b><br>';\naHtml+='Half of the base is '+sideLen+' &divide; 2 = <b>'+halfSide+' '+unit.abbr+'</b>, and the height is <b>'+h+' '+unit.abbr+'</b>.<br>';\naHtml+='l = &radic;('+halfSide+'&sup2; + '+h+'&sup2;) = &radic;('+(halfSide*halfSide)+' + '+(h*h)+') = <b>'+slantStr+' '+unit.abbr+'</b>'+(isSlantInt?'':' (&approx; '+slantDec+' '+unit.abbr+')')+'<br>';\naHtml+='Total triangle edge length = '+totalTriLegs+' &times; '+slantStr+' = <b>'+(isSlantInt?(totalTriLegs*slantExact):totalTriLegs+'&radic;('+slantSq+')')+' '+unit.abbr+'</b> (&approx; '+(totalTriLegs*Math.sqrt(slantSq)).toFixed(2)+' '+unit.abbr+')<br><br>';\n\naHtml+='<b>Step 3 &mdash; Find the semicircular arc lengths (Circumference):</b><br>';\naHtml+='One semicircle arc = &frac12;&pi;d = &frac12;&pi;('+sideLen+') = <b>'+(sideLen/2)+'&pi; '+unit.abbr+'</b><br>';\naHtml+='Total arc length for '+nSemi+' semicircle'+(nSemi===1?'':'s')+' = '+nSemi+' &times; '+(sideLen/2)+'&pi; = <b>'+piCoeff+'&pi; '+unit.abbr+'</b> (&approx; '+(piCoeff*Math.PI).toFixed(2)+' '+unit.abbr+')<br><br>';\n\naHtml+='<b>Step 4 &mdash; Add all outer lengths for the total perimeter:</b><br>';\naHtml+='Exact Perimeter = <b>'+exactExpr+' '+unit.abbr+'</b><br>';\naHtml+='Approximate Perimeter &approx; <b>'+totalDec+' '+unit.abbr+'</b>';\naHtml+='</div>';\n\nreturn {question_html:qHtml,answer_html:aHtml};\n})()"
+    },
+    "question_html": {
+      "formula": "data.question_html"
+    },
+    "answer_html": {
+      "formula": "data.answer_html"
+    }
+  },
+  "question": "{question_html}",
+  "answer": "{answer_html}"
+},
+{
+  "id": "GEO 2.3 B2 Octagonal Edge Length",
+  "type": "template",
+  "objective": "Calculating the outer perimeter of a compound figure built on a regular octagon using the Pythagorean theorem and circle circumference",
+  "difficulty": "intermediate",
+  "variables": {
+    "data": {
+      "formula": "(function(){\nvar sides=8;\nvar baseName='octagon';\nvar units=[\n  {abbr:'mm',name:'millimeters'},\n  {abbr:'cm',name:'centimeters'},\n  {abbr:'in.',name:'inches'},\n  {abbr:'ft',name:'feet'},\n  {abbr:'yd',name:'yards'},\n  {abbr:'m',name:'meters'},\n  {abbr:'km',name:'kilometers'},\n  {abbr:'mi',name:'miles'}\n];\nvar unit=units[Math.floor(Math.random()*units.length)];\nvar halfSide=3+Math.floor(Math.random()*8);\nvar sideLen=halfSide*2;\nvar h=4+Math.floor(Math.random()*9);\nvar slantSq=halfSide*halfSide+h*h;\nvar slantExact=Math.round(Math.sqrt(slantSq));\nvar isSlantInt=(slantExact*slantExact===slantSq);\nvar slantStr=isSlantInt?String(slantExact):'&radic;('+slantSq+')';\nvar slantDec=(Math.sqrt(slantSq)).toFixed(2);\n\nvar edgeTypes=[];\nvar hasTri=false,hasSemi=false;\nwhile(!hasTri||!hasSemi){\n  edgeTypes=[];hasTri=false;hasSemi=false;\n  for(var i=0;i<sides;i++){\n    var r=Math.random();\n    if(r<0.42){edgeTypes.push('tri');hasTri=true;}\n    else if(r<0.82){edgeTypes.push('semi');hasSemi=true;}\n    else{edgeTypes.push('flat');}\n  }\n}\n\nvar nTri=0,nSemi=0,nFlat=0;\nfor(var k=0;k<sides;k++){\n  if(edgeTypes[k]==='tri')nTri++;\n  else if(edgeTypes[k]==='semi')nSemi++;\n  else nFlat++;\n}\n\nvar cx=260,cy=230,R=92;\nvar pts=[];\nfor(var i=0;i<sides;i++){\n  var ang=-Math.PI/2+(2*Math.PI*i)/sides;\n  pts.push({x:cx+R*Math.cos(ang),y:cy+R*Math.sin(ang)});\n}\n\nvar polyStr=pts.map(function(p){return p.x.toFixed(1)+','+p.y.toFixed(1);}).join(' ');\nvar shapesSvg='<polygon points=\"'+polyStr+'\" fill=\"#e8eef3\" stroke=\"#202b36\" stroke-width=\"2.2\"/>';\nvar dashedSvg='';\nvar labels=[];\n\nvar labeledTri=false,labeledSemi=false,labeledFlat=false;\nvar sidePx=2*R*Math.sin(Math.PI/sides);\nvar triPx=Math.min(62,Math.max(38,sidePx*0.65));\n\nfunction addLabel(x,y,txt,color){\n  var w=txt.length*9.6+12;\n  var hBox=22;\n  labels.push('<g><rect x=\"'+(x-w/2).toFixed(1)+'\" y=\"'+(y-hBox/2).toFixed(1)+'\" width=\"'+w.toFixed(1)+'\" height=\"'+hBox+'\" rx=\"4\" fill=\"#ffffff\" fill-opacity=\"0.96\" stroke=\"#d0d7de\" stroke-width=\"0.9\"/><text x=\"'+x.toFixed(1)+'\" y=\"'+(y+5.5).toFixed(1)+'\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"bold\" fill=\"'+color+'\" text-anchor=\"middle\">'+txt+'</text></g>');\n}\n\nfor(var i=0;i<sides;i++){\n  var p1=pts[i];\n  var p2=pts[(i+1)%sides];\n  var mx=(p1.x+p2.x)/2;\n  var my=(p1.y+p2.y)/2;\n  var dx=p2.x-p1.x;\n  var dy=p2.y-p1.y;\n  var len=Math.sqrt(dx*dx+dy*dy);\n  var nx=dy/len;\n  var ny=-dx/len;\n  // Ensure outward normal points away from center\n  if((mx-cx)*nx+(my-cy)*ny<0){nx=-nx;ny=-ny;}\n\n  if(edgeTypes[i]==='tri'){\n    var apexX=mx+nx*triPx;\n    var apexY=my+ny*triPx;\n    var tPts=p1.x.toFixed(1)+','+p1.y.toFixed(1)+' '+apexX.toFixed(1)+','+apexY.toFixed(1)+' '+p2.x.toFixed(1)+','+p2.y.toFixed(1);\n    shapesSvg+='<polygon points=\"'+tPts+'\" fill=\"#dbeafe\" stroke=\"#202b36\" stroke-width=\"2\"/>';\n    if(!labeledTri){\n      labeledTri=true;\n      dashedSvg+='<line x1=\"'+mx.toFixed(1)+'\" y1=\"'+my.toFixed(1)+'\" x2=\"'+apexX.toFixed(1)+'\" y2=\"'+apexY.toFixed(1)+'\" stroke=\"#b91c1c\" stroke-width=\"1.6\" stroke-dasharray=\"4,3\"/>';\n      // Right-angle marker at midpoint\n      var ux=dx/len,uy=dy/len,sz=7;\n      var ra1x=mx+ux*sz,ra1y=my+uy*sz;\n      var ra2x=ra1x+nx*sz,ra2y=ra1y+ny*sz;\n      var ra3x=mx+nx*sz,ra3y=my+ny*sz;\n      dashedSvg+='<polyline points=\"'+ra1x.toFixed(1)+','+ra1y.toFixed(1)+' '+ra2x.toFixed(1)+','+ra2y.toFixed(1)+' '+ra3x.toFixed(1)+','+ra3y.toFixed(1)+'\" fill=\"none\" stroke=\"#b91c1c\" stroke-width=\"1.3\"/>';\n      // Pull height label outward beyond the apex\n      var lblX=apexX+nx*26;\n      var lblY=apexY+ny*26;\n      addLabel(lblX,lblY,'h = '+h+' '+unit.abbr,'#b91c1c');\n    }\n  } else if(edgeTypes[i]==='semi'){\n    var radPx=len/2;\n    var arcPts=[];\n    var steps=36;\n    for(var st=0;st<=steps;st++){\n      var theta=Math.PI*(st/steps);\n      var along=-Math.cos(theta)*radPx;\n      var out=Math.sin(theta)*radPx;\n      var ux2=dx/len,uy2=dy/len;\n      var px=mx+ux2*along+nx*out;\n      var py=my+uy2*along+ny*out;\n      arcPts.push(px.toFixed(1)+','+py.toFixed(1));\n    }\n    shapesSvg+='<polygon points=\"'+arcPts.join(' ')+'\" fill=\"#dcfce7\" stroke=\"#202b36\" stroke-width=\"2\"/>';\n    if(!labeledSemi){\n      labeledSemi=true;\n      dashedSvg+='<line x1=\"'+p1.x.toFixed(1)+'\" y1=\"'+p1.y.toFixed(1)+'\" x2=\"'+p2.x.toFixed(1)+'\" y2=\"'+p2.y.toFixed(1)+'\" stroke=\"#15803d\" stroke-width=\"1.6\" stroke-dasharray=\"4,3\"/>';\n      // Pull diameter label outward past the outer arc crest\n      var dLblX=mx+nx*(radPx+26);\n      var dLblY=my+ny*(radPx+26);\n      addLabel(dLblX,dLblY,'d = '+sideLen+' '+unit.abbr,'#15803d');\n    }\n  } else {\n    if(!labeledFlat){\n      labeledFlat=true;\n      var sLblX=mx+nx*26;\n      var sLblY=my+ny*26;\n      addLabel(sLblX,sLblY,'s = '+sideLen+' '+unit.abbr,'#1e3a8a');\n    }\n  }\n}\n\n// If all edges were covered (no flat edge), place the base side label inside the polygon along the first edge\nif(!labeledFlat){\n  var fp1=pts[0],fp2=pts[1];\n  var fmx=(fp1.x+fp2.x)/2,fmy=(fp1.y+fp2.y)/2;\n  var fdx=fp2.x-fp1.x,fdy=fp2.y-fp1.y,flen=Math.sqrt(fdx*fdx+fdy*fdy);\n  var fnx=fdy/flen,fny=-fdx/flen;\n  if((fmx-cx)*fnx+(fmy-cy)*fny<0){fnx=-fnx;fny=-fny;}\n  dashedSvg+='<line x1=\"'+fp1.x.toFixed(1)+'\" y1=\"'+fp1.y.toFixed(1)+'\" x2=\"'+fp2.x.toFixed(1)+'\" y2=\"'+fp2.y.toFixed(1)+'\" stroke=\"#1e3a8a\" stroke-width=\"1.8\" stroke-dasharray=\"4,3\"/>';\n  addLabel(fmx-fnx*26,fmy-fny*26,'s = '+sideLen+' '+unit.abbr,'#1e3a8a');\n}\n\nvar svg='<div style=\"text-align:center;margin:8px 0\"><svg viewBox=\"0 0 520 460\" style=\"width:100%;max-width:480px;height:auto;display:inline-block\">'+shapesSvg+dashedSvg+labels.join('')+'</svg></div>';\n\nvar totalTriLegs=nTri*2;\nvar flatCoeff=nFlat;\nvar piCoeff=(nSemi*sideLen)/2;\nvar exactTriTerm=isSlantInt?(totalTriLegs*slantExact):0;\nvar constExact=flatCoeff*sideLen+exactTriTerm;\nvar triRadTerm=isSlantInt?'':(' + '+totalTriLegs+'&radic;('+slantSq+')');\nvar exactExpr=(constExact>0?constExact:'')+triRadTerm+(piCoeff>0?((constExact>0||!isSlantInt?' + ':'')+piCoeff+'&pi;'):'');\nvar totalDec=(nFlat*sideLen+totalTriLegs*Math.sqrt(slantSq)+piCoeff*Math.PI).toFixed(2);\n\nvar qHtml='A compound figure is formed from a regular <b>'+baseName+'</b> with side length <b>s = '+sideLen+' '+unit.name+' ('+unit.abbr+')</b>. Around its outer edges are <b>'+nTri+' congruent isosceles triangle'+(nTri===1?'':'s')+'</b> (each with altitude <b>h = '+h+' '+unit.abbr+'</b>), <b>'+nSemi+' semicircle'+(nSemi===1?'':'s')+'</b> (each with diameter <b>d = '+sideLen+' '+unit.abbr+'</b>), and <b>'+nFlat+' uncovered flat edge'+(nFlat===1?'':'s')+'</b>. Use the diagram below to find the total outer perimeter of the compound object.'+svg+'<div style=\"height:120px\"></div>';\n\nvar aHtml='<div style=\"font-family:Arial,sans-serif;font-size:13px;line-height:1.6;color:#202b36\">';\naHtml+='<b>Step 1 &mdash; Count the outer boundary segments:</b><br>';\naHtml+='&bull; Uncovered '+baseName+' edges: <b>'+nFlat+'</b> edge'+(nFlat===1?'':'s')+' of length '+sideLen+' '+unit.abbr+' = <b>'+(nFlat*sideLen)+' '+unit.abbr+'</b><br>';\naHtml+='&bull; Isosceles triangles: <b>'+nTri+'</b> triangle'+(nTri===1?'':'s')+' &times; 2 outer legs = <b>'+totalTriLegs+' slanted outer legs</b><br>';\naHtml+='&bull; Semicircles: <b>'+nSemi+'</b> semicircular arc'+(nSemi===1?'':'s')+' of diameter '+sideLen+' '+unit.abbr+'<br><br>';\n\naHtml+='<b>Step 2 &mdash; Find each triangle&rsquo;s slanted outer leg (Pythagorean Theorem):</b><br>';\naHtml+='Half of the base is '+sideLen+' &divide; 2 = <b>'+halfSide+' '+unit.abbr+'</b>, and the height is <b>'+h+' '+unit.abbr+'</b>.<br>';\naHtml+='l = &radic;('+halfSide+'&sup2; + '+h+'&sup2;) = &radic;('+(halfSide*halfSide)+' + '+(h*h)+') = <b>'+slantStr+' '+unit.abbr+'</b>'+(isSlantInt?'':' (&approx; '+slantDec+' '+unit.abbr+')')+'<br>';\naHtml+='Total triangle edge length = '+totalTriLegs+' &times; '+slantStr+' = <b>'+(isSlantInt?(totalTriLegs*slantExact):totalTriLegs+'&radic;('+slantSq+')')+' '+unit.abbr+'</b> (&approx; '+(totalTriLegs*Math.sqrt(slantSq)).toFixed(2)+' '+unit.abbr+')<br><br>';\n\naHtml+='<b>Step 3 &mdash; Find the semicircular arc lengths (Circumference):</b><br>';\naHtml+='One semicircle arc = &frac12;&pi;d = &frac12;&pi;('+sideLen+') = <b>'+(sideLen/2)+'&pi; '+unit.abbr+'</b><br>';\naHtml+='Total arc length for '+nSemi+' semicircle'+(nSemi===1?'':'s')+' = '+nSemi+' &times; '+(sideLen/2)+'&pi; = <b>'+piCoeff+'&pi; '+unit.abbr+'</b> (&approx; '+(piCoeff*Math.PI).toFixed(2)+' '+unit.abbr+')<br><br>';\n\naHtml+='<b>Step 4 &mdash; Add all outer lengths for the total perimeter:</b><br>';\naHtml+='Exact Perimeter = <b>'+exactExpr+' '+unit.abbr+'</b><br>';\naHtml+='Approximate Perimeter &approx; <b>'+totalDec+' '+unit.abbr+'</b>';\naHtml+='</div>';\n\nreturn {question_html:qHtml,answer_html:aHtml};\n})()"
+    },
+    "question_html": {
+      "formula": "data.question_html"
+    },
+    "answer_html": {
+      "formula": "data.answer_html"
+    }
+  },
+  "question": "{question_html}",
+  "answer": "{answer_html}"
+},
+{
+        "id": "GEO 2.5 B1 Silo Cone",
+        "type": "template",
+        "objective": "Surface Area and Volume of Composite Solids with Sketching",
+        "difficulty": "intermediate",
+        "variables": {
+          "r": {
+            "min": 3,
+            "max": 12
+          },
+          "h_cyl": {
+            "min": 15,
+            "max": 40
+          },
+          "h_cone": {
+            "min": 4,
+            "max": 10
+          },
+          "slant_sq": {
+            "formula": "r * r + h_cone * h_cone"
+          },
+          "slant_height_raw": {
+            "formula": "Math.sqrt(slant_sq)"
+          },
+          "slant_str": {
+            "formula": "Math.sqrt(r * r + h_cone * h_cone).toFixed(1)"
+          },
+          "cyl_area_coeff": {
+            "formula": "2 * r * h_cyl"
+          },
+          "cone_area_coeff": {
+            "formula": "(r * Math.sqrt(r * r + h_cone * h_cone)).toFixed(1)"
+          },
+          "cyl_vol_coeff": {
+            "formula": "r * r * h_cyl"
+          },
+          "cone_vol_coeff": {
+            "formula": "((1/3) * r * r * h_cone).toFixed(1)"
+          },
+          "pi_area_coeff": {
+            "formula": "(2 * r * h_cyl + Math.sqrt(r * r + h_cone * h_cone) * r).toFixed(1)"
+          },
+          "pi_vol_coeff": {
+            "formula": "(r * r * h_cyl + (1/3) * r * r * h_cone).toFixed(1)"
+          },
+          "dec_area": {
+            "formula": "(Math.PI * (2 * r * h_cyl + Math.sqrt(r * r + h_cone * h_cone) * r)).toFixed(1)"
+          },
+          "dec_vol": {
+            "formula": "(Math.PI * (r * r * h_cyl + (1/3) * r * r * h_cone)).toFixed(1)"
+          }
+        },
+        "question": "<b>Task 1:</b> On a piece of paper, sketch a diagram of the silo described below. Label the radius, the cylinder height, and the cone height with their respective dimensions.<br><br><b>Task 2:</b> A farm silo is shaped like a composite solid consisting of a cylinder topped by a cone. The silo has a radius of <b>{r} m</b>. The cylindrical section has a height of <b>{h_cyl} m</b>, and the conical roof section has a height of <b>{h_cone} m</b>.<br><br>1. Calculate the total external surface area that needs to be painted (excluding the ground base and the shared internal boundary).<br>2. Calculate the total internal volume of the silo.<br><br><i>Provide your answers in both exact terms of \\(\\pi\\) and as a decimal approximation rounded to the nearest tenth.</i>",
+        "answer": "<b>Expected Student Sketch Reference:</b><br><br><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 520 410\" role=\"img\" aria-labelledby=\"silo-title silo-description\" style=\"display:block;width:100%;max-width:520px;height:auto;margin:12px auto;font-family:Arial,sans-serif;color:#222\"><title id=\"silo-title\">Farm silo dimensions</title><desc id=\"silo-description\">A cone roof on a cylinder, labeled with radius {r} meters, cylinder height {h_cyl} meters, cone height {h_cone} meters, and slant height {slant_str} meters.</desc><defs><marker id=\"silo-dimension-arrow\" markerWidth=\"7\" markerHeight=\"7\" refX=\"3.5\" refY=\"3.5\" orient=\"auto-start-reverse\"><path d=\"M0,0 L7,3.5 L0,7 z\" fill=\"#333\"/></marker></defs><rect x=\"130\" y=\"190\" width=\"220\" height=\"140\" fill=\"#eaf2f8\" stroke=\"#333\" stroke-width=\"2\"/><path d=\"M130 330 A110 26 0 0 0 350 330\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\"/><path d=\"M130 330 A110 26 0 0 1 350 330\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\"/><path d=\"M130 190 L240 45 L350 190 Z\" fill=\"#f7e8c8\" stroke=\"#333\" stroke-width=\"2\"/><path d=\"M130 190 A110 26 0 0 0 350 190\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\"/><path d=\"M130 190 A110 26 0 0 1 350 190\" fill=\"none\" stroke=\"#666\" stroke-width=\"1.5\" stroke-dasharray=\"5 4\"/><line x1=\"92\" y1=\"193\" x2=\"92\" y2=\"327\" stroke=\"#333\" stroke-width=\"1.5\" marker-start=\"url(#silo-dimension-arrow)\" marker-end=\"url(#silo-dimension-arrow)\"/><line x1=\"96\" y1=\"190\" x2=\"126\" y2=\"190\" stroke=\"#555\"/><line x1=\"96\" y1=\"330\" x2=\"126\" y2=\"330\" stroke=\"#555\"/><text x=\"15\" y=\"260\" font-size=\"14\">Cylinder height: {h_cyl} m</text><line x1=\"390\" y1=\"49\" x2=\"390\" y2=\"187\" stroke=\"#333\" stroke-width=\"1.5\" marker-start=\"url(#silo-dimension-arrow)\" marker-end=\"url(#silo-dimension-arrow)\"/><line x1=\"244\" y1=\"45\" x2=\"386\" y2=\"45\" stroke=\"#555\"/><line x1=\"354\" y1=\"190\" x2=\"386\" y2=\"190\" stroke=\"#555\"/><text x=\"400\" y=\"120\" font-size=\"14\">Cone height: {h_cone} m</text><line x1=\"240\" y1=\"190\" x2=\"345\" y2=\"190\" stroke=\"#1f5f8b\" stroke-width=\"2\" marker-start=\"url(#silo-dimension-arrow)\" marker-end=\"url(#silo-dimension-arrow)\"/><text x=\"293\" y=\"218\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1f5f8b\">Radius: {r} m</text><text x=\"119\" y=\"117\" transform=\"rotate(-53 119 117)\" text-anchor=\"middle\" font-size=\"13\">Slant: {slant_str} m</text></svg><br><br><b>Step-by-Step Solution Breakdown:</b><br><br><b>Step 1: Find the Cone Slant Height (\\(\\ell\\))</b><br>Using the Pythagorean theorem: \\(\\ell = \\sqrt{r^2 + h_{\\text{cone}}^2}\\)<br>\\(\\ell = \\sqrt{{r}^2 + {h_cone}^2} = \\sqrt{{slant_sq}} \\approx {slant_str}\\text{ m}\\)<br><br><b>Step 2: Calculate the Painted Surface Area (Lateral Areas Only)</b><br>&bull; Cylinder Lateral Area: \\(2\\pi rh_{\\text{cyl}} = 2\\pi({r})({h_cyl}) = {cyl_area_coeff}\\pi\\)<br>&bull; Cone Lateral Area: \\(\\pi r\\ell = \\pi({r})({slant_str}) = {cone_area_coeff}\\pi\\)<br>&bull; Total Area (Exact): \\(({cyl_area_coeff} + {cone_area_coeff})\\pi = {pi_area_coeff}\\pi\\text{ m}^2\\)<br>&bull; Total Area (Decimal): \\({pi_area_coeff} \\times 3.14159... = \\mathbf{{dec_area}\\text{ m}^2}\\)<br><br><b>Step 3: Calculate the Total Volume</b><br>&bull; Cylinder Volume: \\(\\pi r^2 h_{\\text{cyl}} = \\pi({r}^2)({h_cyl}) = {cyl_vol_coeff}\\pi\\)<br>&bull; Cone Volume: \\(\\frac{1}{3}\\pi r^2 h_{\\text{cone}} = \\frac{1}{3}\\pi({r}^2)({h_cone}) = {cone_vol_coeff}\\pi\\)<br>&bull; Total Volume (Exact): \\(({cyl_vol_coeff} + {cone_vol_coeff})\\pi = {pi_vol_coeff}\\pi\\text{ m}^3\\)<br>&bull; Total Volume (Decimal): \\({pi_vol_coeff} \\times 3.14159... = \\mathbf{{dec_vol}\\text{ m}^3}\\)"
+      },
+      {
+        "id": "GEO 2.5 B2 Silo Dome",
+        "type": "template",
+        "objective": "Surface Area and Volume of Composite Solids with Sketching",
+        "difficulty": "intermediate",
+        "variables": {
+          "r": {
+            "min": 3,
+            "max": 12
+          },
+          "h_cyl": {
+            "min": 15,
+            "max": 40
+          },
+          "cyl_area_coeff": {
+            "formula": "2 * r * h_cyl"
+          },
+          "hemi_area_coeff": {
+            "formula": "2 * r * r"
+          },
+          "cyl_vol_coeff": {
+            "formula": "r * r * h_cyl"
+          },
+          "hemi_vol_coeff": {
+            "formula": "((2/3) * r * r * r).toFixed(1)"
+          },
+          "pi_area_coeff": {
+            "formula": "(2 * r * h_cyl + 2 * r * r).toFixed(1)"
+          },
+          "pi_vol_coeff": {
+            "formula": "(r * r * h_cyl + (2/3) * r * r * r).toFixed(1)"
+          },
+          "dec_area": {
+            "formula": "(Math.PI * (2 * r * h_cyl + 2 * r * r)).toFixed(1)"
+          },
+          "dec_vol": {
+            "formula": "(Math.PI * (r * r * h_cyl + (2/3) * r * r * r)).toFixed(1)"
+          }
+        },
+        "question": "<b>Task 1:</b> On a piece of paper, sketch a diagram of the silo described below. Label the radius and the cylinder height with their respective dimensions.<br><br><b>Task 2:</b> A farm silo is shaped like a composite solid consisting of a cylinder topped by a hemisphere dome. The silo has a radius of <b>{r} m</b>. The cylindrical section has a height of <b>{h_cyl} m</b>.<br><br>1. Calculate the total external surface area that needs to be painted (excluding the ground base and the shared internal boundary).<br>2. Calculate the total internal volume of the silo.<br><br><i>Provide your answers in both exact terms of \\(\\pi\\) and as a decimal approximation rounded to the nearest tenth.</i>",
+        "answer": "<b>Expected Student Sketch Reference:</b><br><br><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 520 410\" role=\"img\" aria-labelledby=\"silo-title silo-description\" style=\"display:block;width:100%;max-width:520px;height:auto;margin:12px auto;font-family:Arial,sans-serif;color:#222\"><title id=\"silo-title\">Farm silo dimensions (Hemisphere Dome)</title><desc id=\"silo-description\">A hemisphere roof on a cylinder, labeled with radius {r} meters and cylinder height {h_cyl} meters.</desc><defs><marker id=\"silo-dimension-arrow\" markerWidth=\"7\" markerHeight=\"7\" refX=\"3.5\" refY=\"3.5\" orient=\"auto-start-reverse\"><path d=\"M0,0 L7,3.5 L0,7 z\" fill=\"#333\"/></marker></defs><rect x=\"130\" y=\"190\" width=\"220\" height=\"140\" fill=\"#eaf2f8\" stroke=\"#333\" stroke-width=\"2\"/><path d=\"M130 330 A110 26 0 0 0 350 330\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\"/><path d=\"M130 330 A110 26 0 0 1 350 330\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\"/><path d=\"M130 190 A110 110 0 0 1 350 190\" fill=\"#f7e8c8\" stroke=\"#333\" stroke-width=\"2\"/><path d=\"M130 190 A110 26 0 0 0 350 190\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\"/><path d=\"M130 190 A110 26 0 0 1 350 190\" fill=\"none\" stroke=\"#666\" stroke-width=\"1.5\" stroke-dasharray=\"5 4\"/><line x1=\"92\" y1=\"193\" x2=\"92\" y2=\"327\" stroke=\"#333\" stroke-width=\"1.5\" marker-start=\"url(#silo-dimension-arrow)\" marker-end=\"url(#silo-dimension-arrow)\"/><line x1=\"96\" y1=\"190\" x2=\"126\" y2=\"190\" stroke=\"#555\"/><line x1=\"96\" y1=\"330\" x2=\"126\" y2=\"330\" stroke=\"#555\"/><text x=\"15\" y=\"260\" font-size=\"14\">Cylinder height: {h_cyl} m</text><line x1=\"240\" y1=\"190\" x2=\"345\" y2=\"190\" stroke=\"#1f5f8b\" stroke-width=\"2\" marker-start=\"url(#silo-dimension-arrow)\" marker-end=\"url(#silo-dimension-arrow)\"/><text x=\"293\" y=\"218\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1f5f8b\">Radius: {r} m</text></svg><br><br><b>Step-by-Step Solution Breakdown:</b><br><br><b>Step 1: Calculate the Painted Surface Area (Lateral / Exposed Areas Only)</b><br>&bull; Cylinder Lateral Area: \\(2\\pi rh_{\\text{cyl}} = 2\\pi({r})({h_cyl}) = {cyl_area_coeff}\\pi\\)<br>&bull; Hemisphere Curved Area: \\(2\\pi r^2 = 2\\pi({r}^2) = {hemi_area_coeff}\\pi\\)<br>&bull; Total Area (Exact): \\(({cyl_area_coeff} + {hemi_area_coeff})\\pi = {pi_area_coeff}\\pi\\text{ m}^2\\)<br>&bull; Total Area (Decimal): \\({pi_area_coeff} \\times 3.14159... = \\mathbf{{dec_area}\\text{ m}^2}\\)<br><br><b>Step 2: Calculate the Total Volume</b><br>&bull; Cylinder Volume: \\(\\pi r^2 h_{\\text{cyl}} = \\pi({r}^2)({h_cyl}) = {cyl_vol_coeff}\\pi\\)<br>&bull; Hemisphere Volume: \\(\\frac{2}{3}\\pi r^3 = \\frac{2}{3}\\pi({r}^3) = {hemi_vol_coeff}\\pi\\)<br>&bull; Total Volume (Exact): \\(({cyl_vol_coeff} + {hemi_vol_coeff})\\pi = {pi_vol_coeff}\\pi\\text{ m}^3\\)<br>&bull; Total Volume (Decimal): \\({pi_vol_coeff} \\times 3.14159... = \\mathbf{{dec_vol}\\text{ m}^3}\\)"
+      },
+      {
+        "id": "GEO 2.5 B3 Fence Post Pyramid",
+        "type": "template",
+        "objective": "Surface Area and Volume of Composite Solids with Sketching",
+        "difficulty": "intermediate",
+        "variables": {
+          "w": {
+            "min": 10,
+            "max": 20
+          },
+          "h_prism": {
+            "min": 100,
+            "max": 180
+          },
+          "h_pyramid": {
+            "min": 4,
+            "max": 12
+          },
+          "half_w": {
+            "formula": "w / 2"
+          },
+          "slant_sq": {
+            "formula": "(w / 2) * (w / 2) + h_pyramid * h_pyramid"
+          },
+          "slant_str": {
+            "formula": "Math.sqrt((w / 2) * (w / 2) + h_pyramid * h_pyramid).toFixed(1)"
+          },
+          "prism_area": {
+            "formula": "4 * w * h_prism"
+          },
+          "pyramid_area": {
+            "formula": "(2 * w * Math.sqrt((w / 2) * (w / 2) + h_pyramid * h_pyramid)).toFixed(1)"
+          },
+          "prism_vol": {
+            "formula": "w * w * h_prism"
+          },
+          "pyramid_vol": {
+            "formula": "((1/3) * w * w * h_pyramid).toFixed(1)"
+          },
+          "total_area": {
+            "formula": "(4 * w * h_prism + 2 * w * Math.sqrt((w / 2) * (w / 2) + h_pyramid * h_pyramid)).toFixed(1)"
+          },
+          "total_vol": {
+            "formula": "(w * w * h_prism + (1/3) * w * w * h_pyramid).toFixed(1)"
+          }
+        },
+        "question": "<b>Task 1:</b> On a piece of paper, sketch a diagram of the decorative wooden fence post described below. Label the base width, the main prism height, and the top pyramid height with their respective dimensions.<br><br><b>Task 2:</b> A wooden fence post is shaped like a composite solid consisting of a square prism topped by a square-based pyramid cap. The post has a square base side width of <b>{w} cm</b>. The main square-based-prism section has a height of <b>{h_prism} cm</b>, and the decorative pyramid roof cap has a height of <b>{h_pyramid} cm</b>.<br><br>1. Calculate the total external surface area that needs to be painted or stained (excluding the bottom base flat on the ground and the shared internal boundary interface).<br>2. Calculate the total volume of wood required to construct the fence post.<br><br><i>Provide your answers as decimal values rounded to the nearest tenth.</i>",
+        "answer": "<b>Expected Student Sketch Reference:</b><br><br><svg xmlns=\"http://w3.org\" viewBox=\"0 0 520 410\" role=\"img\" aria-labelledby=\"post-title post-description\" style=\"display:block;width:100%;max-width:520px;height:auto;margin:12px auto;font-family:Arial,sans-serif;color:#222\"><title id=\"post-title\">Fence post dimensions</title><desc id=\"post-description\">A square pyramid cap sitting on a tall square prism, labeled with base width {w} cm, prism height {h_prism} cm, pyramid height {h_pyramid} cm, and slant height {slant_str} cm.</desc><defs><marker id=\"post-dimension-arrow\" markerWidth=\"7\" markerHeight=\"7\" refX=\"3.5\" refY=\"3.5\" orient=\"auto-start-reverse\"><path d=\"M0,0 L7,3.5 L0,7 z\" fill=\"#333\"/></marker></defs><rect x=\"180\" y=\"150\" width=\"140\" height=\"200\" fill=\"#f5ebd6\" stroke=\"#333\" stroke-width=\"2\"/><path d=\"M180 150 L250 60 L320 150 Z\" fill=\"#e5d3b3\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"250\" y1=\"60\" x2=\"250\" y2=\"150\" stroke=\"#666\" stroke-width=\"1.5\" stroke-dasharray=\"4 4\"/><line x1=\"132\" y1=\"153\" x2=\"132\" y2=\"347\" stroke=\"#333\" stroke-width=\"1.5\" marker-start=\"url(#post-dimension-arrow)\" marker-end=\"url(#post-dimension-arrow)\"/><line x1=\"136\" y1=\"150\" x2=\"176\" y2=\"150\" stroke=\"#555\"/><line x1=\"136\" y1=\"350\" x2=\"176\" y2=\"350\" stroke=\"#555\"/><text x=\"15\" y=\"255\" font-size=\"14\">Prism height: {h_prism} cm</text><line x1=\"370\" y1=\"63\" x2=\"370\" y2=\"147\" stroke=\"#333\" stroke-width=\"1.5\" marker-start=\"url(#post-dimension-arrow)\" marker-end=\"url(#post-dimension-arrow)\"/><line x1=\"254\" y1=\"60\" x2=\"366\" y2=\"60\" stroke=\"#555\"/><line x1=\"324\" y1=\"150\" x2=\"366\" y2=\"150\" stroke=\"#555\"/><text x=\"380\" y=\"110\" font-size=\"14\">Cap height: {h_pyramid} cm</text><line x1=\"180\" y1=\"375\" x2=\"320\" y2=\"375\" stroke=\"#1f5f8b\" stroke-width=\"2\" marker-start=\"url(#post-dimension-arrow)\" marker-end=\"url(#post-dimension-arrow)\"/><text x=\"250\" y=\"395\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1f5f8b\">Base Width: {w} cm</text><text x=\"198\" y=\"102\" transform=\"rotate(-52 198 102)\" text-anchor=\"middle\" font-size=\"13\">Slant: {slant_str} cm</text></svg><br><br><b>Step-by-Step Solution Breakdown:</b><br><br><b>Step 1: Find the Face Slant Height (\\(\\ell\\)) of the Pyramid</b><br>The distance from the center of the base to the edge is half the width: \\({w} / 2 = {half_w}\\text{ cm}\\).<br>Using the Pythagorean theorem: \\(\\ell = \\sqrt{(\\frac{w}{2})^2 + h_{\\text{pyramid}}^2}\\)<br>\\(\\ell = \\sqrt{{half_w}^2 + {h_pyramid}^2} = \\sqrt{{slant_sq}} \\approx {slant_str}\\text{ cm}\\)<br><br><b>Step 2: Calculate the Painted Surface Area (Exposed Faces Only)</b><br>&bull; Prism Lateral Area (4 vertical rectangular faces): \\(4 \\times w \\times h_{\\text{prism}} = 4 \\times {w} \\times {h_prism} = {prism_area}\\text{ cm}^2\\)<br>&bull; Pyramid Lateral Area (4 triangular faces): \\(4 \\times (\\frac{1}{2} \\times w \\times \\ell) = 2 \\times {w} \\times {slant_str} \\approx {pyramid_area}\\text{ cm}^2\\)<br>&bull; Total Painted Area: \\({prism_area} + {pyramid_area} = \\mathbf{{total_area}\\text{ cm}^2}\\br><br><b>Step 3: Calculate the Total Wood Volume</b><br>&bull; Prism Volume: \\(w^2 \\times h_{\\text{prism}} = {w}^2 \\times {h_prism} = {prism_vol}\\text{ cm}^3\\)<br>&bull; Pyramid Volume: \\(\\frac{1}{3} \\times w^2 \\times h_{\\text{pyramid}} = \\frac{1}{3} \\times {w}^2 \\times {h_pyramid} \\approx {pyramid_vol}\\text{ cm}^3\\)<br>&bull; Total Volume: \\({prism_vol} + {pyramid_vol} = \\mathbf{{total_vol}\\text{ cm}^3}\\)"
+      },
+      {
+        "id": "GEO 2.5 B4 Weeble Wobble",
+        "type": "template",
+        "objective": "Surface Area and Volume of Composite Solids with Sketching",
+        "difficulty": "intermediate",
+        "variables": {
+          "r": {
+            "min": 3,
+            "max": 6
+          },
+          "h_cone": {
+            "min": 5,
+            "max": 12
+          },
+          "slant_sq": {
+            "formula": "r * r + h_cone * h_cone"
+          },
+          "slant_str": {
+            "formula": "Math.sqrt(r * r + h_cone * h_cone).toFixed(1)"
+          },
+          "hemi_area_coeff": {
+            "formula": "2 * r * r"
+          },
+          "cone_area_coeff": {
+            "formula": "(r * Math.sqrt(r * r + h_cone * h_cone)).toFixed(1)"
+          },
+          "hemi_vol_coeff": {
+            "formula": "((2/3) * r * r * r).toFixed(1)"
+          },
+          "cone_vol_coeff": {
+            "formula": "((1/3) * r * r * h_cone).toFixed(1)"
+          },
+          "pi_area_coeff": {
+            "formula": "(2 * r * r + Math.sqrt(r * r + h_cone * h_cone) * r).toFixed(1)"
+          },
+          "pi_vol_coeff": {
+            "formula": "((2/3) * r * r * r + (1/3) * r * r * h_cone).toFixed(1)"
+          },
+          "dec_area": {
+            "formula": "(Math.PI * (2 * r * r + Math.sqrt(r * r + h_cone * h_cone) * r)).toFixed(1)"
+          },
+          "dec_vol": {
+            "formula": "(Math.PI * ((2/3) * r * r * r + (1/3) * r * r * h_cone)).toFixed(1)"
+          }
+        },
+        "question": "<b>Task 1:</b> On a piece of paper, sketch a diagram of the child's egg-shaped toy described below. Label the radius and the cone height with their respective dimensions.<br><br><b>Task 2:</b> A 'Weeble Wobble' child's toy is shaped like a composite solid consisting of a hemisphere bottom section topped by a cone section. The toy has a shared radius of <b>{r} cm</b>. The upper conical body section has a height of <b>{h_cone} cm</b>.<br><br>1. Calculate the total external surface area of the toy plastic shell (excluding the hidden shared internal boundary interface).<br>2. Calculate the total internal volume of the toy container.<br><br><i>Provide your answers in both exact terms of \\(\\pi\\) and as a decimal approximation rounded to the nearest tenth.</i>",
+        "answer": "<b>Expected Student Sketch Reference:</b><br><br><svg xmlns=\"http://w3.org\" viewBox=\"0 0 520 410\" role=\"img\" aria-labelledby=\"toy-title toy-description\" style=\"display:block;width:100%;max-width:520px;height:auto;margin:12px auto;font-family:Arial,sans-serif;color:#222\"><title id=\"toy-title\">Weeble Wobble Toy dimensions</title><desc id=\"toy-description\">A conical top sitting directly over a round hemisphere base, labeled with radius {r} cm, cone height {h_cone} cm, and slant height {slant_str} cm.</desc><defs><marker id=\"toy-dimension-arrow\" markerWidth=\"7\" markerHeight=\"7\" refX=\"3.5\" refY=\"3.5\" orient=\"auto-start-reverse\"><path d=\"M0,0 L7,3.5 L0,7 z\" fill=\"#333\"/></marker></defs><path d=\"M130 190 A110 110 0 0 0 350 190\" fill=\"#eaf2f8\" stroke=\"#333\" stroke-width=\"2\"/><path d=\"M130 190 L240 45 L350 190 Z\" fill=\"#f7e8c8\" stroke=\"#333\" stroke-width=\"2\"/><path d=\"M130 190 A110 26 0 0 0 350 190\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\"/><path d=\"M130 190 A110 26 0 0 1 350 190\" fill=\"none\" stroke=\"#666\" stroke-width=\"1.5\" stroke-dasharray=\"5 4\"/><line x1=\"390\" y1=\"49\" x2=\"390\" y2=\"187\" stroke=\"#333\" stroke-width=\"1.5\" marker=\"url(#toy-dimension-arrow)\" marker-end=\"url(#toy-dimension-arrow)\"/><line x1=\"244\" y1=\"45\" x2=\"386\" y2=\"45\" stroke=\"#555\"/><line x1=\"354\" y1=\"190\" x2=\"386\" y2=\"190\" stroke=\"#555\"/><text x=\"400\" y=\"120\" font-size=\"14\">Cone height: {h_cone} cm</text><line x1=\"240\" y1=\"190\" x2=\"345\" y2=\"190\" stroke=\"#1f5f8b\" stroke-width=\"2\" marker-start=\"url(#toy-dimension-arrow)\" marker-end=\"url(#toy-dimension-arrow)\"/><text x=\"293\" y=\"218\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1f5f8b\">Radius: {r} cm</text><text x=\"119\" y=\"117\" transform=\"rotate(-53 119 117)\" text-anchor=\"middle\" font-size=\"13\">Slant: {slant_str} cm</text></svg><br><br><b>Step-by-Step Solution Breakdown:</b><br><br><b>Step 1: Find the Cone Slant Height (\\(\\ell\\))</b><br>Using the Pythagorean theorem: \\(\\ell = \\sqrt{r^2 + h_{\\text{cone}}^2}\\)<br>\\(\\ell = \\sqrt{{r}^2 + {h_cone}^2} = \\sqrt{{slant_sq}} \\approx {slant_str}\\text{ cm}\\)<br><br><b>Step 2: Calculate the Plastic Surface Area (Exposed Outer Shell)</b><br>&bull; Hemisphere Curved Area: \\(2\\pi r^2 = 2\\pi({r}^2) = {hemi_area_coeff}\\pi\\)<br>&bull; Cone Lateral Area: \\(\\pi r\\ell = \\pi({r})({slant_str}) = {cone_area_coeff}\\pi\\)<br>&bull; Total Area (Exact): \\(({hemi_area_coeff} + {cone_area_coeff})\\pi = {pi_area_coeff}\\pi\\text{ cm}^2\\)<br>&bull; Total Area (Decimal): \\({pi_area_coeff} \\times 3.14159... = \\mathbf{{dec_area}\\text{ cm}^2}\\)<br><br><b>Step 3: Calculate the Total Toy Volume</b><br>&bull; Hemisphere Volume: \\(\\frac{2}{3}\\pi r^3 = \\frac{2}{3}\\pi({r}^3) = {hemi_vol_coeff}\\pi\\)<br>&bull; Cone Volume: \\(\\frac{1}{3}\\pi r^2 h_{\\text{cone}} = \\frac{1}{3}\\pi({r}^2)({h_cone}) = {cone_vol_coeff}\\pi\\)<br>&bull; Total Volume (Exact): \\(({hemi_vol_coeff} + {cone_vol_coeff})\\pi = {pi_vol_coeff}\\pi\\text{ m}^3\\)<br>&bull; Total Volume (Decimal): \\({pi_vol_coeff} \\times 3.14159... = \\mathbf{{dec_vol}\\text{ cm}^3}\\)"
+      }
     ],
     "6 Triangles": [
 {
