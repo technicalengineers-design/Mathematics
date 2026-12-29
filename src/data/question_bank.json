@@ -22756,192 +22756,6 @@
         "answer": "The ratio contains {total_parts} total parts, and AC is {ratio_ac} of them. Therefore, \\( C = A + \\frac{{ratio_ac}}{{total_parts}}(B-A) = {a_display} + \\frac{{ratio_ac}}{{total_parts}}({b_display} - ({a_display})) = {c_display} \\).<br>{answer_number_line_svg}"
       },
       {
-        "id": "GEO 1-6a C v1",
-        "type": "template",
-        "objective": "Find a Coordinate Using a Fractional Distance in the Coordinate Plane",
-        "difficulty": "basic",
-        "variables": {
-          "a_x": {
-            "min": -8,
-            "max": 8
-          },
-          "a_y": {
-            "min": -8,
-            "max": 8,
-            "exclude": [
-              "a_x"
-            ]
-          },
-          "offsets": {
-            "formula": "Array.from({length: 121}, (_, index) => ({x: index % 11 - 5, y: Math.floor(index / 11) - 5})).filter(offset => offset.x !== 0 || offset.y !== 0)"
-          },
-          "offset_index": {
-            "formula": "Math.floor(Math.random() * offsets.length)"
-          },
-          "b_x": {
-            "formula": "a_x + offsets[offset_index].x"
-          },
-          "b_y": {
-            "formula": "a_y + offsets[offset_index].y"
-          },
-          "fraction_denominator": {
-            "min": 2,
-            "max": 5
-          },
-          "fraction_numerator": {
-            "formula": "Math.floor(Math.random() * (fraction_denominator - 1)) + 1"
-          },
-          "fraction_remaining": {
-            "formula": "fraction_denominator - fraction_numerator"
-          },
-          "c_x": {
-            "formula": "(a_x * fraction_denominator + fraction_numerator * (b_x - a_x)) / fraction_denominator",
-            "format": "fraction"
-          },
-          "c_y": {
-            "formula": "(a_y * fraction_denominator + fraction_numerator * (b_y - a_y)) / fraction_denominator",
-            "format": "fraction"
-          },
-          "c_x_decimal": {
-            "formula": "Number(c_x.toFixed(2))"
-          },
-          "c_y_decimal": {
-            "formula": "Number(c_y.toFixed(2))"
-          },
-          "coordinates_approx": {
-            "formula": "(Math.abs(c_x-Math.round(c_x))<1e-10&&Math.abs(c_y-Math.round(c_y))<1e-10)?'':'\\\\approx ('+c_x_decimal+', '+c_y_decimal+')'"
-          }
-        },
-        "question": "Point A has coordinates \\( ({a_x}, {a_y}) \\), and point B has coordinates \\( ({b_x}, {b_y}) \\). Find the coordinates of point C on segment \\( \\overline{AB} \\) such that the distance from A to C is \\( \\frac{{{fraction_numerator}}}{{{fraction_denominator}}} \\) of the distance from A to B.",
-        "answer": "\\( C = ({a_x} + \\frac{{{fraction_numerator}}}{{{fraction_denominator}}}({b_x} - {a_x}), {a_y} + \\frac{{{fraction_numerator}}}{{{fraction_denominator}}}({b_y} - {a_y})) = ({c_x}, {c_y}) {coordinates_approx} \\)"
-      },
-      {
-        "id": "GEO 1-6a C v2",
-        "type": "template",
-        "objective": "Find a Coordinate Using a Fractional Distance in the Coordinate Plane",
-        "difficulty": "basic",
-        "variables": {
-          "a_x": {
-            "min": -8,
-            "max": 8
-          },
-          "a_y": {
-            "min": -8,
-            "max": 8,
-            "exclude": [
-              "a_x"
-            ]
-          },
-          "offsets": {
-            "formula": "Array.from({length: 121}, (_, index) => ({x: index % 11 - 5, y: Math.floor(index / 11) - 5})).filter(offset => offset.x !== 0 || offset.y !== 0)"
-          },
-          "offset_index": {
-            "formula": "Math.floor(Math.random() * offsets.length)"
-          },
-          "b_x": {
-            "formula": "a_x + offsets[offset_index].x"
-          },
-          "b_y": {
-            "formula": "a_y + offsets[offset_index].y"
-          },
-          "fraction_denominator": {
-            "min": 2,
-            "max": 5
-          },
-          "fraction_numerator": {
-            "formula": "Math.floor(Math.random() * (fraction_denominator - 1)) + 1"
-          },
-          "fraction_remaining": {
-            "formula": "fraction_denominator - fraction_numerator"
-          },
-          "c_x": {
-            "formula": "(a_x * fraction_denominator + fraction_numerator * (b_x - a_x)) / fraction_denominator",
-            "format": "fraction"
-          },
-          "c_y": {
-            "formula": "(a_y * fraction_denominator + fraction_numerator * (b_y - a_y)) / fraction_denominator",
-            "format": "fraction"
-          },
-          "blank_coordinate_plane_svg": {
-            "formula": "'<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 560 590\" role=\"img\" aria-label=\"Blank coordinate plane for graphing points A and B\" style=\"width:100%;max-width:560px;height:auto\"><rect x=\"30\" y=\"20\" width=\"510\" height=\"510\" fill=\"white\" stroke=\"#777\"/>' + Array.from({length: 21}, (_, index) => { const p = 30 + index * 25; const color = index === 10 ? '#222' : '#d8d8d8'; const width = index === 10 ? 2 : 1; return '<line x1=\"' + p + '\" y1=\"20\" x2=\"' + p + '\" y2=\"530\" stroke=\"' + color + '\" stroke-width=\"' + width + '\"/><line x1=\"30\" y1=\"' + p + '\" x2=\"540\" y2=\"' + p + '\" stroke=\"' + color + '\" stroke-width=\"' + width + '\"/>'; }).join('') + Array.from({length: 11}, (_, index) => { const n = (index - 5) * 2; const x = 285 + n * 25; const y = 280 - n * 25; return '<text x=\"' + x + '\" y=\"298\" text-anchor=\"middle\" font-size=\"10\">' + n + '</text><text x=\"273\" y=\"' + (y + 4) + '\" text-anchor=\"end\" font-size=\"10\">' + n + '</text>'; }).join('') + '<text x=\"545\" y=\"276\" font-size=\"12\">x</text><text x=\"289\" y=\"16\" font-size=\"12\">y</text></svg>'"
-          },
-          "c_x_decimal": {
-            "formula": "Number(c_x.toFixed(2))"
-          },
-          "c_y_decimal": {
-            "formula": "Number(c_y.toFixed(2))"
-          },
-          "coordinates_approx": {
-            "formula": "(Math.abs(c_x-Math.round(c_x))<1e-10&&Math.abs(c_y-Math.round(c_y))<1e-10)?'':'\\\\approx ('+c_x_decimal+', '+c_y_decimal+')'"
-          }
-        },
-        "question": "Point C lies on segment \\( \\overline{AB} \\) such that the distance from A to C is \\( \\frac{{{fraction_numerator}}}{{{fraction_denominator}}} \\) of the total distance from A to B. Find the coordinates of C, given \\( A = ({a_x}, {a_y}) \\) and \\( B = ({b_x}, {b_y}) \\). Plot and label points A and B on the blank coordinate plane.<br>{blank_coordinate_plane_svg}<br><br><i>(Illustrations not to scale)</i>",
-        "answer": "Apply the fraction to each coordinate component: \\( C = ({a_x} + \\frac{{{fraction_numerator}}}{{{fraction_denominator}}}({b_x} - {a_x}), {a_y} + \\frac{{{fraction_numerator}}}{{{fraction_denominator}}}({b_y} - {a_y})) = ({c_x}, {c_y}) {coordinates_approx} \\)."
-      },
-      {
-        "id": "GEO 1-6b C",
-        "type": "template",
-        "objective": "Find a Coordinate Using a Segment Ratio in the Coordinate Plane",
-        "difficulty": "basic",
-        "variables": {
-          "a_x": {
-            "min": -8,
-            "max": 8
-          },
-          "a_y": {
-            "min": -8,
-            "max": 8,
-            "exclude": [
-              "a_x"
-            ]
-          },
-          "offsets": {
-            "formula": "Array.from({length: 121}, (_, index) => ({x: index % 11 - 5, y: Math.floor(index / 11) - 5})).filter(offset => offset.x !== 0 || offset.y !== 0)"
-          },
-          "offset_index": {
-            "formula": "Math.floor(Math.random() * offsets.length)"
-          },
-          "b_x": {
-            "formula": "a_x + offsets[offset_index].x"
-          },
-          "b_y": {
-            "formula": "a_y + offsets[offset_index].y"
-          },
-          "fraction_denominator": {
-            "min": 2,
-            "max": 5
-          },
-          "fraction_numerator": {
-            "formula": "Math.floor(Math.random() * (fraction_denominator - 1)) + 1"
-          },
-          "fraction_remaining": {
-            "formula": "fraction_denominator - fraction_numerator"
-          },
-          "c_x": {
-            "formula": "(a_x * fraction_denominator + fraction_numerator * (b_x - a_x)) / fraction_denominator",
-            "format": "fraction"
-          },
-          "c_y": {
-            "formula": "(a_y * fraction_denominator + fraction_numerator * (b_y - a_y)) / fraction_denominator",
-            "format": "fraction"
-          },
-          "blank_coordinate_plane_svg": {
-            "formula": "'<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 560 590\" role=\"img\" aria-label=\"Blank coordinate plane for graphing points A and B\" style=\"width:100%;max-width:560px;height:auto\"><rect x=\"30\" y=\"20\" width=\"510\" height=\"510\" fill=\"white\" stroke=\"#777\"/>' + Array.from({length: 21}, (_, index) => { const p = 30 + index * 25; const color = index === 10 ? '#222' : '#d8d8d8'; const width = index === 10 ? 2 : 1; return '<line x1=\"' + p + '\" y1=\"20\" x2=\"' + p + '\" y2=\"530\" stroke=\"' + color + '\" stroke-width=\"' + width + '\"/><line x1=\"30\" y1=\"' + p + '\" x2=\"540\" y2=\"' + p + '\" stroke=\"' + color + '\" stroke-width=\"' + width + '\"/>'; }).join('') + Array.from({length: 11}, (_, index) => { const n = (index - 5) * 2; const x = 285 + n * 25; const y = 280 - n * 25; return '<text x=\"' + x + '\" y=\"298\" text-anchor=\"middle\" font-size=\"10\">' + n + '</text><text x=\"273\" y=\"' + (y + 4) + '\" text-anchor=\"end\" font-size=\"10\">' + n + '</text>'; }).join('') + '<text x=\"545\" y=\"276\" font-size=\"12\">x</text><text x=\"289\" y=\"16\" font-size=\"12\">y</text></svg>'"
-          },
-          "c_x_decimal": {
-            "formula": "Number(c_x.toFixed(2))"
-          },
-          "c_y_decimal": {
-            "formula": "Number(c_y.toFixed(2))"
-          },
-          "coordinates_approx": {
-            "formula": "(Math.abs(c_x-Math.round(c_x))<1e-10&&Math.abs(c_y-Math.round(c_y))<1e-10)?'':'\\\\approx ('+c_x_decimal+', '+c_y_decimal+')'"
-          }
-        },
-        "question": "Point C lies on segment \\( \\overline{AB} \\) and divides it so that \\( \\overline{AC} : \\overline{CB} = {fraction_numerator}:{fraction_remaining} \\). Find the coordinates of C. A = \\( ({a_x}, {a_y}) \\), B = \\( ({b_x}, {b_y}) \\). Plot and label points A and B on the blank coordinate plane.<br>{blank_coordinate_plane_svg}<br><br><i>(Illustrations not to scale)</i>",
-        "answer": "Apply the fraction to each coordinate: \\( C = (a_x + \\frac{{fraction_numerator}}{{fraction_denominator}}(b_x-a_x), a_y + \\frac{{fraction_numerator}}{{fraction_denominator}}(b_y-a_y)) \\). Therefore, \\( C = ({c_x}, {c_y}) {coordinates_approx} \\)."
-      },
-      {
         "id": "GEO 1-7a C v1",
         "type": "template",
         "objective": "Find the Midpoint on a Number Line",
@@ -23044,58 +22858,7 @@
         },
         "question": "Find the coordinates of the midpoint B on segment \\( \\overline{AC} \\), given A = \\( ({a_x}, {a_y}) \\) and C = \\( ({c_x}, {c_y}) \\). Sketch the points A, B, and C on the blank coordinate plane.<br>{blank_coordinate_plane_svg}<br><br><i>(Illustrations not to scale)</i>",
         "answer": "Use the midpoint formula: \\( B = (\\frac{{a_x}+{c_x}}{2}, \\frac{{a_y}+{c_y}}{2}) = ({b_x}, {b_y}) \\)."
-      },
-      {
-        "id": "GEO 1-7c C",
-        "type": "template",
-        "objective": "Find an Endpoint Using the Midpoint",
-        "difficulty": "basic",
-        "variables": {
-          "b_x": {
-            "min": -4,
-            "max": 4
-          },
-          "b_y": {
-            "min": -4,
-            "max": 4
-          },
-          "offset_x_magnitude": {
-            "min": 1,
-            "max": 3
-          },
-          "offset_x_direction": {
-            "formula": "Math.random() < 0.5 ? -1 : 1"
-          },
-          "offset_x": {
-            "formula": "offset_x_magnitude * offset_x_direction"
-          },
-          "offset_y": {
-            "min": -3,
-            "max": 3,
-            "exclude": [
-              0
-            ]
-          },
-          "c_x": {
-            "formula": "b_x + offset_x"
-          },
-          "c_y": {
-            "formula": "b_y + offset_y"
-          },
-          "a_x": {
-            "formula": "2 * b_x - c_x"
-          },
-          "a_y": {
-            "formula": "2 * b_y - c_y"
-          },
-          "blank_coordinate_plane_svg": {
-            "formula": "'<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 560 590\" role=\"img\" aria-label=\"Blank coordinate plane for sketching points A, B, and C\" style=\"width:100%;max-width:560px;height:auto\"><rect x=\"30\" y=\"20\" width=\"510\" height=\"510\" fill=\"white\" stroke=\"#777\"/>' + Array.from({length: 21}, (_, index) => { const p = 30 + index * 25; const color = index === 10 ? '#222' : '#d8d8d8'; const width = index === 10 ? 2 : 1; return '<line x1=\"' + p + '\" y1=\"20\" x2=\"' + p + '\" y2=\"530\" stroke=\"' + color + '\" stroke-width=\"' + width + '\"/><line x1=\"30\" y1=\"' + p + '\" x2=\"540\" y2=\"' + p + '\" stroke=\"' + color + '\" stroke-width=\"' + width + '\"/>'; }).join('') + Array.from({length: 11}, (_, index) => { const n = index - 5; const x = 285 + n * 50; const y = 280 - n * 50; return '<text x=\"' + x + '\" y=\"298\" text-anchor=\"middle\" font-size=\"10\">' + n + '</text><text x=\"273\" y=\"' + (y + 4) + '\" text-anchor=\"end\" font-size=\"10\">' + n + '</text>'; }).join('') + '<text x=\"545\" y=\"276\" font-size=\"12\">x</text><text x=\"289\" y=\"16\" font-size=\"12\">y</text></svg>'"
-          }
-        },
-        "question": "Find the coordinates of endpoint A on segment \\( \\overline{AC} \\), given that B = \\( ({b_x}, {b_y}) \\) is the midpoint of \\( \\overline{AC} \\) and C = \\( ({c_x}, {c_y}) \\). Sketch points A, B, and C on the blank coordinate plane.<br>{blank_coordinate_plane_svg}<br><br><i>(Illustrations not to scale)</i>",
-        "answer": "Since B is the midpoint, \\( b_x = \\frac{a_x+c_x}{2} \\) and \\( b_y = \\frac{a_y+c_y}{2} \\). Solving each equation for the missing coordinate gives \\( a_x = 2b_x-c_x \\) and \\( a_y = 2b_y-c_y \\). Therefore, \\( A = (a_x,a_y) = (2b_x-c_x, 2b_y-c_y) = ({a_x}, {a_y}) \\)."
-      }
-    ],
+      }],
     "2 Angles and Geometric Figures": [
       {
         "id": "GEO 2-1a",
@@ -26471,9 +26234,243 @@
 }
     ],
     "B-level Semester 1": [
-
-
-    ],    
+      {
+        "id": "GEO 1-6a C v1",
+        "type": "template",
+        "objective": "Find a Coordinate Using a Fractional Distance in the Coordinate Plane",
+        "difficulty": "basic",
+        "variables": {
+          "a_x": {
+            "min": -8,
+            "max": 8
+          },
+          "a_y": {
+            "min": -8,
+            "max": 8,
+            "exclude": [
+              "a_x"
+            ]
+          },
+          "offsets": {
+            "formula": "Array.from({length: 121}, (_, index) => ({x: index % 11 - 5, y: Math.floor(index / 11) - 5})).filter(offset => offset.x !== 0 || offset.y !== 0)"
+          },
+          "offset_index": {
+            "formula": "Math.floor(Math.random() * offsets.length)"
+          },
+          "b_x": {
+            "formula": "a_x + offsets[offset_index].x"
+          },
+          "b_y": {
+            "formula": "a_y + offsets[offset_index].y"
+          },
+          "fraction_denominator": {
+            "min": 2,
+            "max": 5
+          },
+          "fraction_numerator": {
+            "formula": "Math.floor(Math.random() * (fraction_denominator - 1)) + 1"
+          },
+          "fraction_remaining": {
+            "formula": "fraction_denominator - fraction_numerator"
+          },
+          "c_x": {
+            "formula": "(a_x * fraction_denominator + fraction_numerator * (b_x - a_x)) / fraction_denominator",
+            "format": "fraction"
+          },
+          "c_y": {
+            "formula": "(a_y * fraction_denominator + fraction_numerator * (b_y - a_y)) / fraction_denominator",
+            "format": "fraction"
+          },
+          "c_x_decimal": {
+            "formula": "Number(c_x.toFixed(2))"
+          },
+          "c_y_decimal": {
+            "formula": "Number(c_y.toFixed(2))"
+          },
+          "coordinates_approx": {
+            "formula": "(Math.abs(c_x-Math.round(c_x))<1e-10&&Math.abs(c_y-Math.round(c_y))<1e-10)?'':'\\\\approx ('+c_x_decimal+', '+c_y_decimal+')'"
+          }
+        },
+        "question": "Point A has coordinates \\( ({a_x}, {a_y}) \\), and point B has coordinates \\( ({b_x}, {b_y}) \\). Find the coordinates of point C on segment \\( \\overline{AB} \\) such that the distance from A to C is \\( \\frac{{{fraction_numerator}}}{{{fraction_denominator}}} \\) of the distance from A to B.",
+        "answer": "\\( C = ({a_x} + \\frac{{{fraction_numerator}}}{{{fraction_denominator}}}({b_x} - {a_x}), {a_y} + \\frac{{{fraction_numerator}}}{{{fraction_denominator}}}({b_y} - {a_y})) = ({c_x}, {c_y}) {coordinates_approx} \\)"
+      },
+      {
+        "id": "GEO 1-6a C v2",
+        "type": "template",
+        "objective": "Find a Coordinate Using a Fractional Distance in the Coordinate Plane",
+        "difficulty": "basic",
+        "variables": {
+          "a_x": {
+            "min": -8,
+            "max": 8
+          },
+          "a_y": {
+            "min": -8,
+            "max": 8,
+            "exclude": [
+              "a_x"
+            ]
+          },
+          "offsets": {
+            "formula": "Array.from({length: 121}, (_, index) => ({x: index % 11 - 5, y: Math.floor(index / 11) - 5})).filter(offset => offset.x !== 0 || offset.y !== 0)"
+          },
+          "offset_index": {
+            "formula": "Math.floor(Math.random() * offsets.length)"
+          },
+          "b_x": {
+            "formula": "a_x + offsets[offset_index].x"
+          },
+          "b_y": {
+            "formula": "a_y + offsets[offset_index].y"
+          },
+          "fraction_denominator": {
+            "min": 2,
+            "max": 5
+          },
+          "fraction_numerator": {
+            "formula": "Math.floor(Math.random() * (fraction_denominator - 1)) + 1"
+          },
+          "fraction_remaining": {
+            "formula": "fraction_denominator - fraction_numerator"
+          },
+          "c_x": {
+            "formula": "(a_x * fraction_denominator + fraction_numerator * (b_x - a_x)) / fraction_denominator",
+            "format": "fraction"
+          },
+          "c_y": {
+            "formula": "(a_y * fraction_denominator + fraction_numerator * (b_y - a_y)) / fraction_denominator",
+            "format": "fraction"
+          },
+          "blank_coordinate_plane_svg": {
+            "formula": "'<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 560 590\" role=\"img\" aria-label=\"Blank coordinate plane for graphing points A and B\" style=\"width:100%;max-width:560px;height:auto\"><rect x=\"30\" y=\"20\" width=\"510\" height=\"510\" fill=\"white\" stroke=\"#777\"/>' + Array.from({length: 21}, (_, index) => { const p = 30 + index * 25; const color = index === 10 ? '#222' : '#d8d8d8'; const width = index === 10 ? 2 : 1; return '<line x1=\"' + p + '\" y1=\"20\" x2=\"' + p + '\" y2=\"530\" stroke=\"' + color + '\" stroke-width=\"' + width + '\"/><line x1=\"30\" y1=\"' + p + '\" x2=\"540\" y2=\"' + p + '\" stroke=\"' + color + '\" stroke-width=\"' + width + '\"/>'; }).join('') + Array.from({length: 11}, (_, index) => { const n = (index - 5) * 2; const x = 285 + n * 25; const y = 280 - n * 25; return '<text x=\"' + x + '\" y=\"298\" text-anchor=\"middle\" font-size=\"10\">' + n + '</text><text x=\"273\" y=\"' + (y + 4) + '\" text-anchor=\"end\" font-size=\"10\">' + n + '</text>'; }).join('') + '<text x=\"545\" y=\"276\" font-size=\"12\">x</text><text x=\"289\" y=\"16\" font-size=\"12\">y</text></svg>'"
+          },
+          "c_x_decimal": {
+            "formula": "Number(c_x.toFixed(2))"
+          },
+          "c_y_decimal": {
+            "formula": "Number(c_y.toFixed(2))"
+          },
+          "coordinates_approx": {
+            "formula": "(Math.abs(c_x-Math.round(c_x))<1e-10&&Math.abs(c_y-Math.round(c_y))<1e-10)?'':'\\\\approx ('+c_x_decimal+', '+c_y_decimal+')'"
+          }
+        },
+        "question": "Point C lies on segment \\( \\overline{AB} \\) such that the distance from A to C is \\( \\frac{{{fraction_numerator}}}{{{fraction_denominator}}} \\) of the total distance from A to B. Find the coordinates of C, given \\( A = ({a_x}, {a_y}) \\) and \\( B = ({b_x}, {b_y}) \\). Plot and label points A and B on the blank coordinate plane.<br>{blank_coordinate_plane_svg}<br><br><i>(Illustrations not to scale)</i>",
+        "answer": "Apply the fraction to each coordinate component: \\( C = ({a_x} + \\frac{{{fraction_numerator}}}{{{fraction_denominator}}}({b_x} - {a_x}), {a_y} + \\frac{{{fraction_numerator}}}{{{fraction_denominator}}}({b_y} - {a_y})) = ({c_x}, {c_y}) {coordinates_approx} \\)."
+      },
+      {
+        "id": "GEO 1-6b C",
+        "type": "template",
+        "objective": "Find a Coordinate Using a Segment Ratio in the Coordinate Plane",
+        "difficulty": "basic",
+        "variables": {
+          "a_x": {
+            "min": -8,
+            "max": 8
+          },
+          "a_y": {
+            "min": -8,
+            "max": 8,
+            "exclude": [
+              "a_x"
+            ]
+          },
+          "offsets": {
+            "formula": "Array.from({length: 121}, (_, index) => ({x: index % 11 - 5, y: Math.floor(index / 11) - 5})).filter(offset => offset.x !== 0 || offset.y !== 0)"
+          },
+          "offset_index": {
+            "formula": "Math.floor(Math.random() * offsets.length)"
+          },
+          "b_x": {
+            "formula": "a_x + offsets[offset_index].x"
+          },
+          "b_y": {
+            "formula": "a_y + offsets[offset_index].y"
+          },
+          "fraction_denominator": {
+            "min": 2,
+            "max": 5
+          },
+          "fraction_numerator": {
+            "formula": "Math.floor(Math.random() * (fraction_denominator - 1)) + 1"
+          },
+          "fraction_remaining": {
+            "formula": "fraction_denominator - fraction_numerator"
+          },
+          "c_x": {
+            "formula": "(a_x * fraction_denominator + fraction_numerator * (b_x - a_x)) / fraction_denominator",
+            "format": "fraction"
+          },
+          "c_y": {
+            "formula": "(a_y * fraction_denominator + fraction_numerator * (b_y - a_y)) / fraction_denominator",
+            "format": "fraction"
+          },
+          "blank_coordinate_plane_svg": {
+            "formula": "'<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 560 590\" role=\"img\" aria-label=\"Blank coordinate plane for graphing points A and B\" style=\"width:100%;max-width:560px;height:auto\"><rect x=\"30\" y=\"20\" width=\"510\" height=\"510\" fill=\"white\" stroke=\"#777\"/>' + Array.from({length: 21}, (_, index) => { const p = 30 + index * 25; const color = index === 10 ? '#222' : '#d8d8d8'; const width = index === 10 ? 2 : 1; return '<line x1=\"' + p + '\" y1=\"20\" x2=\"' + p + '\" y2=\"530\" stroke=\"' + color + '\" stroke-width=\"' + width + '\"/><line x1=\"30\" y1=\"' + p + '\" x2=\"540\" y2=\"' + p + '\" stroke=\"' + color + '\" stroke-width=\"' + width + '\"/>'; }).join('') + Array.from({length: 11}, (_, index) => { const n = (index - 5) * 2; const x = 285 + n * 25; const y = 280 - n * 25; return '<text x=\"' + x + '\" y=\"298\" text-anchor=\"middle\" font-size=\"10\">' + n + '</text><text x=\"273\" y=\"' + (y + 4) + '\" text-anchor=\"end\" font-size=\"10\">' + n + '</text>'; }).join('') + '<text x=\"545\" y=\"276\" font-size=\"12\">x</text><text x=\"289\" y=\"16\" font-size=\"12\">y</text></svg>'"
+          },
+          "c_x_decimal": {
+            "formula": "Number(c_x.toFixed(2))"
+          },
+          "c_y_decimal": {
+            "formula": "Number(c_y.toFixed(2))"
+          },
+          "coordinates_approx": {
+            "formula": "(Math.abs(c_x-Math.round(c_x))<1e-10&&Math.abs(c_y-Math.round(c_y))<1e-10)?'':'\\\\approx ('+c_x_decimal+', '+c_y_decimal+')'"
+          }
+        },
+        "question": "Point C lies on segment \\( \\overline{AB} \\) and divides it so that \\( \\overline{AC} : \\overline{CB} = {fraction_numerator}:{fraction_remaining} \\). Find the coordinates of C. A = \\( ({a_x}, {a_y}) \\), B = \\( ({b_x}, {b_y}) \\). Plot and label points A and B on the blank coordinate plane.<br>{blank_coordinate_plane_svg}<br><br><i>(Illustrations not to scale)</i>",
+        "answer": "Apply the fraction to each coordinate: \\( C = (a_x + \\frac{{fraction_numerator}}{{fraction_denominator}}(b_x-a_x), a_y + \\frac{{fraction_numerator}}{{fraction_denominator}}(b_y-a_y)) \\). Therefore, \\( C = ({c_x}, {c_y}) {coordinates_approx} \\)."
+      },
+      {
+        "id": "GEO 1-7c C",
+        "type": "template",
+        "objective": "Find an Endpoint Using the Midpoint",
+        "difficulty": "basic",
+        "variables": {
+          "b_x": {
+            "min": -4,
+            "max": 4
+          },
+          "b_y": {
+            "min": -4,
+            "max": 4
+          },
+          "offset_x_magnitude": {
+            "min": 1,
+            "max": 3
+          },
+          "offset_x_direction": {
+            "formula": "Math.random() < 0.5 ? -1 : 1"
+          },
+          "offset_x": {
+            "formula": "offset_x_magnitude * offset_x_direction"
+          },
+          "offset_y": {
+            "min": -3,
+            "max": 3,
+            "exclude": [
+              0
+            ]
+          },
+          "c_x": {
+            "formula": "b_x + offset_x"
+          },
+          "c_y": {
+            "formula": "b_y + offset_y"
+          },
+          "a_x": {
+            "formula": "2 * b_x - c_x"
+          },
+          "a_y": {
+            "formula": "2 * b_y - c_y"
+          },
+          "blank_coordinate_plane_svg": {
+            "formula": "'<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 560 590\" role=\"img\" aria-label=\"Blank coordinate plane for sketching points A, B, and C\" style=\"width:100%;max-width:560px;height:auto\"><rect x=\"30\" y=\"20\" width=\"510\" height=\"510\" fill=\"white\" stroke=\"#777\"/>' + Array.from({length: 21}, (_, index) => { const p = 30 + index * 25; const color = index === 10 ? '#222' : '#d8d8d8'; const width = index === 10 ? 2 : 1; return '<line x1=\"' + p + '\" y1=\"20\" x2=\"' + p + '\" y2=\"530\" stroke=\"' + color + '\" stroke-width=\"' + width + '\"/><line x1=\"30\" y1=\"' + p + '\" x2=\"540\" y2=\"' + p + '\" stroke=\"' + color + '\" stroke-width=\"' + width + '\"/>'; }).join('') + Array.from({length: 11}, (_, index) => { const n = index - 5; const x = 285 + n * 50; const y = 280 - n * 50; return '<text x=\"' + x + '\" y=\"298\" text-anchor=\"middle\" font-size=\"10\">' + n + '</text><text x=\"273\" y=\"' + (y + 4) + '\" text-anchor=\"end\" font-size=\"10\">' + n + '</text>'; }).join('') + '<text x=\"545\" y=\"276\" font-size=\"12\">x</text><text x=\"289\" y=\"16\" font-size=\"12\">y</text></svg>'"
+          }
+        },
+        "question": "Find the coordinates of endpoint A on segment \\( \\overline{AC} \\), given that B = \\( ({b_x}, {b_y}) \\) is the midpoint of \\( \\overline{AC} \\) and C = \\( ({c_x}, {c_y}) \\). Sketch points A, B, and C on the blank coordinate plane.<br>{blank_coordinate_plane_svg}<br><br><i>(Illustrations not to scale)</i>",
+        "answer": "Since B is the midpoint, \\( b_x = \\frac{a_x+c_x}{2} \\) and \\( b_y = \\frac{a_y+c_y}{2} \\). Solving each equation for the missing coordinate gives \\( a_x = 2b_x-c_x \\) and \\( a_y = 2b_y-c_y \\). Therefore, \\( A = (a_x,a_y) = (2b_x-c_x, 2b_y-c_y) = ({a_x}, {a_y}) \\)."
+      }
+    ],
     "6 Triangles": [
 {
   "id": "GEO 6.1a",
@@ -27499,7 +27496,7 @@
 
 
     ],
-    "B-level Problems - Semester 2": [
+    "B-level Semester 2": [
       {
   "id": "GEO B0901 Pentagon Area",
   "type": "template",
