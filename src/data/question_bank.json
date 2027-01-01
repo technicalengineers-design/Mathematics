@@ -20699,7 +20699,31 @@
   },
   "question": "{question_html}",
   "answer": "{answer_html}"
+},
+{
+  "id": "CM 9.2 Discounts",
+  "type": "template",
+  "objective": "Calculate successive discounts on regular and sale items and determine total purchase cost including sales tax",
+  "difficulty": "basic",
+  "variables": {
+    "part1": {
+      "formula": "(function(){function rc(a){return a[Math.floor(Math.random()*a.length)];}function shuf(a){return a.slice(0).sort(function(){return Math.random()-0.5;});}function rnd2(v){return Math.round((v+1e-9)*100)/100;}var emp=rc(['Vonda','Maya','Tessa','Claire','Hannah','Elena','Brianna']),shop=rc(['ladies’ shop','clothing boutique','apparel store','department store']);var regDisc=rc([20,25]),saleEmpDisc=regDisc===25?rc([10,15]):10,taxPct=rc([4,5,6,7,8]);var regPool=[{n:'a shirt',p:[21.99,24.99,26.50,28.99]},{n:'a blouse',p:[27.99,29.50,32.99,34.00]},{n:'a sweater',p:[31.99,34.99,36.50,38.99]}];var pctPool=[{n:'a pair of shoes',p:[39.99,44.99,48.50,52.99]},{n:'a jacket',p:[49.99,54.99,58.00,62.99]},{n:'a handbag',p:[35.99,42.50,45.99,48.00]}];var fracPool=[{n:'a wallet',p:[14.99,17.99,18.99,20.99]},{n:'a scarf',p:[15.99,17.99,19.99,21.99]},{n:'a belt',p:[16.99,18.99,20.99,22.99]}];var rIt=rc(regPool),rP=rc(rIt.p),rFinal=rnd2(rP*(1-regDisc/100));var pIt=rc(pctPool),pP=rc(pIt.p),pSalePct=rc([15,20,25]),pSale=rnd2(pP*(1-pSalePct/100)),pFinal=rnd2(pSale*(1-saleEmpDisc/100));var fIt=rc(fracPool),fP=rc(fIt.p),fDen=rc([3,4]),fOff=rnd2(fP/fDen),fSale=rnd2(fP-fOff),fFinal=rnd2(fSale*(1-saleEmpDisc/100));var items=shuf([{kind:'reg',name:rIt.n,orig:rP,final:rFinal},{kind:'pct',name:pIt.n,orig:pP,salePct:pSalePct,saleP:pSale,final:pFinal},{kind:'frac',name:fIt.n,orig:fP,den:fDen,offAmt:fOff,saleP:fSale,final:fFinal}]);var subTot=rnd2(rFinal+pFinal+fFinal),taxAmt=rnd2(subTot*(taxPct/100)),grandTot=rnd2(subTot+taxAmt);return{emp:emp,shop:shop,regDisc:regDisc,saleEmpDisc:saleEmpDisc,taxPct:taxPct,items:items,subTot:subTot,taxAmt:taxAmt,grandTot:grandTot};})()"
+    },
+    "part2": {
+      "formula": "(function(){var d=part1;function money(v){return'$'+v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}var qLines=d.items.map(function(it){if(it.kind==='reg')return'&bull; '+it.name+' for '+money(it.orig);if(it.kind==='pct')return'&bull; '+it.name+' regularly '+money(it.orig)+' reduced '+it.salePct+'%';return'&bull; '+it.name+' regularly '+money(it.orig)+' on sale for <sup>1</sup>&frasl;<sub>'+it.den+'</sub> off';}).join('<br>');var sLines=d.items.map(function(it,idx){var num=idx+1;if(it.kind==='reg'){var disc=Math.round((it.orig-it.final)*100)/100;return'<b>Item '+num+' ('+it.name+' &mdash; regular price):</b><br>'+d.regDisc+'% employee discount: '+money(it.orig)+' &times; '+(1-d.regDisc/100).toFixed(2)+' = <b>'+money(it.final)+'</b> (saves '+money(disc)+')';}if(it.kind==='pct'){return'<b>Item '+num+' ('+it.name+' &mdash; reduced '+it.salePct+'%):</b><br>1) Store sale price: '+money(it.orig)+' &times; '+(1-it.salePct/100).toFixed(2)+' = '+money(it.saleP)+'<br>2) Extra '+d.saleEmpDisc+'% employee discount: '+money(it.saleP)+' &times; '+(1-d.saleEmpDisc/100).toFixed(2)+' = <b>'+money(it.final)+'</b>';}return'<b>Item '+num+' ('+it.name+' &mdash; <sup>1</sup>&frasl;<sub>'+it.den+'</sub> off):</b><br>1) Store sale price: '+money(it.orig)+' &minus; ('+money(it.orig)+' &divide; '+it.den+') = '+money(it.orig)+' &minus; '+money(it.offAmt)+' = '+money(it.saleP)+'<br>2) Extra '+d.saleEmpDisc+'% employee discount: '+money(it.saleP)+' &times; '+(1-d.saleEmpDisc/100).toFixed(2)+' = <b>'+money(it.final)+'</b>';}).join('<br><br>');var qHtml='<div style=\"width:100%;box-sizing:border-box;font-size:15px;line-height:1.6;text-align:left\">'+d.emp+' can get a <b>'+d.regDisc+'%</b> discount at the '+d.shop+' where she works. If something is already on sale, she receives only a <b>'+d.saleEmpDisc+'%</b> discount on the sale price. What did she pay for the following three purchases, including <b>'+d.taxPct+'%</b> sales tax?<div style=\"margin:8px 0 0 18px;font-size:14.5px;line-height:1.55\">'+qLines+'</div></div>';var sTot='<b>Subtotal &amp; Sales Tax ('+d.taxPct+'%):</b><br>&bull; Subtotal: '+d.items.map(function(it){return money(it.final);}).join(' + ')+' = <b>'+money(d.subTot)+'</b><br>&bull; Sales Tax ('+d.taxPct+'%): '+money(d.subTot)+' &times; '+(d.taxPct/100).toFixed(2)+' = <b>'+money(d.taxAmt)+'</b><br>&bull; <b>Total Paid:</b> '+money(d.subTot)+' + '+money(d.taxAmt)+' = <b>'+money(d.grandTot)+'</b>';var aHtml='<div style=\"width:100%;box-sizing:border-box;border:1px solid #d0d7de;border-radius:6px;padding:12px;margin:0;background:#fafbfc;text-align:left\"><div style=\"font-size:14.5px;font-weight:bold;color:#1d6fa5;margin:0 0 8px 0\">Answer: &nbsp;'+money(d.grandTot)+'</div><div style=\"font-size:13px;line-height:1.6\">'+sLines+'<br><br>'+sTot+'</div></div>';return{question_html:qHtml,answer_html:aHtml};})()"
+    },
+    "question_html": {
+      "formula": "part2.question_html"
+    },
+    "answer_html": {
+      "formula": "part2.answer_html"
+    }
+  },
+  "question": "{question_html}",
+  "answer": "{answer_html}"
 }
+
+
 
 
 
