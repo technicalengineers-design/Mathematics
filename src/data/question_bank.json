@@ -20830,7 +20830,7 @@
   "id": "CM 9.6b Breakeven Point",
   "type": "template",
   "objective": "Calculate overhead expenses, retail selling price per unit, and the breakeven point in units sold",
-  "difficulty": "intermediate",
+  "difficulty": "basic",
   "variables": {
     "part1": {
       "formula": "(function(){function rc(a){return a[Math.floor(Math.random()*a.length)];}function rnd2(v){return Math.round((v+1e-9)*100)/100;}var name=rc(['Miguel','Rachel','Devon','Hannah','Carlos','Lauren','Trevor']);var item=rc(['sports coats','winter jackets','wool blazers','dress suits','leather boots','designer handbags']);var rates=rc([{mk:25,ov:10,pr:15},{mk:30,ov:12,pr:18},{mk:35,ov:14,pr:21},{mk:40,ov:15,pr:25},{mk:25,ov:15,pr:10}]);var qty=rc([150,200,250,300]),unitC=rc([64,72,80,86.45,92,96]);var totC=rnd2(qty*unitC),ovAmt=rnd2(totC*(rates.ov/100)),mkAmt=rnd2(totC*(rates.mk/100));var totExp=rnd2(totC+ovAmt),totRet=rnd2(totC+mkAmt),unitR=rnd2(totRet/qty);var beUnits=Math.round(totExp/unitR);return{name:name,item:item,qty:qty,totC:totC,mkPct:rates.mk,ovPct:rates.ov,prPct:rates.pr,ovAmt:ovAmt,mkAmt:mkAmt,totExp:totExp,totRet:totRet,unitR:unitR,beUnits:beUnits};})()"
@@ -20848,22 +20848,35 @@
   "question": "{question_html}",
   "answer": "{answer_html}"
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
      ],
+     "10 Housing": [
+{
+  "id": "CM 10.1 Renting",
+  "type": "template",
+  "objective": "Calculate the total initial move-in cost for renting an apartment including rent, security deposit, utility deposits, and installation fees",
+  "difficulty": "basic",
+  "variables": {
+    "part1": {
+      "formula": "(function(){function rc(a){return a[Math.floor(Math.random()*a.length)];}function rnd2(v){return Math.round((v+1e-9)*100)/100;}var who=rc(['a couple','a recent graduate','two roommates','a young family','a college student']);var unitType=rc(['apartment','townhouse','duplex','one-bedroom apartment','two-bedroom apartment']);var rent=rc([895,950,995,1050,1125,1195,1250,1350,1425]);var depMult=rc([1,1,1.5]),secDep=rnd2(rent*depMult);var elec=rc([100,125,150,175]),phone=rc([45,50,65,75]),water=rc([25,30,35,40]),inst=rc([35,45,50,60,75]);var utilTot=elec+phone+water,totCost=rnd2(rent+secDep+utilTot+inst);return{who:who,unitType:unitType,rent:rent,depMult:depMult,secDep:secDep,elec:elec,phone:phone,water:water,inst:inst,utilTot:utilTot,totCost:totCost};})()"
+    },
+    "part2": {
+      "formula": "(function(){var d=part1;function money(v){return v%1===0?'$'+v.toLocaleString('en-US'):'$'+v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}var depTxt=d.depMult===1?'one month&rsquo;s rent':'1.5 months&rsquo; rent';var qHtml='<div style=\"width:100%;display:flex;flex-wrap:nowrap;justify-content:flex-start;align-items:flex-start;margin:4px 0 0 0;padding:0;box-sizing:border-box\"><div style=\"flex:0 0 33.33%;width:33.33%;min-width:0;box-sizing:border-box;font-size:15px;line-height:1.6;text-align:left\">Find the initial cost for '+d.who+' to move into a '+d.unitType+' that rents for <b>'+money(d.rent)+'</b> per month and requires <b>'+depTxt+'</b> for a security deposit. The following deposits are also required: electricity, <b>'+money(d.elec)+'</b>; phone, <b>'+money(d.phone)+'</b>; and water, <b>'+money(d.water)+'</b>. The internet/cable provider charges a <b>'+money(d.inst)+'</b> installation fee.</div></div>';var s1='<b>Step 1 (First month&rsquo;s rent &amp; security deposit):</b><br>&bull; First month&rsquo;s rent: <b>'+money(d.rent)+'</b><br>&bull; Security deposit ('+depTxt+'): <b>'+money(d.secDep)+'</b>';var s2='<b>Step 2 (Utility deposits &amp; installation fee):</b><br>&bull; Utility deposits: '+money(d.elec)+' + '+money(d.phone)+' + '+money(d.water)+' = <b>'+money(d.utilTot)+'</b><br>&bull; Internet/cable installation fee: <b>'+money(d.inst)+'</b>';var s3='<b>Step 3 (Total initial move-in cost):</b><br>'+money(d.rent)+' + '+money(d.secDep)+' + '+money(d.utilTot)+' + '+money(d.inst)+' = <b>'+money(d.totCost)+'</b>';var aHtml='<div style=\"width:100%;box-sizing:border-box;border:1px solid #d0d7de;border-radius:6px;padding:12px;margin:0;background:#fafbfc;text-align:left\"><div style=\"font-size:14.5px;font-weight:bold;color:#1d6fa5;margin:0 0 8px 0\">Answer: &nbsp;'+money(d.totCost)+'</div><div style=\"font-size:13px;line-height:1.6\">'+s1+'<br><br>'+s2+'<br><br>'+s3+'</div></div>';return{question_html:qHtml,answer_html:aHtml};})()"
+    },
+    "question_html": {
+      "formula": "part2.question_html"
+    },
+    "answer_html": {
+      "formula": "part2.answer_html"
+    }
+  },
+  "question": "{question_html}",
+  "answer": "{answer_html}"
+}
+
+
+
+
+     ]
     "Sum 2": [
       {
         "id": "Sum 1 C 1-1a Solving Proportions",
