@@ -20785,7 +20785,7 @@
 {
   "id": "CM 9.5b GPM and Pricing",
   "type": "template",
-  "objective": "Calculate gross profit margin (GPM) from an income statement and determine selling price using S = C / (1 - GPM)",
+  "objective": "Calculate gross profit margin (GPM) from an income statement and determine selling price",
   "difficulty": "basic",
   "variables": {
     "part1": {
