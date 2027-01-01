@@ -20803,7 +20803,30 @@
   },
   "question": "{question_html}",
   "answer": "{answer_html}"
+},
+{
+  "id": "CM 9.6a Markup",
+  "type": "template",
+  "objective": "Calculate markup amount and retail price from wholesale cost, and find wholesale price from retail price and markup rate",
+  "difficulty": "basic",
+  "variables": {
+    "part1": {
+      "formula": "(function(){function rc(a){return a[Math.floor(Math.random()*a.length)];}function rnd2(v){return Math.round((v+1e-9)*100)/100;}var seller=rc(['Mr. Zinn','Ms. Alvarez','Mr. Vance','Mrs. Kim','Mr. Brooks','Ms. Foster']);var item1=rc(['pair of slacks','dress shirt','winter sweater','leather belt','cotton blazer','denim jacket']);var rate1=rc([25,30,32,35,38,40,45]),cost1=rc([15.50,18.00,22.50,24.80,28.40,32.00,36.50]);var mkAmt=rnd2(cost1*(rate1/100)),ret1=rnd2(cost1+mkAmt);var item2=rc(['winter coat','running shoe','leather handbag','wool suit','hiking boot','wristwatch']);var rate2=rc([20,25,28,30,35,40]),cost2=rc([45.00,52.50,60.00,68.75,70.30,75.00,82.50]);var ret2=rnd2(cost2*(1+rate2/100)),calcCost2=rnd2(ret2/(1+rate2/100));return{seller:seller,item1:item1,rate1:rate1,cost1:cost1,mkAmt:mkAmt,ret1:ret1,item2:item2,rate2:rate2,ret2:ret2,cost2:calcCost2,flipAB:Math.random()<0.5};})()"
+    },
+    "part2": {
+      "formula": "(function(){var d=part1;function money(v){return'$'+v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}var it1={prompt:d.seller+' uses a <b>'+d.rate1+'%</b> markup rate. If '+d.seller+' pays <b>'+money(d.cost1)+'</b> wholesale for a '+d.item1+', find the <b>markup</b> and the <b>retail price</b>.',ans:'Markup = '+money(d.mkAmt)+', &nbsp;Retail Price = '+money(d.ret1),exp:'<b>Step 1 (Find the markup, <i>M</i> = <i>C</i> &times; <i>r</i>):</b><br><i>M</i> = '+money(d.cost1)+' &times; '+(d.rate1/100).toFixed(2)+' = <b>'+money(d.mkAmt)+'</b><br><br><b>Step 2 (Find the retail price, <i>R</i> = <i>C</i> + <i>M</i>):</b><br><i>R</i> = '+money(d.cost1)+' + '+money(d.mkAmt)+' = <b>'+money(d.ret1)+'</b>'};var it2={prompt:'If a '+d.item2+' retails for <b>'+money(d.ret2)+'</b> and has a markup rate of <b>'+d.rate2+'%</b>, find the <b>wholesale price</b>.',ans:'Wholesale Price = '+money(d.cost2),exp:'<b>Step 1 (Set up the retail markup equation, <i>R</i> = <i>C</i>(1 + <i>r</i>)):</b><br>'+money(d.ret2)+' = <i>C</i>(1 + '+(d.rate2/100).toFixed(2)+') = '+((1+d.rate2/100).toFixed(2))+'<i>C</i><br><br><b>Step 2 (Divide to solve for wholesale price <i>C</i>):</b><br><i>C</i> = '+money(d.ret2)+' &divide; '+((1+d.rate2/100).toFixed(2))+' = <b>'+money(d.cost2)+'</b>'};var pair=d.flipAB?[it2,it1]:[it1,it2],lbs=['A)','B)'];var qCards=pair.map(function(it,i){return'<div style=\"flex:1 1 50%;width:50%;min-width:0;box-sizing:border-box;break-inside:avoid;border:1px solid #e2e8f0;border-radius:6px;padding:12px;background:#fff;font-size:15px;line-height:1.6;text-align:left\"><b>'+lbs[i]+'</b>&nbsp;&nbsp;'+it.prompt+'</div>';}).join('');var aCards=pair.map(function(it,i){return'<div style=\"flex:1 1 50%;width:50%;min-width:0;box-sizing:border-box;break-inside:avoid;border:1px solid #d0d7de;border-radius:6px;padding:12px;background:#fafbfc;text-align:left\"><div style=\"font-size:14px;font-weight:bold;color:#1d6fa5;margin:0 0 8px 0\">'+lbs[i]+' &nbsp;Answer: '+it.ans+'</div><div style=\"font-size:13px;line-height:1.6\">'+it.exp+'</div></div>';}).join('');return{question_html:'<div style=\"width:100%;display:flex;flex-wrap:nowrap;justify-content:space-between;gap:16px;margin:4px 0 0 0;padding:0;box-sizing:border-box;align-items:stretch\">'+qCards+'</div>',answer_html:'<div style=\"width:100%;display:flex;flex-wrap:nowrap;justify-content:space-between;gap:16px;margin:0;padding:0;box-sizing:border-box;align-items:stretch\">'+aCards+'</div>'};})()"
+    },
+    "question_html": {
+      "formula": "part2.question_html"
+    },
+    "answer_html": {
+      "formula": "part2.answer_html"
+    }
+  },
+  "question": "{question_html}",
+  "answer": "{answer_html}"
 }
+
 
 
 
