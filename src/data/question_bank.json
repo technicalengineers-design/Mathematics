@@ -20898,7 +20898,7 @@
   "id": "CM 10.3a First Payment",
   "type": "template",
   "objective": "Calculate the monthly mortgage payment, first month's interest, principal reduction, and new loan balance after the first payment",
-  "difficulty": "intermediate",
+  "difficulty": "basic",
   "variables": {
     "part1": {
       "formula": "(function(){function rc(a){return a[Math.floor(Math.random()*a.length)];}function rnd2(v){return Math.round((v+1e-9)*100)/100;}var name=rc(['Mr. Farmer','Mrs. Alvarez','Mr. Vance','Ms. Bennett','Mr. Okafor','Mrs. Kim','Mr. Dawson']);var prin=rc([165000,180000,195000,210000,225000,240000,260000,285000]);var rate=rc([5.75,6.0,6.25,6.5,6.625,6.75,7.0]),yrs=rc([15,20,30]),n=yrs*12,i=(rate/100)/12;var pow=Math.pow(1+i,n),pmt=rnd2(prin*(i*pow)/(pow-1));var int1=rnd2(prin*i),prin1=rnd2(pmt-int1),newBal=rnd2(prin-prin1);var rStr=rate===6.625?'6.625':rate.toFixed(2);return{name:name,prin:prin,rate:rate,rStr:rStr,yrs:yrs,n:n,pmt:pmt,int1:int1,prin1:prin1,newBal:newBal};})()"
@@ -20920,7 +20920,7 @@
   "id": "CM 10.3b Total Interest",
   "type": "template",
   "objective": "Calculate the monthly mortgage payment, total amount paid over the life of the loan, and total interest paid",
-  "difficulty": "intermediate",
+  "difficulty": "basic",
   "variables": {
     "part1": {
       "formula": "(function(){function rc(a){return a[Math.floor(Math.random()*a.length)];}function rnd2(v){return Math.round((v+1e-9)*100)/100;}var name=rc(['Mr. Farmer','Mrs. Alvarez','Mr. Vance','Ms. Bennett','Mr. Okafor','Mrs. Kim','Mr. Dawson']);var prin=rc([165000,180000,195000,210000,225000,240000,260000,285000]);var rate=rc([5.75,6.0,6.25,6.5,6.625,6.75,7.0]),yrs=rc([15,20,30]),n=yrs*12,i=(rate/100)/12;var pow=Math.pow(1+i,n),pmt=rnd2(prin*(i*pow)/(pow-1));var totPaid=rnd2(pmt*n),totInt=rnd2(totPaid-prin);var rStr=rate===6.625?'6.625':rate.toFixed(2);return{name:name,prin:prin,rate:rate,rStr:rStr,yrs:yrs,n:n,pmt:pmt,totPaid:totPaid,totInt:totInt};})()"
