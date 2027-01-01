@@ -20959,7 +20959,31 @@
   },
   "question": "{question_html}",
   "answer": "{answer_html}"
+},
+{
+  "id": "CM 10.4 Equity",
+  "type": "template",
+  "objective": "Calculate the outstanding loan balance, principal reduction, and owner's home equity after a given number of years",
+  "difficulty": "basic",
+  "variables": {
+    "part1": {
+      "formula": "(function(){function rc(a){return a[Math.floor(Math.random()*a.length)];}function rnd2(v){return Math.round((v+1e-9)*100)/100;}var loan=rc([140000,150000,160000,175000,180000,200000,220000,240000]);var yrsTot=rc([20,25,30]),yrsEl=rc([4,5,6,7]),rate=rc([5.5,6.0,6.25,6.5,7.0]);var n=yrsTot*12,k=yrsEl*12,remN=n-k,i=(rate/100)/12;var powN=Math.pow(1+i,n),pmt=rnd2(loan*(i*powN)/(powN-1));var outBal=rnd2(pmt*(1-Math.pow(1+i,-remN))/i),prinRed=rnd2(loan-outBal);var origPrice=loan+rc([35000,40000,50000,60000]),appPct=rc([8,10,12,14,15,18,20]);var newVal=rnd2(origPrice*(1+appPct/100)),equity=rnd2(newVal-outBal);var rStr=rate===6.25?'6.25':rate.toFixed(rate%1===0?0:1);return{loan:loan,yrsTot:yrsTot,yrsEl:yrsEl,rate:rate,rStr:rStr,n:n,k:k,remN:remN,pmt:pmt,outBal:outBal,prinRed:prinRed,origPrice:origPrice,appPct:appPct,newVal:newVal,equity:equity};})()"
+    },
+    "part2": {
+      "formula": "(function(){var d=part1;function money(v){return'$'+v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}function intM(v){return'$'+v.toLocaleString('en-US');}var qA='<div style=\"flex:0 0 25%;width:25%;min-width:0;box-sizing:border-box;padding-right:10px;font-size:14.5px;line-height:1.55;text-align:left\"><b>A)</b> Find the <b>outstanding loan balance</b> and the <b>reduction of the principal</b> after <b>'+d.yrsEl+' years</b> for a <b>'+d.yrsTot+'-year</b> loan of <b>'+intM(d.loan)+'</b> if the interest rate is <b>'+d.rStr+'%(12)</b>.</div>';var qB='<div style=\"flex:0 0 25%;width:25%;min-width:0;box-sizing:border-box;padding-right:10px;font-size:14.5px;line-height:1.55;text-align:left\"><b>B)</b> Find the <b>owner&rsquo;s equity</b> in the house after <b>'+d.yrsEl+' years</b> if the original price of the house was <b>'+intM(d.origPrice)+'</b> and the value is estimated to have increased <b>'+d.appPct+'%</b>.</div>';var qBlank='<div style=\"flex:0 0 25%;width:25%;min-width:0;box-sizing:border-box\"></div>';var qHtml='<div style=\"width:100%;display:flex;flex-wrap:nowrap;justify-content:flex-start;align-items:stretch;margin:4px 0 0 0;padding:0;box-sizing:border-box\">'+qA+qBlank+qB+qBlank+'</div>';var s1='<b>Step 1 &mdash; Part A (Monthly Payment &amp; Outstanding Loan Balance):</b><br>&bull; Total payments: <i>n</i> = '+d.yrsTot+' &times; 12 = '+d.n+'; remaining payments after '+d.yrsEl+' yrs: '+d.remN+'; monthly rate: <i>i</i> = '+d.rStr+'% &divide; 12<br>&bull; Monthly payment: <i>M</i> = '+intM(d.loan)+' &times; [<i>i</i>(1 + <i>i</i>)<sup>'+d.n+'</sup>] &divide; [(1 + <i>i</i>)<sup>'+d.n+'</sup> &minus; 1] = <b>'+money(d.pmt)+'</b><br>&bull; Outstanding balance: <i>B</i> = '+money(d.pmt)+' &times; [1 &minus; (1 + <i>i</i>)<sup>&minus;'+d.remN+'</sup>] &divide; <i>i</i> = <b>'+money(d.outBal)+'</b><br>&bull; Reduction of principal: '+intM(d.loan)+' &minus; '+money(d.outBal)+' = <b>'+money(d.prinRed)+'</b>';var s2='<b>Step 2 &mdash; Part B (Appreciated Home Value &amp; Owner&rsquo;s Equity):</b><br>&bull; Estimated home value after '+d.yrsEl+' yrs: '+intM(d.origPrice)+' &times; (1 + '+(d.appPct/100).toFixed(2)+') = <b>'+money(d.newVal)+'</b><br>&bull; Owner&rsquo;s equity (Home Value &minus; Outstanding Balance): '+money(d.newVal)+' &minus; '+money(d.outBal)+' = <b>'+money(d.equity)+'</b>';var aHtml='<div style=\"width:100%;box-sizing:border-box;border:1px solid #d0d7de;border-radius:6px;padding:12px;margin:0;background:#fafbfc;text-align:left\"><div style=\"font-size:14.5px;font-weight:bold;color:#1d6fa5;margin:0 0 8px 0\">Answer: &nbsp;A) Balance: '+money(d.outBal)+', Principal Reduction: '+money(d.prinRed)+' &nbsp;|&nbsp; B) Owner&rsquo;s Equity: '+money(d.equity)+'</div><div style=\"font-size:13px;line-height:1.6\">'+s1+'<br><br>'+s2+'</div></div>';return{question_html:qHtml,answer_html:aHtml};})()"
+    },
+    "question_html": {
+      "formula": "part2.question_html"
+    },
+    "answer_html": {
+      "formula": "part2.answer_html"
+    }
+  },
+  "question": "{question_html}",
+  "answer": "{answer_html}"
 }
+
+
 
 
 
