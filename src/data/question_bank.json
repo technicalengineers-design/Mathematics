@@ -20721,7 +20721,24 @@
   },
   "question": "{question_html}",
   "answer": "{answer_html}"
+},
+{
+  "id": "CM 9.3 Online Shopping",
+  "type": "template",
+  "objective": "Identify common disadvantages and risks associated with online shopping",
+  "difficulty": "basic",
+  "variables": {
+    "question_html": {
+      "formula": "'<div style=\"width:100%;box-sizing:border-box;font-size:15px;line-height:1.6;text-align:left\">Name <b>four</b> problems with online shopping.<div style=\"margin-top:10px;border:1px solid #cbd5e1;border-radius:6px;padding:10px 14px;background:#fff;line-height:2.1;color:#64748b\">1. _______________________________________________________________________<br>2. _______________________________________________________________________<br>3. _______________________________________________________________________<br>4. _______________________________________________________________________</div></div>'"
+    },
+    "answer_html": {
+      "formula": "'<div style=\"width:100%;box-sizing:border-box;border:1px solid #d0d7de;border-radius:6px;padding:12px;margin:0;background:#fafbfc;text-align:left\"><div style=\"font-size:14.5px;font-weight:bold;color:#1d6fa5;margin:0 0 8px 0\">Answer (Any four of the following):</div><div style=\"font-size:13.5px;line-height:1.7\">&bull; Fitting, since you cannot try on the clothing<br>&bull; Extra time for shipping<br>&bull; Products on backorder<br>&bull; Color or quality may not match the website<br>&bull; Additional shipping and handling charges<br>&bull; Scam shopping sites and lack of card security</div></div>'"
+    }
+  },
+  "question": "{question_html}",
+  "answer": "{answer_html}"
 }
+
 
 
 
