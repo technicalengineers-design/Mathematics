@@ -20737,7 +20737,30 @@
   },
   "question": "{question_html}",
   "answer": "{answer_html}"
+},
+{
+  "id": "CM 9.4 Sewing",
+  "type": "template",
+  "objective": "Calculate the total cost of sewing a garment including sales tax and determine the percent saved compared to buying the garment in a store",
+  "difficulty": "basic",
+  "variables": {
+    "part1": {
+      "formula": "(function(){function rc(a){return a[Math.floor(Math.random()*a.length)];}function rnd2(v){return Math.round((v+1e-9)*100)/100;}var garments=[{item:'shirt',fab:'cotton fabric',yds:[2.75,3.00,3.25,3.50],yp:[3.95,4.25,4.50,4.95],pat:[4.95,5.50,5.95],not1:'a card of buttons',n1p:[1.49,1.79,1.99],ret:[36.00,38.50,39.99,42.00]},{item:'skirt',fab:'linen-blend fabric',yds:[2.25,2.50,2.75],yp:[4.50,4.95,5.25,5.50],pat:[5.50,5.95,6.50],not1:'a zipper',n1p:[1.89,2.15,2.29],ret:[38.00,40.00,42.50,45.00]},{item:'sundress',fab:'printed cotton fabric',yds:[3.25,3.50,3.75,4.00],yp:[4.25,4.75,4.95,5.25],pat:[5.95,6.50,6.95],not1:'a zipper and hook',n1p:[2.29,2.49,2.75],ret:[48.00,52.00,54.99,58.00]},{item:'apron',fab:'canvas fabric',yds:[1.75,2.00,2.25],yp:[4.40,4.80,5.20],pat:[3.95,4.50,4.95],not1:'a package of bias tape',n1p:[1.79,1.99,2.19],ret:[24.99,26.50,28.00,29.99]}];var g=rc(garments),yd=rc(g.yds),yp=rc(g.yp),patP=rc(g.pat),n1P=rc(g.n1p),thrP=rc([1.79,1.99,2.19,2.29]),taxPct=rc([4,5,6,7]),retP=rc(g.ret);var fabCost=rnd2(yd*yp),subTot=rnd2(patP+fabCost+n1P+thrP),taxAmt=rnd2(subTot*(taxPct/100)),makeTot=rnd2(subTot+taxAmt);if(retP<=makeTot+6)retP=rnd2(makeTot+14);var savedAmt=rnd2(retP-makeTot),pctSaved=Math.round(((savedAmt/retP)*100)*10)/10;return{item:g.item,fab:g.fab,yd:yd,yp:yp,patP:patP,not1:g.not1,n1P:n1P,thrP:thrP,taxPct:taxPct,retP:retP,fabCost:fabCost,subTot:subTot,taxAmt:taxAmt,makeTot:makeTot,savedAmt:savedAmt,pctSaved:pctSaved};})()"
+    },
+    "part2": {
+      "formula": "(function(){var d=part1;function money(v){return'$'+v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}var qHtml='<div style=\"width:100%;box-sizing:border-box;font-size:15px;line-height:1.6;text-align:left\"><b>A)</b> Find the total cost of making a <b>'+d.item+'</b>. The '+d.item+' pattern is <b>'+money(d.patP)+'</b>, '+d.fab+' costs <b>'+money(d.yp)+'/yd</b> for <b>'+d.yd+' yd</b>, '+d.not1+' costs <b>'+money(d.n1P)+'</b>, and a spool of thread costs <b>'+money(d.thrP)+'</b>. Sales tax is <b>'+d.taxPct+'%</b>.<br><b>B)</b> If the same '+d.item+' sells in a retail store for <b>'+money(d.retP)+'</b> (tax included), what <b>percent</b> is saved by making the '+d.item+' instead of buying it? (Round to the nearest tenth of a percent.)</div>';var s1='<b>Step 1 &mdash; Part A (Cost of Supplies &amp; Sales Tax):</b><br>&bull; Fabric cost: '+d.yd+' yd &times; '+money(d.yp)+'/yd = <b>'+money(d.fabCost)+'</b><br>&bull; Subtotal: '+money(d.patP)+' + '+money(d.fabCost)+' + '+money(d.n1P)+' + '+money(d.thrP)+' = <b>'+money(d.subTot)+'</b><br>&bull; Sales tax ('+d.taxPct+'%): '+money(d.subTot)+' &times; '+(d.taxPct/100).toFixed(2)+' = <b>'+money(d.taxAmt)+'</b><br>&bull; <b>Total cost to make the '+d.item+':</b> '+money(d.subTot)+' + '+money(d.taxAmt)+' = <b>'+money(d.makeTot)+'</b>';var s2='<b>Step 2 &mdash; Part B (Dollar &amp; Percent Saved):</b><br>&bull; Amount saved: '+money(d.retP)+' &minus; '+money(d.makeTot)+' = <b>'+money(d.savedAmt)+'</b><br>&bull; Percent saved: ('+money(d.savedAmt)+' &divide; '+money(d.retP)+') &times; 100% = <b>'+d.pctSaved.toFixed(1)+'%</b>';var aHtml='<div style=\"width:100%;box-sizing:border-box;border:1px solid #d0d7de;border-radius:6px;padding:12px;margin:0;background:#fafbfc;text-align:left\"><div style=\"font-size:14.5px;font-weight:bold;color:#1d6fa5;margin:0 0 8px 0\">Answer: &nbsp;A) '+money(d.makeTot)+' &nbsp;|&nbsp; B) '+d.pctSaved.toFixed(1)+'% saved</div><div style=\"font-size:13px;line-height:1.6\">'+s1+'<br><br>'+s2+'</div></div>';return{question_html:qHtml,answer_html:aHtml};})()"
+    },
+    "question_html": {
+      "formula": "part2.question_html"
+    },
+    "answer_html": {
+      "formula": "part2.answer_html"
+    }
+  },
+  "question": "{question_html}",
+  "answer": "{answer_html}"
 }
+
 
 
 
