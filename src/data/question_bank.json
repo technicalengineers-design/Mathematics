@@ -20759,7 +20759,30 @@
   },
   "question": "{question_html}",
   "answer": "{answer_html}"
+},
+{
+  "id": "9.5a Marketing",
+  "type": "template",
+  "objective": "Calculate net sales, gross profit, and net profit using NS = GS - R, GP = NS - C, and NP = GP - O",
+  "difficulty": "basic",
+  "variables": {
+    "part1": {
+      "formula": "(function(){function rc(a){return a[Math.floor(Math.random()*a.length)];}var shop=rc(['Brewer’s Children’s Shop','Oakridge Apparel Co.','Meadowbrook Footwear','Summit Sporting Goods','Harbor View Boutique','Valley Home & Gifts']);var gs=rc([185000,196400,210500,228000,245600,264000,285500]);var ret=rc([8400,9600,10900,12450,14200,15800]);var ns=gs-ret;var costPct=rc([0.48,0.50,0.52,0.54,0.55]);var cost=Math.round((ns*costPct)/50)*50;var gp=ns-cost;var ovhPct=rc([0.45,0.50,0.55,0.60]);var ovh=Math.round((gp*ovhPct)/50)*50;var np=gp-ovh;return{shop:shop,gs:gs,ret:ret,ns:ns,cost:cost,gp:gp,ovh:ovh,np:np};})()"
+    },
+    "part2": {
+      "formula": "(function(){var d=part1;function money(v){return'$'+v.toLocaleString('en-US');}var qHtml='<div style=\"width:100%;box-sizing:border-box;font-size:15px;line-height:1.6;text-align:left\"><b>'+d.shop+'</b> took in gross sales of <b>'+money(d.gs)+'</b> and had <b>'+money(d.ret)+'</b> in returns and allowances. Their goods cost <b>'+money(d.cost)+'</b>, and their overhead expenses came to <b>'+money(d.ovh)+'</b>. Find their <b>net sales</b>, <b>gross profit</b>, and <b>net profit</b>.</div>';var s1='<b>Step 1 &mdash; Net Sales (NS = GS &minus; R):</b><br>NS = '+money(d.gs)+' &minus; '+money(d.ret)+' = <b>'+money(d.ns)+'</b>';var s2='<b>Step 2 &mdash; Gross Profit (GP = NS &minus; C):</b><br>GP = '+money(d.ns)+' &minus; '+money(d.cost)+' = <b>'+money(d.gp)+'</b>';var s3='<b>Step 3 &mdash; Net Profit (NP = GP &minus; O):</b><br>NP = '+money(d.gp)+' &minus; '+money(d.ovh)+' = <b>'+money(d.np)+'</b>';var aHtml='<div style=\"width:100%;box-sizing:border-box;border:1px solid #d0d7de;border-radius:6px;padding:12px;margin:0;background:#fafbfc;text-align:left\"><div style=\"font-size:14.5px;font-weight:bold;color:#1d6fa5;margin:0 0 8px 0\">Answer: &nbsp;Net Sales = '+money(d.ns)+' &nbsp;|&nbsp; Gross Profit = '+money(d.gp)+' &nbsp;|&nbsp; Net Profit = '+money(d.np)+'</div><div style=\"font-size:13px;line-height:1.65\">'+s1+'<br><br>'+s2+'<br><br>'+s3+'</div></div>';return{question_html:qHtml,answer_html:aHtml};})()"
+    },
+    "question_html": {
+      "formula": "part2.question_html"
+    },
+    "answer_html": {
+      "formula": "part2.answer_html"
+    }
+  },
+  "question": "{question_html}",
+  "answer": "{answer_html}"
 }
+
 
 
 
