@@ -20825,7 +20825,30 @@
   },
   "question": "{question_html}",
   "answer": "{answer_html}"
+},
+{
+  "id": "CM 9.6b Breakeven Point",
+  "type": "template",
+  "objective": "Calculate overhead expenses, retail selling price per unit, and the breakeven point in units sold",
+  "difficulty": "intermediate",
+  "variables": {
+    "part1": {
+      "formula": "(function(){function rc(a){return a[Math.floor(Math.random()*a.length)];}function rnd2(v){return Math.round((v+1e-9)*100)/100;}var name=rc(['Miguel','Rachel','Devon','Hannah','Carlos','Lauren','Trevor']);var item=rc(['sports coats','winter jackets','wool blazers','dress suits','leather boots','designer handbags']);var rates=rc([{mk:25,ov:10,pr:15},{mk:30,ov:12,pr:18},{mk:35,ov:14,pr:21},{mk:40,ov:15,pr:25},{mk:25,ov:15,pr:10}]);var qty=rc([150,200,250,300]),unitC=rc([64,72,80,86.45,92,96]);var totC=rnd2(qty*unitC),ovAmt=rnd2(totC*(rates.ov/100)),mkAmt=rnd2(totC*(rates.mk/100));var totExp=rnd2(totC+ovAmt),totRet=rnd2(totC+mkAmt),unitR=rnd2(totRet/qty);var beUnits=Math.round(totExp/unitR);return{name:name,item:item,qty:qty,totC:totC,mkPct:rates.mk,ovPct:rates.ov,prPct:rates.pr,ovAmt:ovAmt,mkAmt:mkAmt,totExp:totExp,totRet:totRet,unitR:unitR,beUnits:beUnits};})()"
+    },
+    "part2": {
+      "formula": "(function(){var d=part1;function money(v){return'$'+v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}var qHtml='<div style=\"width:100%;display:flex;flex-wrap:nowrap;justify-content:flex-start;align-items:flex-start;margin:4px 0 0 0;padding:0;box-sizing:border-box\"><div style=\"flex:0 0 33.33%;width:33.33%;min-width:0;box-sizing:border-box;font-size:15px;line-height:1.6;text-align:left\"><b>'+d.name+'</b> wants to find the <b>breakeven point</b> for sales of <b>'+d.qty+' '+d.item+'</b>. The '+d.item+' cost <b>'+money(d.totC)+'</b>. '+d.name+' uses a markup of <b>'+d.mkPct+'%</b> of cost, which allows <b>'+d.ovPct+'%</b> for overhead and <b>'+d.prPct+'%</b> for profit. How many '+d.item+' must be sold to break even?</div></div>';var s1='<b>Step 1 (Find overhead expenses and total breakeven expenses):</b><br>&bull; Overhead ('+d.ovPct+'% of cost): '+money(d.totC)+' &times; '+(d.ovPct/100).toFixed(2)+' = <b>'+money(d.ovAmt)+'</b><br>&bull; Total expenses (Cost + Overhead): '+money(d.totC)+' + '+money(d.ovAmt)+' = <b>'+money(d.totExp)+'</b>';var s2='<b>Step 2 (Find the retail selling price per item):</b><br>&bull; Total markup ('+d.mkPct+'% of cost): '+money(d.totC)+' &times; '+(d.mkPct/100).toFixed(2)+' = <b>'+money(d.mkAmt)+'</b><br>&bull; Total retail value: '+money(d.totC)+' + '+money(d.mkAmt)+' = <b>'+money(d.totRet)+'</b><br>&bull; Retail price per item: '+money(d.totRet)+' &divide; '+d.qty+' = <b>'+money(d.unitR)+'</b>';var s3='<b>Step 3 (Calculate the breakeven point in units):</b><br>&bull; Breakeven units = Total Expenses &divide; Retail Price per Item<br>&bull; Breakeven units = '+money(d.totExp)+' &divide; '+money(d.unitR)+' = <b>'+d.beUnits+' '+d.item+'</b>';var aHtml='<div style=\"width:100%;box-sizing:border-box;border:1px solid #d0d7de;border-radius:6px;padding:12px;margin:0;background:#fafbfc;text-align:left\"><div style=\"font-size:14.5px;font-weight:bold;color:#1d6fa5;margin:0 0 8px 0\">Answer: &nbsp;'+d.beUnits+' '+d.item+'</div><div style=\"font-size:13px;line-height:1.6\">'+s1+'<br><br>'+s2+'<br><br>'+s3+'</div></div>';return{question_html:qHtml,answer_html:aHtml};})()"
+    },
+    "question_html": {
+      "formula": "part2.question_html"
+    },
+    "answer_html": {
+      "formula": "part2.answer_html"
+    }
+  },
+  "question": "{question_html}",
+  "answer": "{answer_html}"
 }
+
 
 
 
