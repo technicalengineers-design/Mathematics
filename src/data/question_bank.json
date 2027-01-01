@@ -20871,12 +20871,35 @@
   },
   "question": "{question_html}",
   "answer": "{answer_html}"
+},
+{
+  "id": "CM 10.2 Mortgage",
+  "type": "template",
+  "objective": "Apply the 2.5 rule of indebtedness to find maximum home borrowing capacity, estimate yearly property tax and insurance, and solve for required annual income",
+  "difficulty": "basic",
+  "variables": {
+    "part1": {
+      "formula": "(function(){function rc(a){return a[Math.floor(Math.random()*a.length)];}function shuf(a){return a.slice(0).sort(function(){return Math.random()-0.5;});}function rnd2(v){return Math.round((v+1e-9)*100)/100;}var fams=shuf(['Carper','Rhinehart','Dawson','Hernandez','Mitchell','Patel','Benson','Keller']);var fam1=fams[0],fam2=fams[1];var inc1=rc([74200,78400,83100,88600,92400,98500,104000,110200]);var debt1=rc([12500,14800,17000,19200,21500,24000]);var maxTot1=rnd2(inc1*2.5),maxHome1=rnd2(maxTot1-debt1);var taxPct=rc([1.2,1.3,1.4,1.5,1.6]),insPct=rc([0.4,0.5,0.6]);var yrTax=rnd2(maxHome1*(taxPct/100)),yrIns=rnd2(maxHome1*(insPct/100)),yrEsc=rnd2(yrTax+yrIns);var inc2=rc([84500,92800,96400,100480,106200,112600,118400]);var debt2=rc([18600,21400,24800,27400,29500,32000]);var totDebt2=rnd2(inc2*2.5),home2=rnd2(totDebt2-debt2);return{fam1:fam1,inc1:inc1,debt1:debt1,maxTot1:maxTot1,maxHome1:maxHome1,taxPct:taxPct,insPct:insPct,yrTax:yrTax,yrIns:yrIns,yrEsc:yrEsc,fam2:fam2,inc2:inc2,debt2:debt2,totDebt2:totDebt2,home2:home2,flipAB:Math.random()<0.5};})()"
+    },
+    "part2": {
+      "formula": "(function(){var d=part1;function money(v){return v%1===0?'$'+v.toLocaleString('en-US'):'$'+v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}var c1={prompt:'The <b>'+d.fam1+'</b> family has an annual income of <b>'+money(d.inc1)+'</b> and already owes <b>'+money(d.debt1)+'</b> for a car. How much can they borrow for a home and remain under the <b>2.5 rule of indebtedness</b>? If they borrow that full amount, also estimate their <b>yearly property tax</b> (at <b>'+d.taxPct.toFixed(1)+'%</b>) and <b>yearly homeowners insurance</b> (at <b>'+d.insPct.toFixed(1)+'%</b>).',ans:'Loan: '+money(d.maxHome1)+', &nbsp;Tax: '+money(d.yrTax)+'/yr, &nbsp;Ins: '+money(d.yrIns)+'/yr',exp:'<b>1) Maximum Home Loan (2.5 Rule):</b><br>&bull; Total debt limit: '+money(d.inc1)+' &times; 2.5 = <b>'+money(d.maxTot1)+'</b><br>&bull; Subtract car loan: '+money(d.maxTot1)+' &minus; '+money(d.debt1)+' = <b>'+money(d.maxHome1)+'</b><br><br><b>2) Yearly Property Tax &amp; Insurance:</b><br>&bull; Property tax ('+d.taxPct.toFixed(1)+'%): '+money(d.maxHome1)+' &times; '+(d.taxPct/100).toFixed(3)+' = <b>'+money(d.yrTax)+'</b><br>&bull; Insurance ('+d.insPct.toFixed(1)+'%): '+money(d.maxHome1)+' &times; '+(d.insPct/100).toFixed(3)+' = <b>'+money(d.yrIns)+'</b><br>&bull; Combined yearly total: <b>'+money(d.yrEsc)+'</b>'};var c2={prompt:'What level of <b>annual income</b> should the <b>'+d.fam2+'s</b> earn to borrow <b>'+money(d.home2)+'</b> for a home if they have <b>'+money(d.debt2)+'</b> in additional debt and want to remain under the <b>2.5 rule of indebtedness</b>?',ans:'Annual Income = '+money(d.inc2),exp:'<b>1) Find total combined debt:</b><br>Total debt = '+money(d.home2)+' + '+money(d.debt2)+' = <b>'+money(d.totDebt2)+'</b><br><br><b>2) Solve for required annual income (Total Debt &divide; 2.5):</b><br>Annual income = '+money(d.totDebt2)+' &divide; 2.5 = <b>'+money(d.inc2)+'</b>'};var pair=d.flipAB?[c2,c1]:[c1,c2],lbs=['A)','B)'];var qCards=pair.map(function(it,i){return'<div style=\"flex:1 1 50%;width:50%;min-width:0;box-sizing:border-box;break-inside:avoid;border:1px solid #e2e8f0;border-radius:6px;padding:12px;background:#fff;font-size:14.5px;line-height:1.55;text-align:left\"><b>'+lbs[i]+'</b>&nbsp;&nbsp;'+it.prompt+'</div>';}).join('');var aCards=pair.map(function(it,i){return'<div style=\"flex:1 1 50%;width:50%;min-width:0;box-sizing:border-box;break-inside:avoid;border:1px solid #d0d7de;border-radius:6px;padding:12px;background:#fafbfc;text-align:left\"><div style=\"font-size:13.5px;font-weight:bold;color:#1d6fa5;margin:0 0 8px 0\">'+lbs[i]+' &nbsp;Answer: '+it.ans+'</div><div style=\"font-size:12.5px;line-height:1.6\">'+it.exp+'</div></div>';}).join('');return{question_html:'<div style=\"width:100%;display:flex;flex-wrap:nowrap;justify-content:space-between;gap:16px;margin:4px 0 0 0;padding:0;box-sizing:border-box;align-items:stretch\">'+qCards+'</div>',answer_html:'<div style=\"width:100%;display:flex;flex-wrap:nowrap;justify-content:space-between;gap:16px;margin:0;padding:0;box-sizing:border-box;align-items:stretch\">'+aCards+'</div>'};})()"
+    },
+    "question_html": {
+      "formula": "part2.question_html"
+    },
+    "answer_html": {
+      "formula": "part2.answer_html"
+    }
+  },
+  "question": "{question_html}",
+  "answer": "{answer_html}"
 }
 
 
 
 
-     ]
+
+     ],
     "Sum 2": [
       {
         "id": "Sum 1 C 1-1a Solving Proportions",
