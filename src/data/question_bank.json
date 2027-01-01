@@ -20763,7 +20763,7 @@
 {
   "id": "CM 9.5a Marketing",
   "type": "template",
-  "objective": "Calculate net sales, gross profit, and net profit using NS = GS - R, GP = NS - C, and NP = GP - O",
+  "objective": "Calculate net sales, gross profit, and net profit",
   "difficulty": "basic",
   "variables": {
     "part1": {
