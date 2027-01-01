@@ -20937,7 +20937,30 @@
   },
   "question": "{question_html}",
   "answer": "{answer_html}"
+},
+{
+  "id": "CM 10.3c Changing the Loan Terms",
+  "type": "template",
+  "objective": "Calculate the monthly payment, first-month principal reduction, and total interest for a 15-year mortgage compared to a 30-year mortgage at the same interest rate",
+  "difficulty": "intermediate",
+  "variables": {
+    "part1": {
+      "formula": "(function(){function rc(a){return a[Math.floor(Math.random()*a.length)];}function rnd2(v){return Math.round((v+1e-9)*100)/100;}var name=rc(['Mr. Farmer','Mrs. Alvarez','Mr. Vance','Ms. Bennett','Mr. Okafor','Mrs. Kim','Mr. Dawson']);var prin=rc([165000,180000,195000,210000,225000,240000,260000,285000]);var rate=rc([5.75,6.0,6.25,6.5,6.625,6.75,7.0]),i=(rate/100)/12;var pow15=Math.pow(1+i,180),pmt15=rnd2(prin*(i*pow15)/(pow15-1));var int1=rnd2(prin*i),prin1=rnd2(pmt15-int1),totPaid15=rnd2(pmt15*180),totInt15=rnd2(totPaid15-prin);var pow30=Math.pow(1+i,360),pmt30=rnd2(prin*(i*pow30)/(pow30-1)),totInt30=rnd2(pmt30*360-prin),savedInt=rnd2(totInt30-totInt15);var rStr=rate===6.625?'6.625':rate.toFixed(2);return{name:name,prin:prin,rate:rate,rStr:rStr,pmt15:pmt15,int1:int1,prin1:prin1,totPaid15:totPaid15,totInt15:totInt15,totInt30:totInt30,savedInt:savedInt};})()"
+    },
+    "part2": {
+      "formula": "(function(){var d=part1;function money(v){return'$'+v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}function intM(v){return'$'+v.toLocaleString('en-US');}var qHtml='<div style=\"width:100%;display:flex;flex-wrap:nowrap;justify-content:flex-start;align-items:flex-start;margin:4px 0 0 0;padding:0;box-sizing:border-box\"><div style=\"flex:0 0 33.33%;width:33.33%;min-width:0;box-sizing:border-box;font-size:15px;line-height:1.6;text-align:left\"><b>'+d.name+'</b> borrowed <b>'+intM(d.prin)+'</b> to purchase a house at an interest rate of <b>'+d.rStr+'%(12)</b>. Find:<br><b>(a)</b> the monthly payment,<br><b>(b)</b> the amount applied to the principal the first month, and<br><b>(c)</b> the total interest '+d.name+' would pay if taking out a <b>15-year loan</b> at the same interest rate as a 30-year loan.</div></div>';var s1='<b>Step 1 &mdash; Part (a) 15-Year Monthly Payment (<i>n</i> = 15 &times; 12 = 180 months, <i>i</i> = '+d.rStr+'% &divide; 12):</b><br><i>M</i> = '+intM(d.prin)+' &times; [<i>i</i>(1 + <i>i</i>)<sup>180</sup>] &divide; [(1 + <i>i</i>)<sup>180</sup> &minus; 1] = <b>'+money(d.pmt15)+'</b>';var s2='<b>Step 2 &mdash; Part (b) Amount Applied to Principal in Month 1:</b><br>&bull; First month&rsquo;s interest: '+intM(d.prin)+' &times; ('+(d.rate/100)+' &divide; 12) = <b>'+money(d.int1)+'</b><br>&bull; Principal paid in Month 1: '+money(d.pmt15)+' &minus; '+money(d.int1)+' = <b>'+money(d.prin1)+'</b>';var s3='<b>Step 3 &mdash; Part (c) Total Interest Paid Over 15 Years:</b><br>&bull; Total paid: '+money(d.pmt15)+' &times; 180 months = <b>'+money(d.totPaid15)+'</b><br>&bull; Total interest: '+money(d.totPaid15)+' &minus; '+intM(d.prin)+' = <b>'+money(d.totInt15)+'</b> (saves <b>'+money(d.savedInt)+'</b> compared to '+money(d.totInt30)+' on a 30-year loan)';var aHtml='<div style=\"width:100%;box-sizing:border-box;border:1px solid #d0d7de;border-radius:6px;padding:12px;margin:0;background:#fafbfc;text-align:left\"><div style=\"font-size:14.5px;font-weight:bold;color:#1d6fa5;margin:0 0 8px 0\">Answer: &nbsp;(a) '+money(d.pmt15)+'/mo &nbsp;|&nbsp; (b) Principal: '+money(d.prin1)+' &nbsp;|&nbsp; (c) Total Interest: '+money(d.totInt15)+'</div><div style=\"font-size:13px;line-height:1.6\">'+s1+'<br><br>'+s2+'<br><br>'+s3+'</div></div>';return{question_html:qHtml,answer_html:aHtml};})()"
+    },
+    "question_html": {
+      "formula": "part2.question_html"
+    },
+    "answer_html": {
+      "formula": "part2.answer_html"
+    }
+  },
+  "question": "{question_html}",
+  "answer": "{answer_html}"
 }
+
 
 
 
