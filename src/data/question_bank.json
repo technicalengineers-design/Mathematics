@@ -20985,28 +20985,6 @@
 {
   "id": "CM 10.5 Buying a House",
   "type": "template",
-  "objective": "Calculate the total cost of buying and owning a house over the life of a mortgage including down payment, closing costs, mortgage payments, taxes, insurance, and maintenance",
-  "difficulty": "basic",
-  "variables": {
-    "part1": {
-      "formula": "(function(){function rc(a){return a[Math.floor(Math.random()*a.length)];}var fam=rc(['Morgan','Alvarez','Bennett','Carter','Garrison','Ramirez','Thornton']);var moPmt=rc([950,1000,1125,1200,1350,1450]),yrs=rc([15,20,30]),months=yrs*12;var yrTax=rc([2100,2400,2750,3000,3300,3600]);var down=rc([35000,40000,45000,50000,60000]);var close=rc([4500,5200,6000,6800,7500]);var yrRep=rc([3500,4000,4500,5000,5500,6000]);var yrIns=rc([840,960,1080,1200,1320]);var totMtg=moPmt*months,totTax=yrTax*yrs,totRep=yrRep*yrs,totIns=yrIns*yrs;var upfront=down+close,ongoing=totMtg+totTax+totRep+totIns,grandTot=upfront+ongoing;return{fam:fam,moPmt:moPmt,yrs:yrs,months:months,yrTax:yrTax,down:down,close:close,yrRep:yrRep,yrIns:yrIns,totMtg:totMtg,totTax:totTax,totRep:totRep,totIns:totIns,upfront:upfront,ongoing:ongoing,grandTot:grandTot};})()"
-    },
-    "part2": {
-      "formula": "(function(){var d=part1;function money(v){return'$'+v.toLocaleString('en-US');}var qHtml='<div style=\"width:100%;display:flex;flex-wrap:nowrap;justify-content:flex-start;align-items:flex-start;margin:4px 0 0 0;padding:0;box-sizing:border-box\"><div style=\"flex:0 0 33.33%;width:33.33%;min-width:0;box-sizing:border-box;font-size:15px;line-height:1.6;text-align:left\">The <b>'+d.fam+'s</b> are deciding between renting or buying a house with a mortgage of <b>'+money(d.moPmt)+' per month</b> for <b>'+d.yrs+' years</b>. Property taxes will be <b>'+money(d.yrTax)+' per year</b>. The down payment is <b>'+money(d.down)+'</b>; closing costs are <b>'+money(d.close)+'</b>; and landscaping, repairs, and improvements are <b>'+money(d.yrRep)+' per year</b>. Homeowner&rsquo;s insurance is <b>'+money(d.yrIns)+' per year</b>. How much will the house cost over the '+d.yrs+' years?</div></div>';var s1='<b>Step 1 &mdash; Upfront Costs (Down Payment + Closing Costs):</b><br>'+money(d.down)+' + '+money(d.close)+' = <b>'+money(d.upfront)+'</b>';var s2='<b>Step 2 &mdash; Ongoing Costs Over '+d.yrs+' Years ('+d.months+' months):</b><br>&bull; Mortgage payments: '+money(d.moPmt)+' &times; '+d.months+' months = <b>'+money(d.totMtg)+'</b><br>&bull; Property taxes: '+money(d.yrTax)+' &times; '+d.yrs+' years = <b>'+money(d.totTax)+'</b><br>&bull; Repairs &amp; improvements: '+money(d.yrRep)+' &times; '+d.yrs+' years = <b>'+money(d.totRep)+'</b><br>&bull; Homeowner&rsquo;s insurance: '+money(d.yrIns)+' &times; '+d.yrs+' years = <b>'+money(d.totIns)+'</b><br>&bull; Total ongoing costs: <b>'+money(d.ongoing)+'</b>';var s3='<b>Step 3 &mdash; Total Cost of the House:</b><br>'+money(d.upfront)+' + '+money(d.ongoing)+' = <b>'+money(d.grandTot)+'</b>';var aHtml='<div style=\"width:100%;box-sizing:border-box;border:1px solid #d0d7de;border-radius:6px;padding:12px;margin:0;background:#fafbfc;text-align:left\"><div style=\"font-size:14.5px;font-weight:bold;color:#1d6fa5;margin:0 0 8px 0\">Answer: &nbsp;'+money(d.grandTot)+'</div><div style=\"font-size:13px;line-height:1.6\">'+s1+'<br><br>'+s2+'<br><br>'+s3+'</div></div>';return{question_html:qHtml,answer_html:aHtml};})()"
-    },
-    "question_html": {
-      "formula": "part2.question_html"
-    },
-    "answer_html": {
-      "formula": "part2.answer_html"
-    }
-  },
-  "question": "{question_html}",
-  "answer": "{answer_html}"
-},
-{
-  "id": "CM 10.5 Buying a House",
-  "type": "template",
   "objective": "Compare the total multi-year cost of buying a house with the total cost of renting with periodic rent increases",
   "difficulty": "basic",
   "variables": {
@@ -21025,19 +21003,29 @@
   },
   "question": "{question_html}",
   "answer": "{answer_html}"
+},
+{
+  "id": "CM 10.6 Building a House",
+  "type": "template",
+  "objective": "Calculate actual wall area from a fractional architectural scale drawing and convert rectangular building lot dimensions from square feet to acres",
+  "difficulty": "basic",
+  "variables": {
+    "part1": {
+      "formula": "(function(){function rc(a){return a[Math.floor(Math.random()*a.length)];}function gcd(a,b){while(b){var t=b;b=a%b;a=t;}return a;}function fracStr(eighths){var w=Math.floor(eighths/8),r=eighths%8;if(r===0)return String(w);var g=gcd(r,8),rn=r/g,rd=8/g;var map={2:'&frac14;',4:'&frac12;',6:'&frac34;'};var f=rd===8?('<sup>'+rn+'</sup>&frasl;<sub>8</sub>'):map[r];return(w>0?w:'')+f;}var scDen=rc([4,4,8]),scTxt=scDen===4?'a quarter inch':'an eighth of an inch';var wEighths=rc([68,72,76,80,85,88,92,96]),hEighths=rc([16,18,20,22,24]);var wFt=(wEighths/8)*scDen,hFt=(hEighths/8)*scDen,sqFt=Math.round(wFt*hFt*100)/100;var fam=rc(['Franklin','Mercer','Callahan','Santiago','Bauer','Whitaker']);var l1=rc([160,175,180,192,210,225]),w1=rc([120,130,145,150,165]);var l2=rc([100,110,120,125,135]),w2=rc([260,280,300,320,340]);var sf1=l1*w1,sf2=l2*w2,ac1=Math.round((sf1/43560)*100)/100,ac2=Math.round((sf2/43560)*100)/100;return{scDen:scDen,scTxt:scTxt,wFrac:fracStr(wEighths),hFrac:fracStr(hEighths),wDec:wEighths/8,hDec:hEighths/8,wFt:wFt,hFt:hFt,sqFt:sqFt,fam:fam,l1:l1,w1:w1,l2:l2,w2:w2,sf1:sf1,sf2:sf2,ac1:ac1,ac2:ac2,flipAB:Math.random()<0.5};})()"
+    },
+    "part2": {
+      "formula": "(function(){var d=part1;function num(v){return v.toLocaleString('en-US');}var c1={prompt:'Doing a cost estimate, a contractor finds the size of one exterior wall is <b>'+d.wFrac+' in. &times; '+d.hFrac+' in.</b> on a scale drawing using <b>'+d.scTxt+' per foot</b>. How many square feet of vinyl siding will the wall need?',ans:num(d.sqFt)+' sq ft',exp:'<b>1) Convert drawing dimensions to actual feet (&times; '+d.scDen+' ft/in.):</b><br>&bull; Length: '+d.wFrac+' in. ('+d.wDec+' in.) &times; '+d.scDen+' = <b>'+d.wFt+' ft</b><br>&bull; Height: '+d.hFrac+' in. ('+d.hDec+' in.) &times; '+d.scDen+' = <b>'+d.hFt+' ft</b><br><br><b>2) Find total wall area:</b><br>&bull; Area = '+d.wFt+' ft &times; '+d.hFt+' ft = <b>'+num(d.sqFt)+' sq ft</b>'};var c2={prompt:'The <b>'+d.fam+'s</b> are considering buying one of two rectangular building lots. The first one is <b>'+d.l1+'&prime; &times; '+d.w1+'&prime;</b>, and the other is <b>'+d.l2+'&prime; &times; '+d.w2+'&prime;</b>. Find the <b>acreage</b> in each lot. (1 acre = 43,560 sq ft)',ans:'Lot 1: '+d.ac1.toFixed(2)+' acres, &nbsp;Lot 2: '+d.ac2.toFixed(2)+' acres',exp:'<b>1) First Lot ('+d.l1+'&prime; &times; '+d.w1+'&prime;):</b><br>&bull; Area = '+d.l1+' &times; '+d.w1+' = '+num(d.sf1)+' sq ft<br>&bull; Acreage = '+num(d.sf1)+' &divide; 43,560 = <b>'+d.ac1.toFixed(2)+' acres</b><br><br><b>2) Second Lot ('+d.l2+'&prime; &times; '+d.w2+'&prime;):</b><br>&bull; Area = '+d.l2+' &times; '+d.w2+' = '+num(d.sf2)+' sq ft<br>&bull; Acreage = '+num(d.sf2)+' &divide; 43,560 = <b>'+d.ac2.toFixed(2)+' acres</b>'};var pair=d.flipAB?[c2,c1]:[c1,c2],lbs=['A)','B)'];var qA='<div style=\"flex:0 0 25%;width:25%;min-width:0;box-sizing:border-box;padding-right:10px;font-size:14px;line-height:1.5;text-align:left\"><b>'+lbs[0]+'</b>&nbsp;&nbsp;'+pair[0].prompt+'</div>';var qB='<div style=\"flex:0 0 25%;width:25%;min-width:0;box-sizing:border-box;padding-right:10px;font-size:14px;line-height:1.5;text-align:left\"><b>'+lbs[1]+'</b>&nbsp;&nbsp;'+pair[1].prompt+'</div>';var qBlank='<div style=\"flex:0 0 25%;width:25%;min-width:0;box-sizing:border-box\"></div>';var qHtml='<div style=\"width:100%;display:flex;flex-wrap:nowrap;justify-content:flex-start;align-items:stretch;margin:4px 0 0 0;padding:0;box-sizing:border-box\">'+qA+qBlank+qB+qBlank+'</div>';var aHtml='<div style=\"width:100%;box-sizing:border-box;border:1px solid #d0d7de;border-radius:6px;padding:12px;margin:0;background:#fafbfc;text-align:left\"><div style=\"font-size:14.5px;font-weight:bold;color:#1d6fa5;margin:0 0 8px 0\">Answer: &nbsp;'+lbs[0]+' '+pair[0].ans+' &nbsp;|&nbsp; '+lbs[1]+' '+pair[1].ans+'</div><div style=\"display:flex;flex-wrap:nowrap;gap:20px;font-size:13px;line-height:1.6\"><div style=\"flex:1 1 50%;width:50%\"><b>'+lbs[0]+'</b> '+pair[0].exp+'</div><div style=\"flex:1 1 50%;width:50%\"><b>'+lbs[1]+'</b> '+pair[1].exp+'</div></div></div>';return{question_html:qHtml,answer_html:aHtml};})()"
+    },
+    "question_html": {
+      "formula": "part2.question_html"
+    },
+    "answer_html": {
+      "formula": "part2.answer_html"
+    }
+  },
+  "question": "{question_html}",
+  "answer": "{answer_html}"
 }
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
