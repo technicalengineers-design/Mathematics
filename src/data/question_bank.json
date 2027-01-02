@@ -13339,7 +13339,31 @@
       }
     ],
     "Module Mathematics Review": [
-      {
+{
+  "id": "Fractions: Addition, Subtraction, Multiplication, and Division",
+  "type": "template",
+  "objective": "Add, subtract, multiply, and divide proper fractions, improper fractions, and mixed numbers",
+  "difficulty": "basic",
+  "variables": {
+    "part1": {
+      "formula": "(function(){function rc(a){return a[Math.floor(Math.random()*a.length)];}function shuf(a){return a.slice(0).sort(function(){return Math.random()-0.5;});}function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){var t=b;b=a%b;a=t;}return a;}function fHtml(n,d,mixed){if(n===0)return'0';var g=gcd(n,d);n/=g;d/=g;if(d===1)return String(n);if(mixed&&n>d){var w=Math.floor(n/d),r=n%d;return w+'<sup>'+r+'</sup>&frasl;<sub>'+d+'</sub>';}return'<sup>'+n+'</sup>&frasl;<sub>'+d+'</sub>';}function ansFmt(n,d){var g=gcd(n,d);n/=g;d/=g;if(d===1)return String(n);if(n>d){var w=Math.floor(n/d),r=n%d;return'<sup>'+n+'</sup>&frasl;<sub>'+d+'</sub> &nbsp;(or '+w+'<sup>'+r+'</sup>&frasl;<sub>'+d+'</sub>)';}return'<sup>'+n+'</sup>&frasl;<sub>'+d+'</sub>';}function mkOp(op){var sym=op==='+'?'+':(op==='-'?'&minus;':(op==='*'?'&times;':'&divide;'));var pairs=[{a:[1,2],b:[1,3],mA:0,mB:0},{a:[3,4],b:[2,5],mA:0,mB:0},{a:[7,4],b:[5,6],mA:0,mB:0},{a:[7,3],b:[8,5],mA:1,mB:1}];if(op==='-'){pairs=[{a:[2,3],b:[1,2],mA:0,mB:0},{a:[5,6],b:[1,4],mA:0,mB:0},{a:[9,4],b:[4,3],mA:0,mB:0},{a:[11,3],b:[9,5],mA:1,mB:1}];}if(op==='*'){pairs=[{a:[1,2],b:[2,3],mA:0,mB:0},{a:[3,5],b:[5,8],mA:0,mB:0},{a:[7,4],b:[6,5],mA:0,mB:0},{a:[7,3],b:[9,4],mA:1,mB:1}];}if(op==='/'){pairs=[{a:[1,2],b:[1,3],mA:0,mB:0},{a:[3,4],b:[3,8],mA:0,mB:0},{a:[9,4],b:[3,2],mA:0,mB:0},{a:[8,3],b:[4,3],mA:1,mB:1}];}var mult=rc([1,1,2]);var items=shuf(pairs).map(function(p){var n1=p.a[0],d1=p.a[1],n2=p.b[0],d2=p.b[1];var rn,rd,step;if(op==='+'||op==='-'){var L=(d1*d2)/gcd(d1,d2),m1=L/d1,m2=L/d2;rn=op==='+'?(n1*m1+n2*m2):(n1*m1-n2*m2);rd=L;step='LCD = '+L+': &nbsp;'+fHtml(n1*m1,L,0)+' '+sym+' '+fHtml(n2*m2,L,0)+' = <b>'+ansFmt(rn,rd)+'</b>';}else if(op==='*'){rn=n1*n2;rd=d1*d2;step='Multiply numerators &amp; denominators: &nbsp;'+fHtml(n1,d1,0)+' &times; '+fHtml(n2,d2,0)+' = <b>'+ansFmt(rn,rd)+'</b>';}else{rn=n1*d2;rd=d1*n2;step='Multiply by reciprocal: &nbsp;'+fHtml(n1,d1,0)+' &times; '+fHtml(d2,n2,0)+' = <b>'+ansFmt(rn,rd)+'</b>';}return{q:fHtml(n1,d1,p.mA)+' &nbsp;'+sym+'&nbsp; '+fHtml(n2,d2,p.mB),a:ansFmt(rn,rd),step:step};});return items;}return{add:mkOp('+'),sub:mkOp('-'),mul:mkOp('*'),div:mkOp('/')};})()"
+    },
+    "part2": {
+      "formula": "(function(){var d=part1,lbs=['A)','B)','C)','D)'];function grid2x2(title,arr){var r1='',r2='';for(var i=0;i<4;i++){var cell='<div style=\"flex:1 1 50%;width:50%;min-width:0;box-sizing:border-box;border:1px solid #cbd5e1;border-radius:6px;padding:10px 12px;background:#fff;text-align:left\"><div style=\"font-size:15.5px;margin-bottom:6px\"><b>'+lbs[i]+'</b>&nbsp;&nbsp;&nbsp;'+arr[i].q+' =</div><div style=\"height:92px\"></div></div>';if(i<2)r1+=cell;else r2+=cell;}return'<div style=\"margin-bottom:14px\"><div style=\"font-size:15px;font-weight:bold;color:#1d6fa5;margin-bottom:6px;text-align:left\">'+title+'</div><div style=\"display:flex;flex-wrap:nowrap;gap:12px;margin-bottom:10px\">'+r1+'</div><div style=\"display:flex;flex-wrap:nowrap;gap:12px\">'+r2+'</div></div>';}var side1='<div style=\"width:100%;box-sizing:border-box;page-break-after:always;break-after:page\"><div style=\"font-size:13px;color:#64748b;text-align:right;margin-bottom:4px\">Side 1 (8 Problems)</div>'+grid2x2('1. Adding Fractions',d.add)+grid2x2('2. Subtracting Fractions',d.sub)+'</div>';var side2='<div style=\"width:100%;box-sizing:border-box\"><div style=\"font-size:13px;color:#64748b;text-align:right;margin-bottom:4px\">Side 2 (8 Problems)</div>'+grid2x2('3. Multiplying Fractions',d.mul)+grid2x2('4. Dividing Fractions',d.div)+'</div>';function ansSec(title,arr){return'<div style=\"margin-bottom:10px\"><div style=\"font-weight:bold;color:#1d6fa5;margin-bottom:4px\">'+title+'</div>'+arr.map(function(it,i){return'<b>'+lbs[i]+'</b> '+it.q+' &rarr; '+it.step;}).join('<br>')+'</div>';}var aHtml='<div style=\"width:100%;box-sizing:border-box;border:1px solid #d0d7de;border-radius:6px;padding:12px;background:#fafbfc;text-align:left;font-size:13px;line-height:1.6\">'+ansSec('1. Adding Fractions',d.add)+ansSec('2. Subtracting Fractions',d.sub)+ansSec('3. Multiplying Fractions',d.mul)+ansSec('4. Dividing Fractions',d.div)+'</div>';return{question_html:side1+side2,answer_html:aHtml};})()"
+    },
+    "question_html": {
+      "formula": "part2.question_html"
+    },
+    "answer_html": {
+      "formula": "part2.answer_html"
+    }
+  },
+  "question": "{question_html}",
+  "answer": "{answer_html}"
+},
+
+
+    {
         "id": "ALG1-0.1-B1",
         "type": "template",
         "objective": "Adding Fractions",
@@ -21026,10 +21050,6 @@
   "question": "{question_html}",
   "answer": "{answer_html}"
 }
-
-
-
-
      ],
     "Sum 2": [
       {
