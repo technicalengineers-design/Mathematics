@@ -21003,7 +21003,30 @@
   },
   "question": "{question_html}",
   "answer": "{answer_html}"
+},
+{
+  "id": "CM 10.5 Buying a House",
+  "type": "template",
+  "objective": "Compare the total multi-year cost of buying a house with the total cost of renting with periodic rent increases",
+  "difficulty": "basic",
+  "variables": {
+    "part1": {
+      "formula": "(function(){function rc(a){return a[Math.floor(Math.random()*a.length)];}var fam=rc(['Morgan','Alvarez','Bennett','Carter','Garrison','Ramirez','Thornton']);var moPmt=rc([950,1000,1125,1200,1350,1450]),yrs=rc([15,20,30]),months=yrs*12;var yrTax=rc([2700,2850,3000,3150,3300]);var down=rc([35000,40000,45000,50000,60000]);var close=rc([4500,5200,6000,6800,7500]);var yrRep=rc([3500,4000,4500,5000,5500,6000]);var yrIns=rc([840,960,1080,1200,1320]);var totMtg=moPmt*months,totTax=yrTax*yrs,totRep=yrRep*yrs,totIns=yrIns*yrs;var upfront=down+close,ongoing=totMtg+totTax+totRep+totIns,grandTot=upfront+ongoing;var rent0=rc([1350,1400,1450,1500,1550,1600,1650]),rentStep=rc([75,100,125,150]),stepYrs=rc([5,6]);var tiers=[],rentTot=0,rem=yrs,cur=rent0,yStart=1;while(rem>0){var span=Math.min(stepYrs,rem),sub=cur*12*span;tiers.push({y1:yStart,y2:yStart+span-1,span:span,rate:cur,sub:sub});rentTot+=sub;yStart+=span;rem-=span;cur+=rentStep;}var cheaper=rentTot<grandTot?'rent':'buy',diffCost=Math.abs(grandTot-rentTot);return{fam:fam,moPmt:moPmt,yrs:yrs,months:months,yrTax:yrTax,down:down,close:close,yrRep:yrRep,yrIns:yrIns,totMtg:totMtg,totTax:totTax,totRep:totRep,totIns:totIns,upfront:upfront,ongoing:ongoing,grandTot:grandTot,rent0:rent0,rentStep:rentStep,stepYrs:stepYrs,tiers:tiers,rentTot:rentTot,cheaper:cheaper,diffCost:diffCost};})()"
+    },
+    "part2": {
+      "formula": "(function(){var d=part1;function money(v){return'$'+v.toLocaleString('en-US');}var qA='<div style=\"flex:0 0 25%;width:25%;min-width:0;box-sizing:border-box;padding-right:10px;font-size:14px;line-height:1.5;text-align:left\"><b>A)</b> The <b>'+d.fam+'s</b> are deciding between renting or buying a house with a mortgage of <b>'+money(d.moPmt)+' per month</b> for <b>'+d.yrs+' years</b>. Property taxes will be <b>'+money(d.yrTax)+' per year</b>. The down payment is <b>'+money(d.down)+'</b>; closing costs are <b>'+money(d.close)+'</b>; and landscaping, repairs, and improvements are <b>'+money(d.yrRep)+' per year</b>. Homeowner&rsquo;s insurance is <b>'+money(d.yrIns)+' per year</b>. How much will the house cost over the '+d.yrs+' years?</div>';var qB='<div style=\"flex:0 0 25%;width:25%;min-width:0;box-sizing:border-box;padding-right:10px;font-size:14px;line-height:1.5;text-align:left\"><b>B)</b> The <b>'+d.fam+'s</b> consider renting a house at <b>'+money(d.rent0)+' per month</b> with rent increases of <b>'+money(d.rentStep)+' every '+d.stepYrs+' years</b>. How much will the house cost if they rent it for <b>'+d.yrs+' years</b>? Is it cheaper for them to <b>rent</b> or <b>buy</b>?</div>';var qBlank='<div style=\"flex:0 0 25%;width:25%;min-width:0;box-sizing:border-box\"></div>';var qHtml='<div style=\"width:100%;display:flex;flex-wrap:nowrap;justify-content:flex-start;align-items:stretch;margin:4px 0 0 0;padding:0;box-sizing:border-box\">'+qA+qBlank+qB+qBlank+'</div>';var sA='<b>Part A &mdash; Total Cost to Buy Over '+d.yrs+' Years:</b><br>&bull; Upfront costs (Down payment + Closing): '+money(d.down)+' + '+money(d.close)+' = <b>'+money(d.upfront)+'</b><br>&bull; Mortgage ('+d.months+' mos): '+money(d.moPmt)+' &times; '+d.months+' = <b>'+money(d.totMtg)+'</b><br>&bull; Taxes, repairs &amp; insurance ('+d.yrs+' yrs): ('+money(d.yrTax)+' + '+money(d.yrRep)+' + '+money(d.yrIns)+') &times; '+d.yrs+' = <b>'+money(d.totTax+d.totRep+d.totIns)+'</b><br>&bull; <b>Total Buying Cost:</b> '+money(d.upfront)+' + '+money(d.ongoing)+' = <b>'+money(d.grandTot)+'</b>';var tierLines=d.tiers.map(function(t){return'&bull; Years '+t.y1+'&ndash;'+t.y2+' ('+t.span+' yrs @ '+money(t.rate)+'/mo): '+money(t.rate)+' &times; 12 &times; '+t.span+' = <b>'+money(t.sub)+'</b>';}).join('<br>');var sB='<b>Part B &mdash; Total Cost to Rent Over '+d.yrs+' Years &amp; Comparison:</b><br>'+tierLines+'<br>&bull; <b>Total Renting Cost:</b> <b>'+money(d.rentTot)+'</b><br>&bull; <b>Comparison:</b> Since '+money(Math.min(d.grandTot,d.rentTot))+' &lt; '+money(Math.max(d.grandTot,d.rentTot))+', it is cheaper to <b>'+d.cheaper+'</b> by <b>'+money(d.diffCost)+'</b>.';var aHtml='<div style=\"width:100%;box-sizing:border-box;border:1px solid #d0d7de;border-radius:6px;padding:12px;margin:0;background:#fafbfc;text-align:left\"><div style=\"font-size:14.5px;font-weight:bold;color:#1d6fa5;margin:0 0 8px 0\">Answer: &nbsp;A) Buy: '+money(d.grandTot)+' &nbsp;|&nbsp; B) Rent: '+money(d.rentTot)+' (Cheaper to '+d.cheaper+' by '+money(d.diffCost)+')</div><div style=\"display:flex;flex-wrap:nowrap;gap:20px;font-size:13px;line-height:1.6\"><div style=\"flex:1 1 50%;width:50%\">'+sA+'</div><div style=\"flex:1 1 50%;width:50%\">'+sB+'</div></div></div>';return{question_html:qHtml,answer_html:aHtml};})()"
+    },
+    "question_html": {
+      "formula": "part2.question_html"
+    },
+    "answer_html": {
+      "formula": "part2.answer_html"
+    }
+  },
+  "question": "{question_html}",
+  "answer": "{answer_html}"
 }
+
 
 
 
