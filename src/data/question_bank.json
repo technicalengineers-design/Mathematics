@@ -20981,7 +20981,30 @@
   },
   "question": "{question_html}",
   "answer": "{answer_html}"
+},
+{
+  "id": "CM 10.5 Buying a House",
+  "type": "template",
+  "objective": "Calculate the total cost of buying and owning a house over the life of a mortgage including down payment, closing costs, mortgage payments, taxes, insurance, and maintenance",
+  "difficulty": "basic",
+  "variables": {
+    "part1": {
+      "formula": "(function(){function rc(a){return a[Math.floor(Math.random()*a.length)];}var fam=rc(['Morgan','Alvarez','Bennett','Carter','Garrison','Ramirez','Thornton']);var moPmt=rc([950,1000,1125,1200,1350,1450]),yrs=rc([15,20,30]),months=yrs*12;var yrTax=rc([2100,2400,2750,3000,3300,3600]);var down=rc([35000,40000,45000,50000,60000]);var close=rc([4500,5200,6000,6800,7500]);var yrRep=rc([3500,4000,4500,5000,5500,6000]);var yrIns=rc([840,960,1080,1200,1320]);var totMtg=moPmt*months,totTax=yrTax*yrs,totRep=yrRep*yrs,totIns=yrIns*yrs;var upfront=down+close,ongoing=totMtg+totTax+totRep+totIns,grandTot=upfront+ongoing;return{fam:fam,moPmt:moPmt,yrs:yrs,months:months,yrTax:yrTax,down:down,close:close,yrRep:yrRep,yrIns:yrIns,totMtg:totMtg,totTax:totTax,totRep:totRep,totIns:totIns,upfront:upfront,ongoing:ongoing,grandTot:grandTot};})()"
+    },
+    "part2": {
+      "formula": "(function(){var d=part1;function money(v){return'$'+v.toLocaleString('en-US');}var qHtml='<div style=\"width:100%;display:flex;flex-wrap:nowrap;justify-content:flex-start;align-items:flex-start;margin:4px 0 0 0;padding:0;box-sizing:border-box\"><div style=\"flex:0 0 33.33%;width:33.33%;min-width:0;box-sizing:border-box;font-size:15px;line-height:1.6;text-align:left\">The <b>'+d.fam+'s</b> are deciding between renting or buying a house with a mortgage of <b>'+money(d.moPmt)+' per month</b> for <b>'+d.yrs+' years</b>. Property taxes will be <b>'+money(d.yrTax)+' per year</b>. The down payment is <b>'+money(d.down)+'</b>; closing costs are <b>'+money(d.close)+'</b>; and landscaping, repairs, and improvements are <b>'+money(d.yrRep)+' per year</b>. Homeowner&rsquo;s insurance is <b>'+money(d.yrIns)+' per year</b>. How much will the house cost over the '+d.yrs+' years?</div></div>';var s1='<b>Step 1 &mdash; Upfront Costs (Down Payment + Closing Costs):</b><br>'+money(d.down)+' + '+money(d.close)+' = <b>'+money(d.upfront)+'</b>';var s2='<b>Step 2 &mdash; Ongoing Costs Over '+d.yrs+' Years ('+d.months+' months):</b><br>&bull; Mortgage payments: '+money(d.moPmt)+' &times; '+d.months+' months = <b>'+money(d.totMtg)+'</b><br>&bull; Property taxes: '+money(d.yrTax)+' &times; '+d.yrs+' years = <b>'+money(d.totTax)+'</b><br>&bull; Repairs &amp; improvements: '+money(d.yrRep)+' &times; '+d.yrs+' years = <b>'+money(d.totRep)+'</b><br>&bull; Homeowner&rsquo;s insurance: '+money(d.yrIns)+' &times; '+d.yrs+' years = <b>'+money(d.totIns)+'</b><br>&bull; Total ongoing costs: <b>'+money(d.ongoing)+'</b>';var s3='<b>Step 3 &mdash; Total Cost of the House:</b><br>'+money(d.upfront)+' + '+money(d.ongoing)+' = <b>'+money(d.grandTot)+'</b>';var aHtml='<div style=\"width:100%;box-sizing:border-box;border:1px solid #d0d7de;border-radius:6px;padding:12px;margin:0;background:#fafbfc;text-align:left\"><div style=\"font-size:14.5px;font-weight:bold;color:#1d6fa5;margin:0 0 8px 0\">Answer: &nbsp;'+money(d.grandTot)+'</div><div style=\"font-size:13px;line-height:1.6\">'+s1+'<br><br>'+s2+'<br><br>'+s3+'</div></div>';return{question_html:qHtml,answer_html:aHtml};})()"
+    },
+    "question_html": {
+      "formula": "part2.question_html"
+    },
+    "answer_html": {
+      "formula": "part2.answer_html"
+    }
+  },
+  "question": "{question_html}",
+  "answer": "{answer_html}"
 }
+
 
 
 
